@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo de Marca</title>
+  <style>
+
+    :root {
+      color-scheme: dark;
+      --bg: #08101e;
+      --panel: #111b29;
+      --panel-alt: #131f2f;
+      --text: #e8eef7;
+      --muted: #8fa5c1;
+      --accent: #3c97ff;
+      --accent-strong: #2b7be6;
+      --danger: #3c97ff;
+      --border: rgba(255,255,255,0.08);
+      --border-blue: rgba(60,151,255,0.25);
+      --shadow: 0 30px 80px rgba(0,0,0,0.35);
+    }
+    * { box-sizing: border-box; } html { font-size: 16px; } body { font-size: 16px; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Inter, system-ui, sans-serif;
+      background: radial-gradient(circle at top left, rgba(60,151,255,0.18), transparent 24%),
+                  linear-gradient(180deg, #060b13 0%, #08101e 100%);
+      color: var(--text);
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      min-height: 100vh;
+    }
+    .sidebar {
+      padding: 2rem 1.2rem;
+      background: #09121f;
+      border-right: 1px solid rgba(255,255,255,0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+    .brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      width: 100%;
+      gap: 0.3rem;
+      padding: 1rem 0;
+    }
+    .brand h1 {
+      font-size: 1rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin: 0;
+      color: #f4f7ff;
+    }
+    .brand p {
+      margin: 0.4rem 0 0;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+    .nav {
+      display: grid;
+      gap: 0.45rem;
+    }
+    .nav-item {
+      position: relative;
+    }
+    .nav-item > a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.95rem 1rem;
+      border-radius: 16px;
+      text-decoration: none;
+      color: var(--text);
+      background: rgba(255,255,255,0.02);
+      border: 1px solid transparent;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .nav-item > a.active,
+    .nav-item > a:hover {
+      background: rgba(60,151,255,0.12);
+      border-color: rgba(60,151,255,0.25);
+    }
+
+            #logoutButton {
+      color: #ff7d8d;
+      background: rgba(255,90,106,0.06);
+      border-color: rgba(255,90,106,0.20);
+      font-weight: 700;
+    }
+    #logoutButton:hover {
+      color: #ff5a6a;
+      background: rgba(255,90,106,0.12);
+      border-color: rgba(255,90,106,0.25);
+    }
+    .nav-item .submenu {
+      position: absolute;
+      top: calc(100% + 0.35rem);
+      left: 0;
+      width: max-content;
+      min-width: 260px;
+      max-width: 340px;
+      max-height: 360px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 0.35rem 0;
+      background: rgba(9,18,31,0.98);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 18px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-8px);
+      transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
+      z-index: 10;
+    }
+
+    /* Hide native scrollbar visually while keeping scrolling functional */
+    .nav-item .submenu { -ms-overflow-style: none; scrollbar-width: none; }
+    .nav-item .submenu::-webkit-scrollbar { width: 0; height: 0; }
+    .nav-item:hover .submenu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .nav-item .submenu a {
+      display: block;
+      padding: 0.72rem 1rem;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.95rem;
+      white-space: nowrap;
+      transition: background 0.2s ease;
+    }
+    .nav-item .submenu a:not(:last-child) {
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .nav-item .submenu a:hover {
+      background: rgba(60,151,255,0.1);
+    }
+    .nav-item > a.has-submenu {
+      cursor: pointer;
+    }
+    .nav-item > a.has-submenu::after {
+      content: "+";
+      margin-left: 0.5rem;
+      color: var(--muted);
+      font-size: 0.8rem;
+      transition: transform 0.2s ease;
+    }
+    .nav-item.submenu-open > a.has-submenu::after {
+      transform: rotate(180deg);
+    }
+    .nav-item.submenu-open > .submenu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .nav a span {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .sidebar-footer {
+      margin-top: auto;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+    .sidebar-footer button {
+      width: 100%;
+      padding: 0.95rem 1rem;
+      border: 1px solid rgba(92, 222, 146, 0.5);
+      border-radius: 16px;
+      background: rgba(92, 222, 146, 0.16);
+      color: #d9fff0;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+      box-shadow: 0 10px 30px rgba(92, 222, 146, 0.15);
+    }
+    .sidebar-footer button:hover {
+      background: rgba(92, 222, 146, 0.24);
+      transform: translateY(-1px);
+    }
+    .main {
+      padding: 2rem;
+      display: grid;
+      gap: 1.75rem;
+      align-content: start;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 24px;
+      padding: 1.25rem 1.5rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+    }
+    .topbar h2 {
+      margin: 0;
+      font-size: 1.35rem;
+      letter-spacing: 0.02em;
+    }
+    .topbar p {
+      margin: 0.4rem 0 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+      max-width: 520px;
+      line-height: 1.6;
+    }
+    .topbar .profile {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      padding: 0.9rem 1rem;
+      background: rgba(255,255,255,0.05);
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .profile-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+      display: grid;
+      place-items: center;
+      color: white;
+      font-weight: 700;
+    }
+    .panel-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 28px;
+      box-shadow: 0 40px 90px rgba(0,0,0,0.22);
+      overflow: hidden;
+      backdrop-filter: blur(14px);
+    }
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.6rem 1.8rem;
+      background: transparent;
+    }
+    .panel-header h3 {
+      margin: 0;
+      font-size: 1.2rem;
+      letter-spacing: 0.01em;
+    }
+    .panel-header p {
+      margin: 0.45rem 0 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+      max-width: 380px;
+      line-height: 1.5;
+    }
+    .panel-body {
+      padding: 1.75rem 1.6rem 2rem;
+      display: grid;
+      gap: 1rem;
+    }
+    .profile-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    .profile-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 18px;
+      padding: 1rem 1.1rem;
+    }
+    .profile-card label {
+      display: block;
+      color: var(--muted);
+      font-size: 0.78rem;
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .profile-card span {
+      display: block;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .highlight-card {
+      background: rgba(60,151,255,0.12);
+      border: 1px solid rgba(60,151,255,0.25);
+    }
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .section-title h3 {
+      margin: 0;
+      font-size: 1.05rem;
+    }
+    .section-title span {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .status-block {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    .status-item {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 18px;
+      padding: 1rem 1.1rem;
+    }
+    .status-item strong {
+      display: block;
+      font-size: 1rem;
+      margin-bottom: 0.5rem;
+    }
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { flex-direction: row; flex-wrap: wrap; row-gap: 1rem; column-gap: 1rem; padding: 1rem; }
+      .main { padding: 1rem; }
+      .panel-body { padding: 1.2rem; }
+      .profile-grid, .status-block { grid-template-columns: 1fr; }
+      .topbar { flex-direction: column; align-items: stretch; }
+      .topbar .profile { justify-content: space-between; }
+      .nav { display: block; }
+      .nav-item { width: 100%; }
+      .nav-item > a { justify-content: space-between; }
+      .nav-item .submenu {
+        position: static;
+        display: block;
+        width: 100%;
+        max-width: none;
+        box-shadow: none;
+        border-radius: 16px;
+        margin-top: 0.25rem;
+        transform: translateY(0);
+        opacity: 1;
+        visibility: hidden;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.2s ease, opacity 0.18s ease, visibility 0.18s ease;
+      }
+      .nav-item.submenu-open .submenu {
+        max-height: 450px;
+        opacity: 1;
+        visibility: visible;
+      }
+      .nav-item .submenu a {
+        padding-left: 1rem;
+      }
+    }
+
+
+
+    .panel {
+      background: linear-gradient(180deg, rgba(17,27,41,0.95), rgba(11,18,30,0.98));
+      border: 1px solid var(--border-blue);
+      border-radius: 18px;
+      padding: 1.8rem;
+      display:flex;
+      flex-direction:column;
+      gap:1.5rem;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    }
+    .panel::before { display:none }
+    .panel-header, .controls, .table-wrap {
+      position: relative; z-index: 2;
+    }
+
+
+    .panel-header .title h1 { font-size: 1.65rem; margin: 0 0 .35rem 0; }
+    .panel-header .title p { margin: 0; color: var(--muted); max-width: 540px; }
+    .toolbar { display:flex; gap:.6rem; align-items:center }
+
+
+    .toolbar .btn-icon {
+      min-width:44px;
+      height:44px;
+      border-radius:12px;
+      display:inline-grid;
+      place-items:center;
+      border:1px solid rgba(255,255,255,0.03);
+      background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));
+      color:var(--muted);
+      cursor:pointer;
+      transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
+      padding:0 .4rem;
+      box-shadow: 0 6px 18px rgba(8,20,35,0.35) inset;
+      font-size: 0.65rem;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: 0.02em;
+    }
+
+
+    .toolbar .btn-icon.search {
+      width:48px;
+      height:48px;
+      border-radius:10px;
+      padding:0;
+      background: transparent;
+      border: 2px solid var(--accent-strong);
+      color: var(--accent-strong);
+      box-shadow: 0 6px 18px rgba(43,123,230,0.06) inset;
+    }
+
+
+    .toolbar .btn-icon.primary,
+    .toolbar .btn-icon.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+      color: #fff;
+      border: 1px solid rgba(60,151,255,0.22);
+      box-shadow: 0 10px 30px rgba(43,123,230,0.18);
+      transform: translateY(0);
+    }
+
+    .toolbar .btn-icon:hover { transform: translateY(-2px); box-shadow: 0 12px 34px rgba(43,123,230,0.20); color: #fff }
+
+
+    .toolbar .btn-icon.search + .btn-icon { margin-left: .4rem }
+
+
+    .btn-primary { background: linear-gradient(135deg,var(--accent),var(--accent-strong)); color: #fff; border:1px solid rgba(60,151,255,0.16); box-shadow: 0 8px 30px rgba(43,123,230,0.06); }
+
+
+    tbody .btn-icon {
+      width:40px;
+      height:40px;
+      border-radius:50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+      border: 1px solid rgba(60,151,255,0.18);
+      color: #fff;
+      display:inline-grid;
+      place-items:center;
+      box-shadow: 0 8px 20px rgba(43,123,230,0.18);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background .12s ease;
+      padding:0;
+    }
+
+    tbody .btn-icon.action {
+      background: transparent;
+      border: 2px solid var(--accent);
+      color: var(--accent);
+      box-shadow: 0 4px 12px rgba(43,123,230,0.06) inset;
+    }
+    tbody .btn-icon:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(43,123,230,0.22); background: linear-gradient(180deg, rgba(60,151,255,0.06), rgba(43,123,230,0.02)); }
+
+    .btn-icon.small { width:32px; height:32px; border-radius:50%; }
+
+
+    tbody td > .btn-icon { margin: 0 auto; display: inline-grid; }
+    tbody td { text-align: center; }
+
+
+    thead th {
+      background: linear-gradient(180deg, #083a63 0%, #06273f 100%);
+      color: rgba(255,255,255,0.92);
+      text-transform: uppercase;
+      font-weight:600;
+      font-size:12px;
+      padding:14px 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+
+    tbody tr {
+      background: transparent;
+      transition: background .15s ease, color .12s ease;
+    }
+
+
+    tbody tr:hover { background: linear-gradient(90deg, rgba(43,83,140,0.14), rgba(14,17,25,0.02)); }
+    tbody tr.selected, tbody tr.active-row {
+      background: linear-gradient(90deg, rgba(27,46,88,0.28), rgba(14,17,25,0.02));
+      color: #fff;
+    }
+
+
+    .badge { padding:6px 10px; border-radius:8px; font-weight:700; font-size:12px; }
+    .badge.active { background: linear-gradient(180deg,var(--success), #2fb366); color:#072018; }
+    .badge.inactive { background: rgba(255,90,106,0.12); border:1px solid rgba(255,90,106,0.55); color:#ff9aaa; }
+
+
+    .details-summary {
+      background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));
+      border:1px solid rgba(255,255,255,0.03);
+      padding:12px 16px;
+      border-radius:8px;
+      color:var(--muted);
+      font-weight:700;
+    }
+
+
+
+    /* Title accent dot */
+    .page-title .accent-dot::after { content: ''; display:inline-block; width:10px; height:10px; margin-left:8px; border-radius:50%; background: linear-gradient(135deg,var(--accent),var(--accent-strong)); box-shadow: 0 10px 30px rgba(43,123,230,0.12); vertical-align:middle; }
+
+
+    .panel::before { display: none; }
+
+
+    .panel > * { position: relative; z-index: 2; }
+
+
+
+    tbody .btn-icon {
+      width:40px;
+      height:40px;
+      border-radius:50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+      border: 1px solid rgba(60,151,255,0.18);
+      color: #fff;
+      display:inline-grid;
+      place-items:center;
+      box-shadow: 0 8px 20px rgba(43,123,230,0.18);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background .12s ease;
+      padding:0;
+    }
+
+    tbody .btn-icon.action {
+      background: transparent;
+      border: 2px solid var(--accent);
+      color: var(--accent);
+      box-shadow: 0 4px 12px rgba(43,123,230,0.06) inset;
+    }
+    tbody .btn-icon:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(43,123,230,0.22); background: linear-gradient(180deg, rgba(60,151,255,0.06), rgba(43,123,230,0.02)); }
+
+    .btn-icon.small { width:32px; height:32px; border-radius:50%; }
+
+
+    tbody td > .btn-icon { margin: 0 auto; display: inline-grid; }
+    tbody td { text-align: center; }
+
+
+
+    .panel-top-controls { display:flex; gap:1rem; align-items:center; }
+
+
+    .controls { display:grid; grid-template-columns: 1fr 480px; gap:1rem; align-items:start; margin-top:1rem }
+    .form-left{ grid-column:1/2 }
+    .form-right{ grid-column:2/3; display:flex; gap:1rem; flex-direction:column }
+    .input-field{ padding:0.85rem 1rem; border-radius:10px; background: rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.03); color:var(--text); outline:none }
+
+    .form-left .input-field { margin-bottom: 0.75rem; }
+    .search-large{ padding:.9rem 1rem; border-radius:10px; border:1px solid rgba(255,255,255,0.03); background:rgba(255,255,255,0.01); display:flex; gap:.6rem; align-items:center }
+    .search-large input{ width:100%; background:transparent; border:none; color:var(--text); }
+
+
+    .big-input { grid-column:1/3; display:flex; gap:1rem; }
+    .big-input .input-field{ width:100%; font-size:1rem }
+
+
+    .accordion-row { display:flex; gap:1rem; margin-top:.8rem }
+    .accordion-btn { flex:1; padding:.75rem 1rem; border-radius:10px; background: rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.03); color:var(--text); font-weight:700; display:flex; align-items:center; justify-content:space-between; }
+    .accordion-btn:hover{ background: rgba(255,255,255,0.03) }
+
+    .table-wrap { margin-top:1rem; overflow-x:auto; border-radius:14px; border:1px solid rgba(255,255,255,0.06); background: rgba(10,16,26,0.6); padding: 0.6rem }
+    table { width:100%; border-collapse:separate; border-spacing:0; min-width:760px; background:transparent }
+    thead th { background: #083a63; color: #cfe6ff; padding: 0.95rem 1.1rem; text-align: center; font-weight: 700; font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    tbody td { padding:.85rem 1rem; border-bottom:1px solid rgba(255,255,255,0.02); color:var(--text); text-align: center; }
+    tbody tr { background: rgba(255,255,255,0.01); }
+    tbody tr:nth-child(2n) { background: rgba(255,255,255,0.015); }
+    tbody tr:hover td { background: rgba(60,151,255,0.03); }
+    .btn-icon.small { width:36px;height:36px;border-radius:10px }
+
+    .status-badge { display:inline-block; padding:.25rem .6rem; border-radius:999px; font-weight:700; font-size:.8rem }
+    .status-on{ background: rgba(21,194,107,0.12); color: #10c669; border:1px solid rgba(21,194,107,0.18) }
+    .status-off{ background: rgba(255,90,106,0.12); color: #ff9aaa; border:1px solid rgba(255,90,106,0.55) }
+
+  
+    /* Fondo azul uniforme de la interfaz */
+    body { background: radial-gradient(circle at 82% 4%, rgba(60,151,255,.18), transparent 18%), radial-gradient(circle at 0 42%, rgba(60,151,255,.08), transparent 20%), linear-gradient(180deg, #07070a 0%, #08080c 100%) !important; }
+    /* Estilo visual azul uniforme */
+    body { background: #060b13 !important; }
+    .layout, .app { background: #060b13 !important; }
+    .sidebar, .app > .sidebar { background: #09121f !important; border-right-color: rgba(60,151,255,.12) !important; }
+    main, .main, .main-wrap, .content, .content-layout { background: transparent !important; }
+    .nav-item > a:not(#logoutButton), .nav > a:not(#logoutButton) { background: rgba(17,25,36,.9) !important; border-color: transparent !important; }
+    .nav-item > a:not(#logoutButton):hover, .nav-item > a:not(#logoutButton).active, .nav > a:not(#logoutButton):hover, .nav > a:not(#logoutButton).active { background: rgba(60,151,255,.12) !important; border-color: rgba(60,151,255,.3) !important; }
+    main > .page, main > .panel, main > .content, main > .content-shell, main > .card-wrap, .page, .panel, .content-shell, .card-wrap, .main-wrap { background: linear-gradient(180deg, rgba(9,18,31,.98), rgba(8,13,22,.98)) !important; border-color: rgba(60,151,255,.25) !important; box-shadow: 0 20px 60px rgba(0,0,0,.46), inset 0 1px 0 rgba(60,151,255,.04) !important; }
+    .section, .card, .panel-card, .table-panel, .table-card, .search-card, .table-wrap, .data-table-wrap { border-color: rgba(60,151,255,.18) !important; }</style>
+  <link rel="stylesheet" href="typography.css">
+  <link rel="stylesheet" href="table-centering.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <div>
+         <h1>FISCALÍA GENERAL DE JUSTICIA CIUDAD DE MEXICO</h1>
+        </div>
+      </div>
+     <nav class="nav">
+        <div class="nav-item"><a href="dashboard.html">Mi Perfil</a></div>
+      <div class="nav-item"><a href="#" class="has-submenu">Catalogos</a><div class="submenu"><a href="marca.html">Marca</a><a href="marca-v2.html">Marca V2</a><a href="modelo.html">Modelo</a><a href="modelov2.html">Modelo V2</a><a href="codigoinventario.html">Inventario</a><a href="codigoinventariov2.html">Inventario V2</a><a href="inmueble.html">Inmueble</a><a href="inmueblev2.html">Inmueble V2</a><a href="enlace.html">Enlace</a><a href="enlacev2.html">Enlace V2</a><a href="ua.html">U.A.</a><a href="uav2.html">U.A. V2</a><a href="versionsisoperativos.html">Version Sist-Operativo</a><a href="versionsisoperativosv2.html">Version Sist-Operativo V2</a><a href="versionantivirus.html">Version Anti-Virus</a><a href="versionantivirusv2.html">Version Anti-Virus V2</a><a href="versionmsoffice.html">Version MS-Office</a><a href="versionmsofficev2.html">Version MS-Office V2</a><a href="cpuprocesador.html">CPU-Procesador</a><a href="cpuprocesadorv2.html">CPU-Procesador V2</a><a href="capacidadhd.html">Capacidad HD</a><a href="capacidadhdv2.html">Capacidad HD V2</a><a href="cantidadram.html">Cantidad RAM</a><a href="cantidadramv2.html">Cantidad RAM V2</a></div></div>
+      <div class="nav-item"><a href="#" class="has-submenu">Administracion</a><div class="submenu"><a href="altabajausuariocic.html">Alta-Baja Usuario-CIC</a><a href="cambiopasswordusuariocic.html">Cambio Password Usuario-CIC</a><a href="consultacambiopasswordusuariocic.html">Consulta Cambio Password Usuario-CIC</a></div></div>
+      <div class="nav-item"><a href="#" class="has-submenu">Movimientos SSIU</a><div class="submenu"><a href="entradadebienesaexistencias.html">Entrada de Bienes A Existencias</a><a href="entregaaua.html">Entrega A.U.A.</a><a href="recepcionssiu.html">Recepcion en SSIU</a><a href="bajadeinventario.html">Baja de Inventario</a><a href="cambioetiquetasporgarantia.html">Cambio Etiquetas por Garantia</a><a href="entradabienesdereuso.html">Entrada Bienes de Re-uso</a><a href="consultaenregarecepcionbaja.html">Consulta Entrega Recepcion Baja</a></div></div>
+      <div class="nav-item"><a href="#" class="has-submenu">Movimientos UA</a><div class="submenu"><a href="movimientosenua.html">Movimientos En U.A.</a><a href="datostecnicosdebien.html">Datos Tecnicos de Bien</a><a href="resguardodebien.html">Resguardo de Bien</a><a href="consultabienespornumeroempleado.html">Consulta Bienes por Num. Empleado</a></div></div>
+      <div class="nav-item"><a href="#" class="has-submenu">Consultas</a><div class="submenu"><a href="consultabien.html">Consulta Bien</a><a href="consultabienesporua.html">Consulta Bienes por U.A.</a><a href="consultadatostecnicosporua.html">Consulta Datos Tecnicos por U.A.</a><a href="consultapormodelototal.html">Consulta por Modelo Total</a><a href="consultapormodelomarcainventario.html">Consulta por Modelo, Marca, Inventario</a><a href="consultatotaldebienes.html">Consulta Total de Bienes</a><a href="consultadecierresua.html">Consulta de Cierre U.A.</a><a href="consultadebienesporuaporusuario.html">Consulta de Bienes por U.A. por Usuario</a><a href="consultadebienesporip.html">Consulta de Bienes por IP</a><a href="consultatotaldebienesver2.html">Consulta Total de Bienes Ver. 2</a><a href="extraerreportetotaldebienesversion2.html">Extraer reporte total de bienes Version 2</a></div></div>
+      <div class="nav-item"><a href="inicio-sesion.html" id="logoutButton">Cerrar Sesion</a></div>    </nav><div class="sidebar-footer"><button type="button">Sesion Activa</button></div></aside>
+
+
+    <main style="padding:2rem">
+      <div class="panel">
+        <div class="panel-header">
+         <div class="title">
+           <h1>Catálogo de Marca - V2</h1>
+           <p>Búsqueda y gestión de marcas registradas en el sistema.</p>
+         </div>
+         <div class="toolbar-and-status">
+           <div class="toolbar">
+             <button class="btn-icon btn-primary" id="btnBuscarIcon" aria-label="Buscar" title="Buscar">Buscar</button>
+             <button class="btn-icon" id="btnNuevoIcon" aria-label="Nuevo" title="Nuevo">Nuevo</button>
+             <button class="btn-icon" id="btnResetIcon" aria-label="Reset" title="Reset">Reset</button>
+             <button class="btn-icon" id="btnExportIcon" aria-label="Exportar" title="Exportar">Export</button>
+             <button class="btn-icon" id="btnCopyIcon" aria-label="Copiar" title="Copiar">Copiar</button>
+             <button class="btn-icon" id="btnDeleteIcon" aria-label="Eliminar" title="Eliminar">Borrar</button>
+           </div>
+         </div>
+        </div>
+
+        <div class="controls">
+         <div class="form-left">
+           <label class="input-label">Clave Marca</label>
+           <input id="idFieldMar" class="input-field" placeholder="Clave Marca">
+           <label class="input-label">Descripción Marca</label>
+           <input id="descFieldMar" class="input-field" placeholder="Descripción Marca">
+            <label class="input-label">Selecciona Status</label>
+            <select id="statusFieldMar" class="input-field">
+              <option value="all">Selecciona Status</option>
+              <option value="1">Activo</option>
+              <option value="0">Inactivo</option>
+            </select>
+            <div style="display:flex;gap:.6rem;align-items:center">
+             <button id="buscarRegistroMar" class="btn-primary" style="padding:.6rem .9rem;border-radius:12px;border:none;color:#fff">Buscar registro</button>
+            </div>
+          </div>
+
+          <div style="flex:1; display:flex; align-items:center">
+            <div class="search-large">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="opacity:0.85"><path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="11" cy="11" r="6" stroke="currentColor" stroke-width="1.6"></circle></svg>
+              <input id="searchInputMar" placeholder="Buscar por clave o nombre de marca...">
+            </div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table role="table" aria-label="Catálogo de Marca V2">
+            <thead>
+              <tr>
+                <th>CveMarca</th>
+                <th>NombreMarca</th>
+                <th>StatusMarca</th>
+              </tr>
+            </thead>
+            <tbody id="marcaTable"></tbody>
+          </table>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="database.js"></script>
+  <script src="database-sources.js"></script>
+  <script src="database-demo.js"></script>
+  <script>
+    const currentUser = localStorage.getItem('fgj_current_user');
+    if (!currentUser) localStorage.setItem('fgj_current_user','administrador');
+    const logoutButton = document.getElementById('logoutButton');
+    if (logoutButton) logoutButton.addEventListener('click', e=>{ e.preventDefault(); localStorage.removeItem('fgj_current_user'); window.location.href='inicio-sesion.html'; });
+
+    document.querySelectorAll('.nav-item > a.has-submenu').forEach(trigger=>{
+      trigger.addEventListener('click', function(e){ e.preventDefault(); this.parentElement.classList.toggle('submenu-open'); });
+    });
+
+    document.addEventListener('click', function(e){ if(!e.target.closest('.nav-item')) document.querySelectorAll('.nav-item.submenu-open').forEach(i=>i.classList.remove('submenu-open')); });
+
+
+    const marcaData = (window.APP_DATABASE && Array.isArray(window.APP_DATABASE.marcas)) ? window.APP_DATABASE.marcas : [];
+    const tbody = document.getElementById('marcaTable');
+
+    function renderMarcas(list){
+      if(!tbody) return;
+      tbody.innerHTML = '';
+      if(!list || list.length===0){
+        tbody.innerHTML = '<tr><td colspan="3" style="text-align:center;padding:1.4rem;color:var(--muted)">-</td></tr>';
+        return;
+      }
+      list.forEach(item=>{
+        const tr = document.createElement('tr');
+        const statusOn = (item.status === 1 || item.status === '1');
+        tr.innerHTML = '<td style="font-weight:700;color:#ffffff">'+item.id+'</td>'+
+                       '<td style="font-weight:600;color:#fff">'+(item.name||'')+'</td>'+
+                       '<td>'+(statusOn ? '<span class="status-badge status-on">ACTIVO</span>' : '<span class="status-badge status-off">INACTIVO</span>')+'</td>';
+        tbody.appendChild(tr);
+      });
+    }
+
+    renderMarcas(marcaData);
+
+    const searchInput = document.getElementById('searchInputMar');
+    const idField = document.getElementById('idFieldMar');
+    const descField = document.getElementById('descFieldMar');
+    const statusField = document.getElementById('statusFieldMar');
+    const buscarRegistro = document.getElementById('buscarRegistroMar');
+
+    let currentFilteredList = marcaData.slice();
+
+    function applyFilters(){
+      const q = (searchInput ? searchInput.value : '').toLowerCase().trim();
+      const idQ = idField ? idField.value.trim() : '';
+      const descQ = (descField ? descField.value : '').toLowerCase().trim();
+      const statusQ = statusField ? statusField.value : 'all';
+      currentFilteredList = marcaData.filter(m=>{
+        const name = (m.name||'').toString().toLowerCase();
+        const matchQ = !q || name.includes(q) || String(m.id).includes(q);
+        const matchId = !idQ || String(m.id) === idQ;
+        const matchDesc = !descQ || name.includes(descQ);
+        const matchStatus = (statusQ === 'all') || (statusQ === '1' && (m.status===1||m.status==='1')) || (statusQ === '0' && (m.status===0||m.status==='0'));
+        return matchQ && matchId && matchDesc && matchStatus;
+      });
+      renderMarcas(currentFilteredList);
+    }
+
+    if(searchInput) searchInput.addEventListener('input', applyFilters);
+    if(statusField) statusField.addEventListener('change', applyFilters);
+    if(buscarRegistro) buscarRegistro.addEventListener('click', applyFilters);
+
+    document.getElementById('btnNuevoIcon').addEventListener('click', ()=>{ idField.value = 'MAR-'+(Math.floor(Math.random()*9000)+1000); descField.value=''; descField.focus(); });
+    document.getElementById('btnResetIcon').addEventListener('click', ()=>{ if(searchInput) searchInput.value=''; idField.value=''; descField.value=''; statusField.value='all'; applyFilters(); });
+
+    document.getElementById('btnExportIcon').addEventListener('click', ()=>{
+      const list = (typeof currentFilteredList !== 'undefined') ? currentFilteredList : marcaData;
+      if(!list||!list.length) return alert('No hay datos para exportar.');
+      const keys = Object.keys(list[0]);
+      let csv = '\uFEFF'+keys.join(',')+'\n';
+      list.forEach(row=>{ csv += keys.map(k=>'"'+String(row[k]||'').replace(/"/g,'""')+'"').join(',')+'\n'; });
+      const blob = new Blob([csv],{type:'text/csv;charset=utf-8;'});
+      const link = document.createElement('a'); link.href = URL.createObjectURL(blob); link.setAttribute('download','catalogo_marca_v2.csv'); document.body.appendChild(link); link.click(); document.body.removeChild(link);
+    });
+
+    document.getElementById('btnCopyIcon').addEventListener('click', ()=>{
+      if(!marcaData||!marcaData.length) return alert('No hay datos para copiar.');
+      const text = marcaData.map(m=>`${m.id}\t${m.name||''}\t${m.status === 1 ? 'ACTIVO' : 'INACTIVO'}`).join('\n');
+      navigator.clipboard.writeText(text).then(()=>alert('Catálogo de Marcas copiado al portapapeles!')).catch(()=>alert('Marcas copiadas'));
+    });
+
+  </script>
+  <script src="toolbar.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+

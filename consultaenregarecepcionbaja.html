@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Consulta Entregas-Recepciones-Bajas de UA</title>
+  <style>
+    :root{color-scheme:dark;--bg:#08080c;--field:#181622;--text:#f5f3f8;--muted:#928d9f;--label:#a6a1b1;--border:rgba(255,255,255,.1);--accent:#3c97ff;--accent-soft:rgba(60,151,255,.14)}
+    *{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Inter,"Segoe UI",Arial,sans-serif}body{min-height:100vh;color:var(--text);background:radial-gradient(circle at 82% 4%,rgba(60,151,255,.12),transparent 18%),radial-gradient(circle at 0 42%,rgba(60,151,255,.08),transparent 20%),linear-gradient(180deg,#07070a 0%,var(--bg) 100%)}
+    .layout{display:grid;grid-template-columns:260px 1fr;min-height:100vh}.sidebar{padding:1.2rem 1.1rem 1rem;background:#0b0a10;border-right:1px solid rgba(255,255,255,.06);display:flex;flex-direction:column;gap:1rem}.brand{padding:.5rem 0;color:#f5f3f8;text-align:center;font-size:.78rem;font-weight:800;letter-spacing:.1em;line-height:1.2}.nav{display:grid;gap:.45rem}.nav-item{position:relative}.nav-item>a{display:flex;align-items:center;justify-content:space-between;min-height:46px;padding:.75rem .9rem;border:1px solid transparent;border-radius:12px;color:var(--text);background:rgba(255,255,255,.03);text-decoration:none;font-size:.85rem;font-weight:600}.nav-item>a:hover{border-color:rgba(60,151,255,.35);background:var(--accent-soft)}.nav-item>a.has-submenu::after{content:"+";color:var(--muted)}.submenu{position:absolute;top:calc(100% + .3rem);left:0;z-index:20;width:max-content;min-width:260px;max-width:340px;max-height:360px;overflow-y:auto;padding:.35rem 0;border:1px solid var(--border);border-radius:14px;background:#121019;box-shadow:0 20px 50px rgba(0,0,0,.45);opacity:0;visibility:hidden;transform:translateY(-6px);transition:.18s ease}.nav-item:hover .submenu,.nav-item.submenu-open .submenu{opacity:1;visibility:visible;transform:translateY(0)}.submenu a{display:block;padding:.65rem .9rem;color:var(--text);text-decoration:none;font-size:.78rem;white-space:nowrap}.submenu a:hover,.submenu a.active{background:var(--accent-soft)}.sidebar-footer{margin-top:auto}.sidebar-footer button{width:100%;padding:.7rem;border:1px solid rgba(34,197,94,.55);border-radius:10px;color:#eafff0;background:rgba(34,197,94,.12);font-weight:700}#logoutButton{color:#ff9aaa}#logoutButton:hover{color:#ff5a6a;border-color:rgba(255,90,106,.45);background:rgba(255,90,106,.14)}
+    .main{min-width:0;padding:0}.page{width:100%;min-height:100vh;margin:0;padding:1.2rem;border:1px solid var(--border);border-radius:18px;background:linear-gradient(180deg,rgba(9,9,13,.98),rgba(11,10,15,.98));box-shadow:0 20px 60px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.025)}.header{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:1rem}.header h1{margin:0;font-size:clamp(1.45rem,2.2vw,2rem);letter-spacing:-.025em}.header p{margin:.3rem 0 0;color:var(--muted);font-size:.85rem}.toolbar{display:flex;align-items:center;gap:.5rem}.icon-button{width:34px;height:34px;border:1px solid rgba(255,255,255,.1);border-radius:9px;color:#aaa5b6;background:#171520;cursor:pointer}.icon-button svg{width:17px;height:17px;display:block;margin:auto}.icon-button:hover{color:#fff;border-color:var(--accent);background:var(--accent-soft)}
+    .toolbar{justify-content:flex-end;flex-wrap:wrap;flex-shrink:0}.icon-button{display:inline-grid;place-items:center;width:40px;height:40px;padding:0;border-color:rgba(255,255,255,.08);border-radius:11px;color:#edf5ff;background:#111a27;transition:background .2s ease,border-color .2s ease,box-shadow .2s ease}.icon-button svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}.icon-button.primary{border-color:#3c97ff;color:#fff;background:linear-gradient(180deg,#439dff,#2b82ef);box-shadow:0 6px 16px rgba(60,151,255,.35)}.icon-button.primary:hover{background:#2b82ef}
+    .section{min-width:0;padding:1rem;border:1px solid var(--border);border-radius:15px;background:linear-gradient(180deg,rgba(15,14,20,.96),rgba(11,10,15,.96))}.section+.section{margin-top:1rem}.section-title{margin:0 0 .95rem;color:var(--accent);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;font-weight:800}.filter-grid{display:grid;grid-template-columns:1.1fr 1.1fr 1.1fr 1.1fr;gap:.9rem}.field{min-width:0;display:flex;flex-direction:column;gap:.36rem}label{color:var(--label);font-size:.65rem;text-transform:uppercase}input,select{width:100%;min-height:34px;padding:.55rem .7rem;border:1px solid rgba(255,255,255,.08);border-radius:8px;outline:none;color:var(--text);background:var(--field);font:inherit;font-size:.75rem}select{border-color:rgba(255,255,255,.1);color:var(--text);appearance:none;background-image:linear-gradient(45deg,transparent 50%,#918c9d 50%),linear-gradient(135deg,#918c9d 50%,transparent 50%);background-position:calc(100% - 14px) 14px,calc(100% - 10px) 14px;background-size:5px 5px;background-repeat:no-repeat}input::placeholder{color:#777282}input:focus,select:focus{border-color:rgba(60,151,255,.55);box-shadow:0 0 0 2px rgba(60,151,255,.12)}.table-wrap{overflow-x:auto}.table{width:100%;border-collapse:collapse;font-size:.72rem}.table th{padding:.7rem;text-align:left;color:#dfe8f7;background:#171521;white-space:nowrap}.table th:first-child{border-radius:7px 0 0 7px}.table th:last-child{border-radius:0 7px 7px 0}.table td{padding:.7rem;border-bottom:1px solid rgba(255,255,255,.06);color:var(--muted);white-space:nowrap}.table td:nth-child(2){color:var(--accent);font-weight:700}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    @media(max-width:800px){.layout{grid-template-columns:1fr}.sidebar{min-height:auto}.main{padding:.75rem}.filter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.header{flex-direction:column}.toolbar{width:100%}.filter-grid{grid-template-columns:1fr}}
+  
+    /* Fondo azul uniforme de la interfaz */
+    body { background: radial-gradient(circle at 82% 4%, rgba(60,151,255,.18), transparent 18%), radial-gradient(circle at 0 42%, rgba(60,151,255,.08), transparent 20%), linear-gradient(180deg, #07070a 0%, #08080c 100%) !important; }
+    /* Estilo visual azul uniforme */
+    body { background: #060b13 !important; }
+    .layout, .app { background: #060b13 !important; }
+    .sidebar, .app > .sidebar { background: #09121f !important; border-right-color: rgba(60,151,255,.12) !important; }
+    main, .main, .main-wrap, .content, .content-layout { background: transparent !important; }
+    .nav-item > a:not(#logoutButton), .nav > a:not(#logoutButton) { background: rgba(17,25,36,.9) !important; border-color: transparent !important; }
+    .nav-item > a:not(#logoutButton):hover, .nav-item > a:not(#logoutButton).active, .nav > a:not(#logoutButton):hover, .nav > a:not(#logoutButton).active { background: rgba(60,151,255,.12) !important; border-color: rgba(60,151,255,.3) !important; }
+    main > .page, main > .panel, main > .content, main > .content-shell, main > .card-wrap, .page, .panel, .content-shell, .card-wrap, .main-wrap { background: linear-gradient(180deg, rgba(9,18,31,.98), rgba(8,13,22,.98)) !important; border-color: rgba(60,151,255,.25) !important; box-shadow: 0 20px 60px rgba(0,0,0,.46), inset 0 1px 0 rgba(60,151,255,.04) !important; }
+    .section, .card, .panel-card, .table-panel, .table-card, .search-card, .table-wrap, .data-table-wrap { border-color: rgba(60,151,255,.18) !important; }</style>
+  <style>
+    .table th, .table td { text-align: center; }
+  </style>
+  <link rel="stylesheet" href="table-centering.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">FISCALIA GENERAL DE<br>JUSTICIA CIUDAD DE<br>MEXICO</div>
+      <nav class="nav">
+     <div class="nav-item"><a href="dashboard.html">Mi Perfil</a></div>
+      <div class="nav-item"><a href="#" class="has-submenu">Catalogos</a><div class="submenu"><a href="marca.html">Marca</a><a href="marca-v2.html">Marca V2</a><a href="modelo.html">Modelo</a><a href="modelov2.html">Modelo V2</a><a href="codigoinventario.html">Inventario</a><a href="codigoinventariov2.html">Inventario V2</a><a href="inmueble.html">Inmueble</a><a href="inmueblev2.html">Inmueble V2</a><a href="enlace.html">Enlace</a><a href="enlacev2.html">Enlace V2</a><a href="ua.html">U.A.</a><a href="uav2.html">U.A. V2</a><a href="versionsisoperativos.html">Version Sist-Operativo</a><a href="versionsisoperativosv2.html">Version Sist-Operativo V2</a><a href="versionantivirus.html">Version Anti-Virus</a><a href="versionantivirusv2.html">Version Anti-Virus V2</a><a href="versionmsoffice.html">Version MS-Office</a><a href="versionmsofficev2.html">Version MS-Office V2</a><a href="cpuprocesador.html">CPU-Procesador</a><a href="cpuprocesadorv2.html">CPU-Procesador V2</a><a href="capacidadhd.html">Capacidad HD</a><a href="capacidadhdv2.html">Capacidad HD V2</a><a href="cantidadram.html">Cantidad RAM</a><a href="cantidadramv2.html">Cantidad RAM V2</a></div></div>
+      <div class="nav-item"><a href="#" class="has-submenu">Administracion</a><div class="submenu"><a href="altabajausuariocic.html">Alta-Baja Usuario-CIC</a><a href="cambiopasswordusuariocic.html">Cambio Password Usuario-CIC</a><a href="consultacambiopasswordusuariocic.html">Consulta Cambio Password Usuario-CIC</a></div></div>
+      <div class="nav-item"><a href="#" class="has-submenu">Movimientos SSIU</a><div class="submenu"><a href="entradadebienesaexistencias.html">Entrada de Bienes A Existencias</a><a href="entregaaua.html">Entrega A.U.A.</a><a href="recepcionssiu.html">Recepcion en SSIU</a><a href="bajadeinventario.html">Baja de Inventario</a><a href="cambioetiquetasporgarantia.html">Cambio Etiquetas por Garantia</a><a href="entradabienesdereuso.html">Entrada Bienes de Re-uso</a><a href="consultaenregarecepcionbaja.html">Consulta Entrega Recepcion Baja</a></div></div>
+      <div class="nav-item"><a href="#" class="has-submenu">Movimientos UA</a><div class="submenu"><a href="movimientosenua.html">Movimientos En U.A.</a><a href="datostecnicosdebien.html">Datos Tecnicos de Bien</a><a href="resguardodebien.html">Resguardo de Bien</a><a href="consultabienespornumeroempleado.html">Consulta Bienes por Num. Empleado</a></div></div>
+      <div class="nav-item"><a href="#" class="has-submenu">Consultas</a><div class="submenu"><a href="consultabien.html">Consulta Bien</a><a href="consultabienesporua.html">Consulta Bienes por U.A.</a><a href="consultadatostecnicosporua.html">Consulta Datos Tecnicos por U.A.</a><a href="consultapormodelototal.html">Consulta por Modelo Total</a><a href="consultapormodelomarcainventario.html">Consulta por Modelo, Marca, Inventario</a><a href="consultatotaldebienes.html">Consulta Total de Bienes</a><a href="consultadecierresua.html">Consulta de Cierre U.A.</a><a href="consultadebienesporuaporusuario.html">Consulta de Bienes por U.A. por Usuario</a><a href="consultadebienesporip.html">Consulta de Bienes por IP</a><a href="consultatotaldebienesver2.html">Consulta Total de Bienes Ver. 2</a><a href="extraerreportetotaldebienesversion2.html">Extraer reporte total de bienes Version 2</a></div></div>
+      <div class="nav-item"><a href="inicio-sesion.html" id="logoutButton">Cerrar Sesion</a></div>    </nav><div class="sidebar-footer"><button type="button">Sesion Activa</button></div></aside>
+
+    <main class="main">
+      <div class="page">
+        <header class="header">
+          <div><h1>Consulta Entregas-Recepciones-Bajas de UA</h1><p>Modulo integral de auditoria, exportacion y consulta historica de movimientos patrimoniales.</p></div>
+          <div class="toolbar" aria-label="Herramientas">
+            <button class="icon-button primary" type="button" title="Buscar" aria-label="Buscar" data-action="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="5.8"></circle><path d="m15.2 15.2 4.2 4.2"></path></svg></button>
+            <button class="icon-button" type="button" title="Nuevo" aria-label="Nuevo" data-action="new"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
+            <button class="icon-button" type="button" title="Actualizar" aria-label="Actualizar" data-action="refresh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5"></path><path d="M19 12a7 7 0 1 1-2-4.9L20 12"></path></svg></button>
+            <button class="icon-button" type="button" title="Descargar" aria-label="Descargar" data-action="download"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"></path><path d="m7 11 5 5 5-5"></path><path d="M5 20h14"></path></svg></button>
+            <button class="icon-button" type="button" title="Copiar" aria-label="Copiar" data-action="copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="1.5"></rect><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"></path></svg></button>
+            <button class="icon-button" type="button" title="Limpiar" aria-label="Limpiar" data-action="clear"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12 9 6h11a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-6-6Z"></path><path d="m11 9 6 6m0-6-6 6"></path></svg></button>
+          </div>
+        </header>
+        <section class="section">
+          <h2 class="section-title">Filtro Movimiento y Periodo</h2>
+          <div class="filter-grid">
+            <div class="field"><label for="reporte">Reporte de</label><select id="reporte"><option>Selecciona una opcion</option><option>Entrega UA</option><option>Baja inventario</option><option>Recepcion SSIU</option></select></div>
+            <div class="field"><label for="detalle">Detalle</label><select id="detalle"><option>Sin detalle</option><option>Con detalle</option></select></div>
+            <div class="field"><label for="periodo-desde">Periodo de</label><input id="periodo-desde" type="date"></div>
+            <div class="field"><label for="periodo-hasta">A</label><input id="periodo-hasta" type="date"></div>
+          </div>
+        </section>
+        <section class="section">
+          <h2 class="section-title" style="color:#f5f3f8">Relacion de Movimientos U.A.</h2>
+          <div class="table-wrap"><table class="table"><thead><tr id="movementHeaders"><th>Folio Mov.</th><th>Tipo Movimiento</th><th>Unidad Administrativa Destino / Origen</th><th>Fecha Reg.</th><th>Responsable</th></tr></thead><tbody id="movementRows"></tbody></table></div>
+          <div id="message" class="sr-only" role="status" aria-live="polite"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script src="database.js"></script>
+  <script src="database-sources.js"></script>
+  <script src="database-demo.js"></script>
+  <script>
+    (function () {
+      var report = document.getElementById('reporte');
+      var detail = document.getElementById('detalle');
+      var fromDate = document.getElementById('periodo-desde');
+      var toDate = document.getElementById('periodo-hasta');
+      var rowsElement = document.getElementById('movementRows');
+      var message = document.getElementById('message');
+      var filteredRecords = [];
+      var reportTypes = [
+        { label: 'Entrega UA', storageKey: 'fgj_entregas_ua', type: 'Entrega UA', unitKey: 'unidad', responsibleKeys: ['nombre', 'paterno', 'materno'], dateKey: 'fecha' },
+        { label: 'Recepcion SSIU', storageKey: 'fgj_recepciones_ssiu', type: 'Recepción SSIU', unitKey: 'ua', responsibleKeys: ['recibeNombre', 'recibePaterno', 'recibeMaterno'], dateKey: 'fecha' },
+        { label: 'Baja inventario', storageKey: 'fgj_bajas_inventario', type: 'Baja de inventario', unitKey: 'area', responsibleKeys: ['firmante'], dateKey: 'fecha' }
+      ];
+
+      function showMessage(text, isError) {
+        message.textContent = text;
+        message.style.color = isError ? '#ff9aa5' : 'var(--muted)';
+      }
+
+      function parseDate(value) {
+        var text = String(value || '').trim();
+        var match = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(text);
+        if (match) {
+          var date = new Date(Number(match[3]), Number(match[2]) - 1, Number(match[1]));
+          if (date.getFullYear() === Number(match[3]) && date.getMonth() === Number(match[2]) - 1 && date.getDate() === Number(match[1])) {
+            return date.getTime();
+          }
+          return null;
+        }
+        var isoMatch = /^(\d{4})-(\d{2})-(\d{2})/.exec(text);
+        if (isoMatch) {
+          var isoDate = new Date(Number(isoMatch[1]), Number(isoMatch[2]) - 1, Number(isoMatch[3]));
+          if (isoDate.getFullYear() === Number(isoMatch[1]) &&
+              isoDate.getMonth() === Number(isoMatch[2]) - 1 &&
+              isoDate.getDate() === Number(isoMatch[3])) {
+            return isoDate.getTime();
+          }
+          return null;
+        }
+        return null;
+      }
+
+      function readFilter() {
+        return {
+          report: report.value,
+          detail: detail.value,
+          from: fromDate.value.trim(),
+          to: toDate.value.trim()
+        };
+      }
+
+      function readRecords(definition) {
+        var raw = localStorage.getItem(definition.storageKey);
+        if (!raw) return [];
+        var records = JSON.parse(raw);
+        if (!Array.isArray(records) || records.some(function (record) {
+          return !record || !record.values || typeof record.folio !== 'string';
+        })) {
+          throw new Error('Los datos guardados de ' + definition.label + ' tienen un formato inválido.');
+        }
+        return records.map(function (record) {
+          var values = record.values;
+          return {
+            folio: record.folio,
+            type: definition.type,
+            unit: values[definition.unitKey] || '',
+            date: values[definition.dateKey] || '',
+            responsible: definition.responsibleKeys.map(function (key) { return values[key] || ''; }).filter(Boolean).join(' '),
+            details: [
+              values.inventario || '',
+              values.modelo || '',
+              values.marca || '',
+              values.descripcion || values.causa || '',
+              [values.serie, values.condicion].filter(Boolean).join(' / ')
+            ]
+          };
+        });
+      }
+
+      function getRecords(filter) {
+        var definitions = report.value === 'Selecciona una opcion'
+          ? reportTypes
+          : reportTypes.filter(function (definition) { return definition.label === filter.report; });
+        return definitions.reduce(function (all, definition) {
+          return all.concat(readRecords(definition));
+        }, []);
+      }
+
+      function renderRecords(records) {
+        rowsElement.replaceChildren();
+        var headerRow = document.getElementById('movementHeaders');
+        var headers = ['Folio Mov.', 'Tipo Movimiento', 'Unidad Administrativa Destino / Origen', 'Fecha Reg.', 'Responsable'];
+        if (detail.value === 'Con detalle') {
+          headers = headers.concat(['CVE inventario', 'Modelo', 'Marca', 'Descripción / causa', 'Serie / condición']);
+        }
+        headerRow.replaceChildren();
+        headers.forEach(function (label) {
+          var cell = document.createElement('th');
+          cell.textContent = label;
+          headerRow.appendChild(cell);
+        });
+        records.forEach(function (record) {
+          var row = rowsElement.insertRow();
+          var values = [record.folio, record.type, record.unit, record.date, record.responsible];
+          if (detail.value === 'Con detalle') values = values.concat(record.details);
+          values.forEach(function (value) {
+            row.insertCell().textContent = value || '-';
+          });
+        });
+      }
+
+      function runSearch() {
+        var filter = readFilter();
+        var from = filter.from ? parseDate(filter.from) : null;
+        var to = filter.to ? parseDate(filter.to) : null;
+        if ((filter.from && from === null) || (filter.to && to === null)) {
+          showMessage('Selecciona fechas válidas para el periodo de consulta.', true);
+          return;
+        }
+        if (from !== null && to !== null && from > to) {
+          showMessage('La fecha inicial no puede ser posterior a la fecha final.', true);
+          return;
+        }
+        try {
+          filteredRecords = getRecords(filter).filter(function (record) {
+            var timestamp = parseDate(record.date);
+            if (from !== null && (timestamp === null || timestamp < from)) return false;
+            if (to !== null && (timestamp === null || timestamp > to + 86399999)) return false;
+            return true;
+          });
+          renderRecords(filteredRecords);
+          showMessage(filteredRecords.length
+            ? filteredRecords.length + ' movimiento' + (filteredRecords.length === 1 ? '' : 's') + ' encontrado' + (filteredRecords.length === 1 ? '' : 's') + ' en los registros locales.'
+            : 'No hay movimientos que coincidan con esos filtros en los registros locales.', false);
+        } catch (error) {
+          console.error('No se pudieron consultar los movimientos locales.', error);
+          showMessage('No se pudieron leer los movimientos guardados en este navegador.', true);
+        }
+      }
+
+      document.querySelector('[data-action="search"]').addEventListener('click', runSearch);
+
+      document.querySelector('[data-action="new"]').addEventListener('click', function () {
+        report.selectedIndex = 0;
+        detail.selectedIndex = 0;
+        fromDate.value = '';
+        toDate.value = '';
+        runSearch();
+      });
+
+      document.querySelector('[data-action="refresh"]').addEventListener('click', runSearch);
+
+      function exportCsv() {
+        if (!filteredRecords.length) {
+          showMessage('Primero busca movimientos; no hay resultados para exportar o copiar.', true);
+          return '';
+        }
+        var headers = ['Folio Mov.', 'Tipo Movimiento', 'Unidad Administrativa Destino / Origen', 'Fecha Reg.', 'Responsable'];
+        var rows = filteredRecords.map(function (record) {
+          var values = [record.folio, record.type, record.unit, record.date, record.responsible];
+          if (detail.value === 'Con detalle') values = values.concat(record.details);
+          return values;
+        });
+        if (detail.value === 'Con detalle') {
+          headers = headers.concat(['CVE inventario', 'Modelo', 'Marca', 'Descripción / causa', 'Serie / condición']);
+        }
+        return '\uFEFF' + [headers].concat(rows).map(function (row) {
+          return row.map(function (value) {
+            return '"' + String(value || '').replace(/"/g, '""') + '"';
+          }).join(',');
+        }).join('\r\n');
+      }
+
+      document.querySelector('[data-action="download"]').addEventListener('click', function () {
+        var csv = exportCsv();
+        if (!csv) return;
+        var url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+        var link = document.createElement('a');
+        link.href = url;
+        link.download = 'consulta_entregas_recepciones_bajas.csv';
+        link.click();
+        window.setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        showMessage('Resultados exportados en archivo compatible con Excel.', false);
+      });
+
+      document.querySelector('[data-action="copy"]').addEventListener('click', function () {
+        var csv = exportCsv();
+        if (!csv) return;
+        if (!navigator.clipboard || !navigator.clipboard.writeText) {
+          showMessage('El navegador no permite copiar desde este archivo local.', true);
+          return;
+        }
+        var headers = ['Folio Mov.', 'Tipo Movimiento', 'Unidad Administrativa Destino / Origen', 'Fecha Reg.', 'Responsable'];
+        var rows = filteredRecords.map(function (record) {
+          var values = [record.folio, record.type, record.unit, record.date, record.responsible];
+          if (detail.value === 'Con detalle') values = values.concat(record.details);
+          return values;
+        });
+        if (detail.value === 'Con detalle') {
+          headers = headers.concat(['CVE inventario', 'Modelo', 'Marca', 'Descripción / causa', 'Serie / condición']);
+        }
+        var text = [headers].concat(rows).map(function (row) {
+          return row.map(function (value) { return String(value || '').replace(/[\t\r\n]/g, ' '); }).join('\t');
+        }).join('\n');
+        navigator.clipboard.writeText(text).then(function () {
+          showMessage('Resultados copiados al portapapeles.', false);
+        }).catch(function (error) {
+          console.error('No se pudieron copiar los resultados.', error);
+          showMessage('No se pudieron copiar los resultados. Revisa los permisos del navegador.', true);
+        });
+      });
+
+      document.querySelector('[data-action="clear"]').addEventListener('click', function () {
+        report.selectedIndex = 0;
+        detail.selectedIndex = 0;
+        fromDate.value = '';
+        toDate.value = '';
+        filteredRecords = [];
+        renderRecords(filteredRecords);
+        showMessage('Filtros y resultados limpiados.', false);
+      });
+    }());
+  </script>
+  <script src="toolbar.js"></script>
+</body>
+</html>

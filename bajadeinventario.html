@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Baja de Inventario</title>
+  <style>
+    :root{color-scheme:dark;--bg:#08080c;--field:#181622;--text:#f5f3f8;--muted:#928d9f;--label:#a6a1b1;--border:rgba(255,255,255,.1);--accent:#3c97ff;--accent-soft:rgba(60,151,255,.18)}
+    *{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Inter,"Segoe UI",Arial,sans-serif}body{min-height:100vh;color:var(--text);background:radial-gradient(circle at 82% 4%,rgba(60,151,255,.18),transparent 18%),radial-gradient(circle at 0 42%,rgba(60,151,255,.1),transparent 20%),linear-gradient(180deg,#07070a 0%,var(--bg) 100%)}
+    .layout{display:grid;grid-template-columns:260px 1fr;min-height:100vh}.sidebar{padding:1.2rem 1.1rem 1rem;background:#0b0a10;border-right:1px solid rgba(255,255,255,.06);display:flex;flex-direction:column;gap:1rem}.brand{padding:.5rem 0;color:#f5f3f8;text-align:center;font-size:.78rem;font-weight:800;letter-spacing:.1em;line-height:1.2}.nav{display:grid;gap:.45rem}.nav-item{position:relative}.nav-item>a{display:flex;align-items:center;justify-content:space-between;min-height:46px;padding:.75rem .9rem;border:1px solid transparent;border-radius:12px;color:var(--text);background:rgba(255,255,255,.03);text-decoration:none;font-size:.85rem;font-weight:600}.nav-item>a:hover{border-color:rgba(60,151,255,.35);background:var(--accent-soft)}.nav-item>a.has-submenu::after{content:"+";color:var(--muted)}.submenu{position:absolute;top:calc(100% + .3rem);left:0;z-index:20;width:max-content;min-width:260px;max-width:340px;max-height:360px;overflow-y:auto;padding:.35rem 0;border:1px solid var(--border);border-radius:14px;background:#121019;box-shadow:0 20px 50px rgba(0,0,0,.45);opacity:0;visibility:hidden;transform:translateY(-6px);transition:.18s ease}.nav-item:hover .submenu,.nav-item.submenu-open .submenu{opacity:1;visibility:visible;transform:translateY(0)}.submenu a{display:block;padding:.65rem .9rem;color:var(--text);text-decoration:none;font-size:.78rem;white-space:nowrap}.submenu a:hover,.submenu a.active{background:var(--accent-soft)}.sidebar-footer{margin-top:auto}.sidebar-footer button{width:100%;padding:.7rem;border:1px solid rgba(34,197,94,.55);border-radius:10px;color:#eafff0;background:rgba(34,197,94,.12);font-weight:700}#logoutButton{color:#ff9aaa}#logoutButton:hover{color:#ff5a6a;border-color:rgba(255,90,106,.45);background:rgba(255,90,106,.14)}
+    .main{min-width:0;padding:0}.page{width:100%;min-height:100vh;margin:0;padding:1.2rem;background:linear-gradient(180deg,rgba(9,9,13,.98),rgba(11,10,15,.98));border:1px solid var(--border);border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.025)}.header{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:1rem}.header h1{margin:0;font-size:clamp(1.45rem,2.2vw,2rem);letter-spacing:-.025em}.header p{margin:.3rem 0 0;color:var(--muted);font-size:.85rem}.toolbar{display:flex;align-items:center;justify-content:flex-end;gap:.5rem;flex-wrap:wrap;flex-shrink:0}.icon-button{display:inline-grid;place-items:center;width:40px;height:40px;padding:0;border:1px solid rgba(255,255,255,.08);border-radius:11px;color:#edf5ff;background:#111a27;cursor:pointer;transition:background .2s ease,border-color .2s ease,box-shadow .2s ease}.icon-button svg{display:block;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}.icon-button.primary{border-color:#3c97ff;color:#fff;background:linear-gradient(180deg,#439dff,#2b82ef);box-shadow:0 6px 16px rgba(60,151,255,.35)}.icon-button:hover{color:#fff;border-color:var(--accent);background:var(--accent-soft)}.icon-button.primary:hover{background:#2b82ef}
+    .section{min-width:0;padding:1rem;border:1px solid var(--border);border-radius:15px;background:linear-gradient(180deg,rgba(15,14,20,.96),rgba(11,10,15,.96))}.section+.section{margin-top:1rem}.section-title{margin:0 0 .95rem;color:var(--accent);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;font-weight:800}.form-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.72rem .9rem}.field{min-width:0;display:flex;flex-direction:column;gap:.36rem}.field.span-2{grid-column:span 2}.field.span-4{grid-column:1/-1}label{color:var(--label);font-size:.65rem;text-transform:uppercase}input,select{width:100%;min-height:34px;padding:.55rem .7rem;border:1px solid rgba(255,255,255,.08);border-radius:8px;outline:none;color:var(--text);background:var(--field);font:inherit;font-size:.75rem}input::placeholder{color:#777282}input:focus,select:focus{border-color:rgba(60,151,255,.65);box-shadow:0 0 0 2px rgba(60,151,255,.1)}select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#918c9d 50%),linear-gradient(135deg,#918c9d 50%,transparent 50%);background-position:calc(100% - 14px) 14px,calc(100% - 10px) 14px;background-size:5px 5px;background-repeat:no-repeat}.radio-group{display:flex;align-items:center;gap:.8rem;min-height:34px}.radio{display:flex;align-items:center;gap:.35rem;color:#d4d0da;font-size:.75rem}.radio input{width:14px;min-height:14px;accent-color:var(--accent)}.primary-button{min-height:34px;padding:.5rem .9rem;border:1px solid var(--accent);border-radius:8px;color:#fff;background:linear-gradient(180deg,rgba(60,151,255,.18),rgba(60,151,255,.05));font-size:.72rem;font-weight:700;cursor:pointer}.primary-button:hover{background:var(--accent)}.empty-state{margin-top:1rem;padding:.8rem;color:var(--muted);text-align:center;font-size:.75rem;border-top:1px solid rgba(255,255,255,.06)}
+    @media(max-width:800px){.layout{grid-template-columns:1fr}.sidebar{min-height:auto}.main{padding:.75rem}.form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.header{flex-direction:column}.form-grid{grid-template-columns:1fr}.field.span-2,.field.span-4{grid-column:auto}}
+  
+    /* Fondo azul uniforme de la interfaz */
+    body { background: radial-gradient(circle at 82% 4%, rgba(60,151,255,.18), transparent 18%), radial-gradient(circle at 0 42%, rgba(60,151,255,.08), transparent 20%), linear-gradient(180deg, #07070a 0%, #08080c 100%) !important; }
+    /* Estilo visual azul uniforme */
+    body { background: #060b13 !important; }
+    .layout, .app { background: #060b13 !important; }
+    .sidebar, .app > .sidebar { background: #09121f !important; border-right-color: rgba(60,151,255,.12) !important; }
+    main, .main, .main-wrap, .content, .content-layout { background: transparent !important; }
+    .nav-item > a:not(#logoutButton), .nav > a:not(#logoutButton) { background: rgba(17,25,36,.9) !important; border-color: transparent !important; }
+    .nav-item > a:not(#logoutButton):hover, .nav-item > a:not(#logoutButton).active, .nav > a:not(#logoutButton):hover, .nav > a:not(#logoutButton).active { background: rgba(60,151,255,.12) !important; border-color: rgba(60,151,255,.3) !important; }
+    main > .page, main > .panel, main > .content, main > .content-shell, main > .card-wrap, .page, .panel, .content-shell, .card-wrap, .main-wrap { background: linear-gradient(180deg, rgba(9,18,31,.98), rgba(8,13,22,.98)) !important; border-color: rgba(60,151,255,.25) !important; box-shadow: 0 20px 60px rgba(0,0,0,.46), inset 0 1px 0 rgba(60,151,255,.04) !important; }
+    .section, .card, .panel-card, .table-panel, .table-card, .search-card, .table-wrap, .data-table-wrap { border-color: rgba(60,151,255,.18) !important; }</style>
+  <link rel="stylesheet" href="table-centering.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar"><div class="brand">FISCALIA GENERAL DE<br>JUSTICIA CIUDAD DE<br>MEXICO</div><nav class="nav">
+      <div class="nav-item"><a href="dashboard.html">Mi Perfil</a></div>
+      <div class="nav-item"><a href="#" class="has-submenu">Catalogos</a><div class="submenu"><a href="marca.html">Marca</a><a href="marca-v2.html">Marca V2</a><a href="modelo.html">Modelo</a><a href="modelov2.html">Modelo V2</a><a href="codigoinventario.html">Inventario</a><a href="codigoinventariov2.html">Inventario V2</a><a href="inmueble.html">Inmueble</a><a href="inmueblev2.html">Inmueble V2</a><a href="enlace.html">Enlace</a><a href="enlacev2.html">Enlace V2</a><a href="ua.html">U.A.</a><a href="uav2.html">U.A. V2</a><a href="versionsisoperativos.html">Version Sist-Operativo</a><a href="versionsisoperativosv2.html">Version Sist-Operativo V2</a><a href="versionantivirus.html">Version Anti-Virus</a><a href="versionantivirusv2.html">Version Anti-Virus V2</a><a href="versionmsoffice.html">Version MS-Office</a><a href="versionmsofficev2.html">Version MS-Office V2</a><a href="cpuprocesador.html">CPU-Procesador</a><a href="cpuprocesadorv2.html">CPU-Procesador V2</a><a href="capacidadhd.html">Capacidad HD</a><a href="capacidadhdv2.html">Capacidad HD V2</a><a href="cantidadram.html">Cantidad RAM</a><a href="cantidadramv2.html">Cantidad RAM V2</a></div></div>
+      <div class="nav-item"><a href="#" class="has-submenu">Administracion</a><div class="submenu"><a href="altabajausuariocic.html">Alta-Baja Usuario-CIC</a><a href="cambiopasswordusuariocic.html">Cambio Password Usuario-CIC</a><a href="consultacambiopasswordusuariocic.html">Consulta Cambio Password Usuario-CIC</a></div></div>
+      <div class="nav-item"><a href="#" class="has-submenu">Movimientos SSIU</a><div class="submenu"><a href="entradadebienesaexistencias.html">Entrada de Bienes A Existencias</a><a href="entregaaua.html">Entrega A.U.A.</a><a href="recepcionssiu.html">Recepcion en SSIU</a><a href="bajadeinventario.html">Baja de Inventario</a><a href="cambioetiquetasporgarantia.html">Cambio Etiquetas por Garantia</a><a href="entradabienesdereuso.html">Entrada Bienes de Re-uso</a><a href="consultaenregarecepcionbaja.html">Consulta Entrega Recepcion Baja</a></div></div>
+      <div class="nav-item"><a href="#" class="has-submenu">Movimientos UA</a><div class="submenu"><a href="movimientosenua.html">Movimientos En U.A.</a><a href="datostecnicosdebien.html">Datos Tecnicos de Bien</a><a href="resguardodebien.html">Resguardo de Bien</a><a href="consultabienespornumeroempleado.html">Consulta Bienes por Num. Empleado</a></div></div>
+      <div class="nav-item"><a href="#" class="has-submenu">Consultas</a><div class="submenu"><a href="consultabien.html">Consulta Bien</a><a href="consultabienesporua.html">Consulta Bienes por U.A.</a><a href="consultadatostecnicosporua.html">Consulta Datos Tecnicos por U.A.</a><a href="consultapormodelototal.html">Consulta por Modelo Total</a><a href="consultapormodelomarcainventario.html">Consulta por Modelo, Marca, Inventario</a><a href="consultatotaldebienes.html">Consulta Total de Bienes</a><a href="consultadecierresua.html">Consulta de Cierre U.A.</a><a href="consultadebienesporuaporusuario.html">Consulta de Bienes por U.A. por Usuario</a><a href="consultadebienesporip.html">Consulta de Bienes por IP</a><a href="consultatotaldebienesver2.html">Consulta Total de Bienes Ver. 2</a><a href="extraerreportetotaldebienesversion2.html">Extraer reporte total de bienes Version 2</a></div></div>
+      <div class="nav-item"><a href="inicio-sesion.html" id="logoutButton">Cerrar Sesion</a></div>    </nav><div class="sidebar-footer"><button type="button">Sesion Activa</button></div></aside>
+    <main class="main"><div class="page">
+      <header class="header"><div><h1>Baja de Inventario</h1><p>Registro, dictaminacion y tramite oficial para desincorporar activos del inventario institucional.</p></div>
+        <div class="toolbar" aria-label="Herramientas">
+          <button class="icon-button primary" type="button" title="Buscar" aria-label="Buscar" data-action="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="5.8"></circle><path d="m15.2 15.2 4.2 4.2"></path></svg></button>
+          <button class="icon-button" type="button" title="Nuevo" aria-label="Nuevo" data-action="new"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
+          <button class="icon-button" type="button" title="Actualizar" aria-label="Actualizar" data-action="refresh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5"></path><path d="M19 12a7 7 0 1 1-2-4.9L20 12"></path></svg></button>
+          <button class="icon-button" type="button" title="Descargar" aria-label="Descargar" data-action="download"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"></path><path d="m7 11 5 5 5-5"></path><path d="M5 20h14"></path></svg></button>
+          <button class="icon-button" type="button" title="Copiar" aria-label="Copiar" data-action="copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="1.5"></rect><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"></path></svg></button>
+          <button class="icon-button" type="button" title="Limpiar" aria-label="Limpiar" data-action="clear"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12 9 6h11a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-6-6Z"></path><path d="m11 9 6 6m0-6-6 6"></path></svg></button>
+        </div></header>
+      <section class="section"><h2 class="section-title">Baja solicitada</h2><div class="form-grid"><div class="field"><label>Estado tramite</label><div class="radio-group"><label class="radio"><input type="radio" name="estado" value="nueva" checked>Nueva</label><label class="radio"><input type="radio" name="estado" value="existente">Existente</label></div></div><div class="field"><label for="folio">Folio SSIU/BAJ</label><input id="folio" placeholder="BAJ-2026-015"></div><div class="field"><label for="fecha">Fecha elabora</label><input id="fecha" type="date"></div><div class="field span-2"><label for="expediente">Expediente</label><input id="expediente" placeholder="EXP-FGJ-992-A"></div><div class="field span-2"><label for="area">Area solicitante</label><select id="area"><option>Seleccione un area</option><option>Informatica</option><option>Recursos Materiales</option></select></div></div></section>
+      <section class="section"><h2 class="section-title">Personal responsable</h2><div class="form-grid"><div class="field"><label for="firmante">Nombre firmante</label><input id="firmante" placeholder="Lic. Sergio Ruiz"></div><div class="field"><label for="puesto">Puesto</label><input id="puesto" placeholder="Director Administrativo"></div><div class="field"><label for="rad">RAD</label><input id="rad" placeholder="50410"></div><div class="field"><label for="subdirector">Sub dir. inventarios</label><input id="subdirector" placeholder="Ing. Elena Torres"></div><div class="field"><label for="auxiliar">Puesto auxiliar</label><input id="auxiliar" placeholder="Subdirectora"></div><div class="field"><label for="radAuxiliar">RAD</label><input id="radAuxiliar" placeholder="33891"></div></div></section>
+      <section class="section"><h2 class="section-title">Especificaciones del bien desincorporado</h2><div class="form-grid"><div class="field"><label for="tipo">Tipo de bien</label><select id="tipo"><option>Equipo de Computo</option><option>Mobiliario</option></select></div><div class="field"><label for="inventario">CVE inventario</label><input id="inventario" placeholder="CVE-99281-2026"></div><div class="field"><label for="modelo">Modelo</label><input id="modelo" placeholder="ProDesk 800"></div><div class="field"><label for="marca">Marca</label><input id="marca" placeholder="HP"></div><div class="field"><label for="causa">Causas de baja</label><input id="causa" placeholder="Falla tecnica grave o incosteabilidad de..."></div><div class="field"><label for="documentos">Documentos soporte</label><input id="documentos" placeholder="Dictamen Tecnico FGJ-04"></div><div class="field"><label for="oficio">Oficio referencia</label><input id="oficio" placeholder="OF-7721-2026"></div><div class="field"><label>&nbsp;</label><button class="primary-button" id="registrar" type="button">Registrar Baja</button></div></div><div id="message" class="empty-state" role="status" aria-live="polite">Capture los datos para registrar la baja.</div></section>
+    </div></main>
+  </div>
+  <script>
+    document.querySelectorAll('.has-submenu').forEach(function (trigger) {
+      trigger.addEventListener('click', function (event) {
+        event.preventDefault();
+        this.parentElement.classList.toggle('submenu-open');
+      });
+    });
+
+    (function () {
+      var storageKey = 'fgj_bajas_inventario';
+      var fieldIds = ['folio', 'fecha', 'expediente', 'area', 'firmante', 'puesto', 'rad', 'subdirector', 'auxiliar', 'radAuxiliar', 'tipo', 'inventario', 'modelo', 'marca', 'causa', 'documentos', 'oficio'];
+      var message = document.getElementById('message');
+      var editingFolio = null;
+
+      function showMessage(text, isError) {
+        message.textContent = text;
+        message.style.color = isError ? '#ff9aa5' : 'var(--muted)';
+      }
+
+      function readRecords() {
+        var raw = localStorage.getItem(storageKey);
+        if (!raw) return [];
+        var records = JSON.parse(raw);
+        if (!Array.isArray(records) || records.some(function (record) {
+          return !record || typeof record.folio !== 'string' || !record.values;
+        })) {
+          throw new Error('El almacenamiento de bajas tiene un formato inválido.');
+        }
+        return records;
+      }
+
+      function toStoredDateValue(value) {
+        var match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(value || ''));
+        return match ? match[3] + '/' + match[2] + '/' + match[1] : value;
+      }
+
+      function toDateInputValue(value) {
+        var match = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(String(value || ''));
+        return match ? match[3] + '-' + match[2] + '-' + match[1] : value;
+      }
+
+      function getFormValues() {
+        var values = {};
+        fieldIds.forEach(function (id) {
+          var value = document.getElementById(id).value;
+          values[id] = id === 'fecha' ? toStoredDateValue(value) : value;
+        });
+        var estado = document.querySelector('input[name="estado"]:checked');
+        return { folio: values.folio.trim(), values: values, estado: estado ? estado.value : 'nueva' };
+      }
+
+      function loadRecord(record) {
+        fieldIds.forEach(function (id) {
+          var value = record.values[id] || '';
+          document.getElementById(id).value = id === 'fecha' ? toDateInputValue(value) : value;
+        });
+        var estado = document.querySelector('input[name="estado"][value="' + record.estado + '"]');
+        if (estado) estado.checked = true;
+        editingFolio = record.folio;
+      }
+
+      function clearForm() {
+        fieldIds.forEach(function (id) {
+          var field = document.getElementById(id);
+          if (field.tagName === 'SELECT') field.selectedIndex = 0;
+          else field.value = '';
+        });
+        document.querySelector('input[name="estado"][value="nueva"]').checked = true;
+        editingFolio = null;
+      }
+
+      document.querySelector('[data-action="new"]').addEventListener('click', function () {
+        clearForm();
+        showMessage('Formulario nuevo. Las bajas guardadas no se modificaron.', false);
+        document.getElementById('folio').focus();
+      });
+
+      document.getElementById('registrar').addEventListener('click', function () {
+        var record = getFormValues();
+        if (!record.folio || !record.values.inventario || !record.values.causa) {
+          showMessage('Completa el folio, la clave de inventario y la causa de baja antes de guardar.', true);
+          document.getElementById(!record.folio ? 'folio' : !record.values.inventario ? 'inventario' : 'causa').focus();
+          return;
+        }
+        try {
+          var records = readRecords();
+          var index = records.findIndex(function (saved) {
+            return saved.folio.toLocaleLowerCase('es') === record.folio.toLocaleLowerCase('es');
+          });
+          if (editingFolio && editingFolio.toLocaleLowerCase('es') !== record.folio.toLocaleLowerCase('es')) {
+            showMessage('No puedes cambiar el folio al editar una baja. Busca primero el folio correcto.', true);
+            return;
+          }
+          if (index !== -1 && !editingFolio) {
+            showMessage('Ese folio ya existe. Usa Buscar para cargarlo antes de actualizarlo.', true);
+            return;
+          }
+          if (index === -1) records.push(record);
+          else records[index] = record;
+          localStorage.setItem(storageKey, JSON.stringify(records));
+          editingFolio = record.folio;
+          showMessage(index === -1 ? 'Baja guardada en este navegador.' : 'Cambios de la baja guardados en este navegador.', false);
+        } catch (error) {
+          console.error('No se pudo guardar la baja local.', error);
+          showMessage('No se pudo guardar la baja en este navegador.', true);
+        }
+      });
+
+      document.querySelector('[data-action="search"]').addEventListener('click', function () {
+        var folio = document.getElementById('folio').value.trim();
+        if (!folio) {
+          showMessage('Escribe el folio SSIU/BAJ que deseas buscar.', true);
+          document.getElementById('folio').focus();
+          return;
+        }
+        try {
+          var record = readRecords().find(function (saved) {
+            return saved.folio.toLocaleLowerCase('es') === folio.toLocaleLowerCase('es');
+          });
+          if (!record) {
+            showMessage('No se encontró ese folio entre las bajas guardadas en este navegador.', true);
+            return;
+          }
+          loadRecord(record);
+          showMessage('Baja guardada cargada. Registra para actualizar los cambios.', false);
+        } catch (error) {
+          console.error('No se pudo buscar la baja.', error);
+          showMessage('No se pudieron leer las bajas guardadas.', true);
+        }
+      });
+
+      document.querySelector('[data-action="refresh"]').addEventListener('click', function () {
+        window.location.reload();
+      });
+
+      function exportText(records, separator) {
+        var headers = ['Folio SSIU/BAJ', 'Fecha elabora', 'Expediente', 'Area solicitante', 'Nombre firmante', 'Puesto', 'RAD', 'Sub dir. inventarios', 'Puesto auxiliar', 'RAD auxiliar', 'Tipo de bien', 'CVE inventario', 'Modelo', 'Marca', 'Causas de baja', 'Documentos soporte', 'Oficio referencia'];
+        return [headers].concat(records.map(function (record) {
+          return fieldIds.map(function (id) { return record.values[id] || ''; });
+        })).map(function (row) {
+          return row.map(function (value) {
+            var text = String(value || '');
+            return separator === ',' ? '"' + text.replace(/"/g, '""') + '"' : text.replace(/[\t\r\n]/g, ' ');
+          }).join(separator);
+        }).join('\r\n');
+      }
+
+      document.querySelector('[data-action="download"]').addEventListener('click', function () {
+        try {
+          var records = readRecords();
+          if (!records.length) {
+            showMessage('No hay bajas guardadas para descargar.', true);
+            return;
+          }
+          var url = URL.createObjectURL(new Blob(['\uFEFF' + exportText(records, ',')], { type: 'text/csv;charset=utf-8' }));
+          var link = document.createElement('a');
+          link.href = url;
+          link.download = 'bajas_inventario.csv';
+          link.click();
+          window.setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+          showMessage('Bajas descargadas en CSV.', false);
+        } catch (error) {
+          console.error('No se pudieron descargar las bajas.', error);
+          showMessage('No se pudieron leer las bajas guardadas para descargar.', true);
+        }
+      });
+
+      document.querySelector('[data-action="copy"]').addEventListener('click', function () {
+        try {
+          var records = readRecords();
+          if (!records.length) {
+            showMessage('No hay bajas guardadas para copiar.', true);
+            return;
+          }
+          if (!navigator.clipboard || !navigator.clipboard.writeText) {
+            showMessage('El navegador no permite copiar desde este archivo local.', true);
+            return;
+          }
+          navigator.clipboard.writeText(exportText(records, '\t')).then(function () {
+            showMessage('Bajas copiadas al portapapeles.', false);
+          }).catch(function (error) {
+            console.error('No se pudieron copiar las bajas.', error);
+            showMessage('No se pudieron copiar las bajas. Revisa los permisos del navegador.', true);
+          });
+        } catch (error) {
+          console.error('No se pudieron leer las bajas para copiar.', error);
+          showMessage('No se pudieron leer las bajas guardadas.', true);
+        }
+      });
+
+      document.querySelector('[data-action="clear"]').addEventListener('click', function () {
+        clearForm();
+        showMessage('Formulario limpiado; las bajas guardadas no se modificaron.', false);
+      });
+    }());
+  </script>
+  <script src="database.js"></script>
+  <script src="database-sources.js"></script>
+  <script src="database-demo.js"></script>
+  <script src="toolbar.js"></script>
+</body>
+</html>

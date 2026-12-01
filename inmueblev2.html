@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catálogo de Tipo de Inmuebles</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #08101e;
+      --bg-deep: #050b13;
+      --panel: rgba(10, 16, 27, 0.96);
+      --panel-2: rgba(14, 20, 30, 0.98);
+      --surface: rgba(12, 19, 28, 0.94);
+      --text: #edf5ff;
+      --muted: #9baec9;
+      --accent: #3c97ff;
+      --accent-strong: #2b7be6;
+      --border: rgba(255,255,255,0.08);
+      --border-blue: rgba(60,151,255,0.25);
+      --danger: #3c97ff;
+      --danger-soft: rgba(60,151,255,0.14);
+      --green: #3ddc97;
+      --green-soft: rgba(61,220,151,0.14);
+      --shadow: 0 30px 80px rgba(0,0,0,0.35);
+    }
+
+    * { box-sizing: border-box; } html { font-size: 16px; } body { font-size: 16px; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Inter, system-ui, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(60,151,255,0.18), transparent 22%),
+        linear-gradient(180deg, #050b13 0%, var(--bg) 100%);
+      color: var(--text);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      padding: 1.2rem 1.1rem 1rem;
+      background: #09121f;
+      border-right: 1px solid rgba(255,255,255,0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      min-height: 100vh;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: .45rem 0;
+      color: #f4f7ff;
+      font-size: .82rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      line-height: 1.02rem;
+    }
+
+    .nav { display: grid; gap: 0.45rem; }
+    .nav-item { position: relative; }
+    .nav-item > a,
+    .nav > a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.9rem 1rem;
+      min-height: 52px;
+      border-radius: 14px;
+      border: 1px solid transparent;
+      text-decoration: none;
+      color: var(--text);
+      background: rgba(17, 25, 36, 0.9);
+      transition: background 0.2s ease, border-color 0.2s ease;
+      font-size: 0.95rem; font-weight: 600;
+    }
+        .nav-item > a:hover,
+    .nav-item > a.active,
+    .nav > a:hover,
+    .nav > a.active {
+      background: rgba(60,151,255,0.10);
+      border-color: rgba(60,151,255,0.30);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.03);
+      transform: translateX(1px);
+    }
+    .nav-item > a.has-submenu::after {
+      content: "+";
+      margin-left: 0.5rem;
+      color: var(--muted);
+      font-size: .8rem;
+      transform: translateY(-1px);
+    }
+            #logoutButton {
+      color: #ff7d8d;
+      background: rgba(255,90,106,0.06);
+      border-color: rgba(255,90,106,0.20);
+      font-weight: 700;
+    }
+    #logoutButton:hover {
+      color: #ff5a6a;
+      background: rgba(255,90,106,0.12);
+      border-color: rgba(255,90,106,0.25);
+    }
+    .nav-item .submenu {
+      position: absolute;
+      top: calc(100% + .35rem);
+      left: 0;
+      width: max-content;
+      min-width: 260px;
+      max-width: 340px;
+      max-height: 360px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: .35rem 0;
+      background: rgba(9,18,31,.98);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 18px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.25);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-8px);
+      transition: opacity .18s ease, transform .18s ease, visibility .18s;
+      z-index: 20;
+    }
+    .nav-item .submenu { -ms-overflow-style: none; scrollbar-width: none; }
+    .nav-item .submenu::-webkit-scrollbar { width: 0; height: 0; }
+    .nav-item:hover .submenu,
+    .nav-item.submenu-open > .submenu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .nav-item .submenu a {
+      display: block;
+      padding: .72rem 1rem;
+      color: var(--text);
+      text-decoration: none;
+      font-size: .95rem;
+      white-space: nowrap;
+      transition: background .2s ease;
+    }
+    .nav-item .submenu a:hover { background: rgba(60,151,255,0.1); }
+    .sidebar-footer { margin-top: auto; }
+    .sidebar-footer button {
+      width: 100%;
+      padding: .8rem 1rem;
+      border-radius: 12px;
+      border: 1px solid rgba(34,197,94,0.6);
+      background: linear-gradient(180deg, rgba(34,197,94,.18), rgba(16,185,129,.08));
+      color: #eafff0;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(16,185,129,.12);
+      cursor: pointer;
+    }
+
+    .main {
+      padding: 2rem;
+    }
+
+    .panel {
+      background: linear-gradient(180deg, rgba(9,13,22,0.96), rgba(11,18,30,0.98));
+      border: 1px solid var(--border-blue);
+      border-radius: 18px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.46);
+      padding: 1.4rem 1.5rem 1.1rem;
+      min-height: 760px;
+      overflow: hidden;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .title h1 {
+      margin: 0;
+      font-size: 2.1rem;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+      color: #f4f7ff;
+    }
+
+    .title p {
+      margin: .25rem 0 0;
+      color: var(--muted);
+      font-size: .92rem;
+      max-width: 700px;
+      line-height: 1.5;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: .55rem;
+      margin-top: .2rem;
+      flex-wrap: wrap;
+    }
+
+    .icon-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.06);
+      background: rgba(255,255,255,0.02);
+      color: var(--text);
+      display: inline-grid;
+      place-items: center;
+      font-size: .9rem;
+      cursor: pointer;
+    }
+
+    .icon-btn.primary {
+      border-color: rgba(60,151,255,0.5);
+      background: rgba(60,151,255,0.08);
+      color: #ffdce2;
+    }
+
+    .content-shell {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 1rem;
+      margin-top: .4rem;
+    }
+
+    .filters {
+      background: linear-gradient(180deg, rgba(12,18,27,0.9), rgba(8,12,20,0.9));
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 12px;
+      padding: 0.9rem 0.9rem 0.8rem;
+      min-height: 600px;
+    }
+
+    .filters-header {
+      margin: 0 0 .75rem;
+      color: #dfeeff;
+      font-size: .78rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      font-weight: 800;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-direction: column;
+      gap: .35rem;
+      margin-bottom: .8rem;
+    }
+
+    .filter-label {
+      color: #cfe3ff;
+      font-size: .72rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .filter-value {
+      width: 100%;
+      min-height: 38px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.06);
+      background: linear-gradient(180deg, #063a63 0%, #053458 100%);
+      color: var(--text);
+      padding: .7rem .8rem;
+      font-size: .88rem;
+      outline: none;
+      box-shadow: inset 0 2px 0 rgba(255,255,255,0.05);
+    }
+
+    .filter-value::placeholder { color: rgba(255,255,255,0.7); }
+    select.filter-value { appearance: none; }
+
+    .search-button {
+      width: 100%;
+      margin-top: .5rem;
+      min-height: 42px;
+      border-radius: 10px;
+          border: 1px solid rgba(60,151,255,0.85);
+          background: linear-gradient(180deg, rgba(60,151,255,0.16), rgba(43,123,230,0.12));
+          color: #eaf4ff;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      cursor: pointer;
+          box-shadow: inset 0 0 0 1px rgba(60,151,255,0.1), 0 8px 20px rgba(43,123,230,0.08);
+    }
+
+    .table-panel {
+      background: linear-gradient(180deg, rgba(10,15,22,0.88), rgba(7,11,18,0.92));
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 12px;
+      padding: .5rem;
+      min-height: 600px;
+    }
+
+    .table-panel-inner {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      min-width: 820px;
+      border-collapse: collapse;
+    }
+
+    thead th {
+      background: linear-gradient(180deg, rgba(13,31,50,0.98), rgba(8,20,32,0.98));
+      color: #dcecff;
+      font-size: .78rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      text-align: center;
+      padding: .82rem .75rem;
+      border-bottom: 1px solid rgba(60,151,255,0.18);
+      font-weight: 800;
+    }
+
+    tbody td {
+      padding: .72rem .75rem;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      color: var(--text);
+      font-size: .9rem;
+      vertical-align: middle;
+      text-align: center;
+    }
+
+    tbody tr:nth-child(even) { background: rgba(19, 27, 38, 0.36); }
+    tbody tr:hover { background: rgba(60,151,255,0.06); }
+
+    .check-box {
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      border: 2px solid rgba(60,151,255,0.9);
+      background: rgba(60,151,255,0.06);
+      display: inline-block;
+      position: relative;
+    }
+
+    .status-pill {
+      display: inline-block;
+      min-width: 86px;
+      text-align: center;
+      padding: .25rem .55rem;
+      border-radius: 999px;
+      font-size: .7rem;
+      font-weight: 800;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      border: 1px solid rgba(61,220,151,0.5);
+      background: rgba(61,220,151,0.12);
+      color: #bdf7d7;
+    }
+
+    .status-pill.inactive {
+      border-color: rgba(255,90,106,0.55);
+      background: rgba(255,90,106,0.12);
+      color: #ff9aaa;
+    }
+
+    @media (max-width: 1024px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { min-height: auto; }
+      .panel-header { flex-direction: column; }
+      .content-shell { grid-template-columns: 1fr; }
+      .main { padding: 1rem; }
+    }
+  
+    /* Fondo azul uniforme de la interfaz */
+    body { background: radial-gradient(circle at 82% 4%, rgba(60,151,255,.18), transparent 18%), radial-gradient(circle at 0 42%, rgba(60,151,255,.08), transparent 20%), linear-gradient(180deg, #07070a 0%, #08080c 100%) !important; }
+    /* Estilo visual azul uniforme */
+    body { background: #060b13 !important; }
+    .layout, .app { background: #060b13 !important; }
+    .sidebar, .app > .sidebar { background: #09121f !important; border-right-color: rgba(60,151,255,.12) !important; }
+    main, .main, .main-wrap, .content, .content-layout { background: transparent !important; }
+    .nav-item > a:not(#logoutButton), .nav > a:not(#logoutButton) { background: rgba(17,25,36,.9) !important; border-color: transparent !important; }
+    .nav-item > a:not(#logoutButton):hover, .nav-item > a:not(#logoutButton).active, .nav > a:not(#logoutButton):hover, .nav > a:not(#logoutButton).active { background: rgba(60,151,255,.12) !important; border-color: rgba(60,151,255,.3) !important; }
+    main > .page, main > .panel, main > .content, main > .content-shell, main > .card-wrap, .page, .panel, .content-shell, .card-wrap, .main-wrap { background: linear-gradient(180deg, rgba(9,18,31,.98), rgba(8,13,22,.98)) !important; border-color: rgba(60,151,255,.25) !important; box-shadow: 0 20px 60px rgba(0,0,0,.46), inset 0 1px 0 rgba(60,151,255,.04) !important; }
+    .section, .card, .panel-card, .table-panel, .table-card, .search-card, .table-wrap, .data-table-wrap { border-color: rgba(60,151,255,.18) !important; }</style>
+  <link rel="stylesheet" href="typography.css">
+  <link rel="stylesheet" href="table-centering.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <div>FISCALÍA GENERAL DE<br>JUSTICIA CIUDAD DE<br>MEXICO</div>
+      </div>
+
+      <nav class="nav">
+     <div class="nav-item"><a href="dashboard.html">Mi Perfil</a></div>
+      <div class="nav-item"><a href="#" class="has-submenu">Catalogos</a><div class="submenu"><a href="marca.html">Marca</a><a href="marca-v2.html">Marca V2</a><a href="modelo.html">Modelo</a><a href="modelov2.html">Modelo V2</a><a href="codigoinventario.html">Inventario</a><a href="codigoinventariov2.html">Inventario V2</a><a href="inmueble.html">Inmueble</a><a href="inmueblev2.html">Inmueble V2</a><a href="enlace.html">Enlace</a><a href="enlacev2.html">Enlace V2</a><a href="ua.html">U.A.</a><a href="uav2.html">U.A. V2</a><a href="versionsisoperativos.html">Version Sist-Operativo</a><a href="versionsisoperativosv2.html">Version Sist-Operativo V2</a><a href="versionantivirus.html">Version Anti-Virus</a><a href="versionantivirusv2.html">Version Anti-Virus V2</a><a href="versionmsoffice.html">Version MS-Office</a><a href="versionmsofficev2.html">Version MS-Office V2</a><a href="cpuprocesador.html">CPU-Procesador</a><a href="cpuprocesadorv2.html">CPU-Procesador V2</a><a href="capacidadhd.html">Capacidad HD</a><a href="capacidadhdv2.html">Capacidad HD V2</a><a href="cantidadram.html">Cantidad RAM</a><a href="cantidadramv2.html">Cantidad RAM V2</a></div></div>
+      <div class="nav-item"><a href="#" class="has-submenu">Administracion</a><div class="submenu"><a href="altabajausuariocic.html">Alta-Baja Usuario-CIC</a><a href="cambiopasswordusuariocic.html">Cambio Password Usuario-CIC</a><a href="consultacambiopasswordusuariocic.html">Consulta Cambio Password Usuario-CIC</a></div></div>
+      <div class="nav-item"><a href="#" class="has-submenu">Movimientos SSIU</a><div class="submenu"><a href="entradadebienesaexistencias.html">Entrada de Bienes A Existencias</a><a href="entregaaua.html">Entrega A.U.A.</a><a href="recepcionssiu.html">Recepcion en SSIU</a><a href="bajadeinventario.html">Baja de Inventario</a><a href="cambioetiquetasporgarantia.html">Cambio Etiquetas por Garantia</a><a href="entradabienesdereuso.html">Entrada Bienes de Re-uso</a><a href="consultaenregarecepcionbaja.html">Consulta Entrega Recepcion Baja</a></div></div>
+      <div class="nav-item"><a href="#" class="has-submenu">Movimientos UA</a><div class="submenu"><a href="movimientosenua.html">Movimientos En U.A.</a><a href="datostecnicosdebien.html">Datos Tecnicos de Bien</a><a href="resguardodebien.html">Resguardo de Bien</a><a href="consultabienespornumeroempleado.html">Consulta Bienes por Num. Empleado</a></div></div>
+      <div class="nav-item"><a href="#" class="has-submenu">Consultas</a><div class="submenu"><a href="consultabien.html">Consulta Bien</a><a href="consultabienesporua.html">Consulta Bienes por U.A.</a><a href="consultadatostecnicosporua.html">Consulta Datos Tecnicos por U.A.</a><a href="consultapormodelototal.html">Consulta por Modelo Total</a><a href="consultapormodelomarcainventario.html">Consulta por Modelo, Marca, Inventario</a><a href="consultatotaldebienes.html">Consulta Total de Bienes</a><a href="consultadecierresua.html">Consulta de Cierre U.A.</a><a href="consultadebienesporuaporusuario.html">Consulta de Bienes por U.A. por Usuario</a><a href="consultadebienesporip.html">Consulta de Bienes por IP</a><a href="consultatotaldebienesver2.html">Consulta Total de Bienes Ver. 2</a><a href="extraerreportetotaldebienesversion2.html">Extraer reporte total de bienes Version 2</a></div></div>
+      <div class="nav-item"><a href="inicio-sesion.html" id="logoutButton">Cerrar Sesion</a></div>    </nav><div class="sidebar-footer"><button type="button">Sesion Activa</button></div></aside>
+
+
+    <main class="main">
+      <div class="panel">
+        <div class="panel-header">
+          <div class="title">
+            <h1>Catálogo de Tipo de Inmuebles</h1>
+            <p>Modelo de consulta, búsqueda y validación de parámetros técnicos y asignación de estatus para homologación de inmuebles.</p>
+          </div>
+
+          <div class="header-actions" aria-label="Acciones rápidas">
+            <button class="icon-btn primary" type="button" title="Buscar">+</button>
+            <button class="icon-btn" type="button" title="Editar">+</button>
+            <button class="icon-btn" type="button" title="Guardar">+</button>
+            <button class="icon-btn" type="button" title="Copiar">+</button>
+            <button class="icon-btn" type="button" title="Eliminar">+</button>
+          </div>
+        </div>
+
+        <div class="content-shell">
+          <aside class="filters">
+            <h3 class="filters-header">Criterios de filtrado</h3>
+
+            <div class="filter-group">
+              <label class="filter-label" for="f_clave">Clave inmueble</label>
+              <input id="f_clave" class="filter-value" type="text" placeholder="1" />
+            </div>
+
+            <div class="filter-group">
+              <label class="filter-label" for="f_nombre">Nombre inmueble</label>
+              <input id="f_nombre" class="filter-value" type="text" placeholder="EDIFICIO PRINCIPAL (BUNKER)" />
+            </div>
+
+            <div class="filter-group">
+              <label class="filter-label" for="f_domicilio">Domicilio inmueble</label>
+              <input id="f_domicilio" class="filter-value" type="text" placeholder="GRAL. GABRIEL HERNANDEZ..." />
+            </div>
+
+            <div class="filter-group">
+              <label class="filter-label" for="f_cp">postal</label>
+              <input id="f_cp" class="filter-value" type="text" placeholder="6720" />
+            </div>
+
+            <div class="filter-group">
+              <label class="filter-label" for="f_status">Selecciona estatus</label>
+              <select id="f_status" class="filter-value">
+                <option value="">Selecciona una opcion</option>
+                <option value="ACTIVO">Activo</option>
+                <option value="INACTIVO">Inactivo</option>
+              </select>
+            </div>
+
+            <button type="button" class="search-button" id="buscarBtn">Buscar Registro</button>
+          </aside>
+
+          <section class="table-panel">
+            <div class="table-panel-inner">
+              <table aria-label="Catálogo de inmuebles V2">
+                <thead>
+                  <tr>
+                    <th>CveInmueble</th>
+                    <th>NombreInmueble</th>
+                    <th>DomicilioInmueble</th>
+                    <th>CP</th>
+                    <th>StatusInmueble</th>
+                  </tr>
+                </thead>
+                <tbody id="inmuebleTableBody"></tbody>
+              </table>
+            </div>
+
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="database.js"></script>
+  <script src="database-sources.js"></script>
+  <script src="database-demo.js"></script>
+  <script>
+    const logoutButton = document.getElementById('logoutButton');
+    if (logoutButton) {
+      logoutButton.addEventListener('click', (event) => {
+        event.preventDefault();
+        localStorage.removeItem('fgj_current_user');
+        window.location.href = 'inicio-sesion.html';
+      });
+    }
+
+    document.querySelectorAll('.nav-item > a.has-submenu').forEach((trigger) => {
+      trigger.addEventListener('click', function (event) {
+        event.preventDefault();
+        const parent = this.parentElement;
+        const isOpen = parent.classList.contains('submenu-open');
+        document.querySelectorAll('.nav-item.submenu-open').forEach((item) => item.classList.remove('submenu-open'));
+        if (!isOpen) parent.classList.add('submenu-open');
+      });
+    });
+
+    document.addEventListener('click', (event) => {
+      if (!event.target.closest('.nav-item')) {
+        document.querySelectorAll('.nav-item.submenu-open').forEach((item) => item.classList.remove('submenu-open'));
+      }
+    });
+
+    function getDbRows() {
+      if (window.APP_DATABASE && Array.isArray(window.APP_DATABASE.inmuebles)) {
+        return window.APP_DATABASE.inmuebles;
+      }
+      return [];
+    }
+
+    const rows = getDbRows();
+    const tableBody = document.getElementById('inmuebleTableBody');
+
+    function normalizeText(value) {
+      if (value === undefined || value === null || value === '') return '"';
+      const text = String(value).trim();
+      return text || 'A';
+    }
+
+    function getStatusMarkup(value) {
+      const status = String(value || '').trim().toUpperCase();
+      if (status === '1' || status === 'ACTIVO' || status === 'TRUE') {
+        return '<span class="status-pill">ACTIVO</span>';
+      }
+      return '<span class="status-pill inactive">INACTIVO</span>';
+    }
+
+    function renderRows() {
+      const clave = document.getElementById('f_clave').value.trim().toLowerCase();
+      const nombre = document.getElementById('f_nombre').value.trim().toLowerCase();
+      const domicilio = document.getElementById('f_domicilio').value.trim().toLowerCase();
+      const cp = document.getElementById('f_cp').value.trim().toLowerCase();
+      const status = document.getElementById('f_status').value.trim().toUpperCase();
+
+      const filtered = rows.filter((item) => {
+        const idValue = normalizeText(
+          item.id || item.ID || item.cveInmueble || item.CveInmueble || item.claveInmueble || item.ClaveInmueble
+        ).toLowerCase();
+        const nombreValue = normalizeText(
+          item.nombreInmueble || item.NombreInmueble || item.nombre || item.inmueble || item.Nombre
+        ).toLowerCase();
+        const domicilioValue = normalizeText(
+          item.domicilio || item.Domicilio || item.domicilioInmueble || item.DomicilioInmueble || item.direccion || item.Direccion
+        ).toLowerCase();
+        const cpValue = normalizeText(
+          item.cp || item.Cp || item.codigoPostal || item.CodigoPostal || item.CP
+        ).toLowerCase();
+        const statusValue = normalizeText(
+          item.status ?? item.Status ?? item.estatus ?? item.Estatus
+        ).toUpperCase();
+
+        const matchClave = !clave || idValue.includes(clave);
+        const matchNombre = !nombre || nombreValue.includes(nombre);
+        const matchDomicilio = !domicilio || domicilioValue.includes(domicilio);
+        const matchCp = !cp || cpValue.includes(cp);
+        const matchStatus =
+          !status ||
+          statusValue === status ||
+          (status === 'ACTIVO' && (statusValue === '1' || statusValue === 'TRUE' || statusValue === 'ACTIVO')) ||
+          (status === 'INACTIVO' && (statusValue === '0' || statusValue === 'FALSE' || statusValue === 'INACTIVO'));
+
+        return matchClave && matchNombre && matchDomicilio && matchCp && matchStatus;
+      });
+
+      if (!tableBody) return;
+
+      tableBody.innerHTML = filtered.map((item) => {
+        const id = normalizeText(item.id || item.ID || item.cveInmueble || item.CveInmueble || item.claveInmueble || item.ClaveInmueble);
+        const nombre = normalizeText(item.nombreInmueble || item.NombreInmueble || item.nombre || item.inmueble || item.Nombre);
+        const domicilio = normalizeText(item.domicilio || item.Domicilio || item.domicilioInmueble || item.DomicilioInmueble || item.direccion || item.Direccion);
+        const cp = normalizeText(item.cp || item.Cp || item.codigoPostal || item.CodigoPostal || item.CP);
+        const status = normalizeText(item.status ?? item.Status ?? item.estatus ?? item.Estatus);
+
+        return `
+          <tr>
+            <td>${id}</td>
+            <td>${nombre}</td>
+            <td>${domicilio}</td>
+            <td>${cp}</td>
+            <td>${getStatusMarkup(status)}</td>
+          </tr>
+        `;
+      }).join('') || '<tr><td colspan="5" style="text-align:center; color: var(--muted); padding:1.1rem;">-</td></tr>';
+
+    }
+
+    ['f_clave', 'f_nombre', 'f_domicilio', 'f_cp', 'f_status'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener('input', renderRows);
+      el.addEventListener('change', renderRows);
+    });
+
+    document.getElementById('buscarBtn').addEventListener('click', renderRows);
+    renderRows();
+  </script>
+  <script src="toolbar.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+

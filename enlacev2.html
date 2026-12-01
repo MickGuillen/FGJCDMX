@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Catálogo Enlace Administrativo V2</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #08101e;
+        --bg-2: #0d1726;
+        --panel: rgba(8, 13, 22, 0.96);
+        --panel-alt: rgba(16, 24, 35, 0.94);
+        --panel-soft: rgba(18, 28, 41, 0.9);
+        --text: #edf5ff;
+        --muted: #9aaec7;
+        --accent: #3c97ff;
+        --accent-strong: #2b7be6;
+        --border: rgba(255,255,255,0.08);
+        --border-blue: rgba(60, 151, 255, 0.25);
+        --danger: #3c97ff;
+        --danger-soft: rgba(60, 151, 255, 0.15);
+        --shadow: 0 28px 70px rgba(0, 0, 0, 0.42);
+      }
+
+      * { box-sizing: border-box; } html { font-size: 16px; } body { font-size: 16px; }
+
+      html, body {
+        margin: 0;
+        min-height: 100%;
+        font-family: Inter, "Segoe UI", Arial, sans-serif;
+      }
+
+      body {
+        min-height: 100vh;
+        min-width: 1180px;
+        overflow-x: auto;
+        background:
+          radial-gradient(circle at top left, rgba(60,151,255,0.14), transparent 28%),
+          linear-gradient(180deg, #050b13 0%, var(--bg) 100%);
+        color: var(--text);
+      }
+
+      .app {
+        display: grid;
+        grid-template-columns: 260px 1fr;
+        min-height: 100vh;
+        min-width: 1180px;
+      }
+
+      .sidebar {
+              padding: 2rem 1.2rem;
+              background: #09121f;
+              border-right: 1px solid rgba(255,255,255,0.05);
+              display: flex;
+              flex-direction: column;
+              gap: 2rem;
+      }
+
+      .brand {
+        display: flex;
+              flex-direction: column;
+              align-items: center;
+              justify-content: center;
+              text-align: center;
+              width: 100%;
+              gap: 0.3rem;
+              padding: 1rem 0;
+            }
+
+            .brand h1 {
+              margin: 0;
+              font-size: 0.95rem;
+              letter-spacing: 0.14em;
+              text-transform: uppercase;
+              color: #f4f7ff;
+              text-align: center;
+              font-weight: 700;
+              line-height: 1.05rem;
+            }
+
+            .nav {
+              display: grid;
+              gap: 0.45rem;
+            }
+
+            .nav-item {
+              position: relative;
+            }
+
+            .nav-item > a,
+            .nav > a {
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              padding: 0.95rem 1rem;
+              border-radius: 16px;
+              border: 1px solid transparent;
+              text-decoration: none;
+              color: var(--text);
+              background: rgba(255,255,255,0.02);
+              transition: background 0.2s ease, border-color 0.2s ease;
+              font-weight: 600;
+            }
+
+            .nav-item > a.active,
+            .nav-item > a:hover,
+            .nav > a.active,
+            .nav > a:hover {
+              background: rgba(60,151,255,0.12);
+              border-color: rgba(60,151,255,0.25);
+            }
+
+            .nav-item > a.has-submenu {
+              cursor: pointer;
+            }
+
+            .nav-item > a.has-submenu::after {
+              content: "+";
+              margin-left: 0.5rem;
+              color: var(--muted);
+              font-size: 0.8rem;
+              transition: transform 0.2s ease;
+            }
+
+            .nav-item.submenu-open > a.has-submenu::after {
+              transform: rotate(180deg);
+            }
+
+            .nav-item .submenu {
+              position: absolute;
+              top: calc(100% + 0.35rem);
+              left: 0;
+              width: max-content;
+              min-width: 260px;
+              max-width: 340px;
+              max-height: 360px;
+              overflow-y: auto;
+              overflow-x: hidden;
+              padding: 0.35rem 0;
+              background: rgba(9,18,31,0.98);
+              border: 1px solid rgba(255,255,255,0.08);
+              border-radius: 18px;
+              box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+              opacity: 0;
+              visibility: hidden;
+              transform: translateY(-8px);
+              transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
+              z-index: 20;
+      }
+
+            .nav-item .submenu { -ms-overflow-style: none; scrollbar-width: none; }
+            .nav-item .submenu::-webkit-scrollbar { width: 0; height: 0; }
+            .nav-item:hover .submenu,
+            .nav-item.submenu-open > .submenu {
+              opacity: 1;
+              visibility: visible;
+              transform: translateY(0);
+            }
+
+            .nav-item .submenu a {
+              display: block;
+              padding: 0.72rem 1rem;
+              color: var(--text);
+              text-decoration: none;
+              font-size: 0.95rem;
+              white-space: nowrap;
+              transition: background 0.2s ease;
+            }
+
+            .nav-item .submenu a:not(:last-child) {
+              border-bottom: 1px solid rgba(255,255,255,0.05);
+            }
+
+            .nav-item .submenu a:hover,
+            .nav-item .submenu a.active {
+              background: rgba(60,151,255,0.1);
+            }
+
+      .sidebar-footer {
+        margin-top: auto;
+        padding-top: 1rem;
+        border-top: 1px solid rgba(255,255,255,0.06);
+      }
+
+      .sidebar-footer button {
+        width: 100%;
+        padding: 0.92rem 1rem;
+        border: 1px solid rgba(34, 197, 94, 0.7);
+        border-radius: 16px;
+        background: linear-gradient(180deg, rgba(34,197,94,0.18), rgba(16,185,129,0.08));
+        color: #eafff0;
+        font-weight: 700;
+        cursor: pointer;
+        box-shadow: 0 10px 26px rgba(16,185,129,0.12);
+      }
+
+              #logoutButton {
+      color: #ff7d8d;
+      background: rgba(255,90,106,0.06);
+      border-color: rgba(255,90,106,0.20);
+      font-weight: 700;
+    }
+    #logoutButton:hover {
+      color: #ff5a6a;
+      background: rgba(255,90,106,0.12);
+      border-color: rgba(255,90,106,0.25);
+    }
+    .main {
+        padding: 2rem;
+      }
+
+      .panel {
+        background: linear-gradient(180deg, rgba(8,13,22,0.96), rgba(11,18,30,0.98));
+        border: 1px solid var(--border-blue);
+        border-radius: 18px;
+        box-shadow: var(--shadow);
+        padding: 1.35rem 1.25rem 1.1rem;
+        min-height: 780px;
+        overflow: hidden;
+      }
+
+      .eyebrow {
+        margin: 0 0 0.3rem;
+        color: rgba(225,235,252,0.8);
+        font-size: 0.72rem;
+        letter-spacing: 0.15em;
+        text-transform: lowercase;
+        font-weight: 700;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(2rem, 1.8vw, 2.3rem);
+        line-height: 1.12;
+        letter-spacing: -0.03em;
+        font-weight: 800;
+        color: #f3f8ff;
+      }
+
+      .subtitle {
+        margin: 0.45rem 0 0;
+        color: var(--muted);
+        font-size: 0.95rem;
+        line-height: 1.5;
+      }
+
+      .toolbar {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 1rem;
+        margin: 1.2rem 0 1rem;
+        flex-wrap: wrap;
+      }
+
+      .toolbar-actions {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        margin-left: auto;
+      }
+
+      .icon-btn {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        border: 1px solid rgba(255,255,255,0.08);
+        background: rgba(255,255,255,0.02);
+        color: var(--text);
+        display: inline-grid;
+        place-items: center;
+        font-size: 1rem;
+        cursor: pointer;
+      }
+
+      .icon-btn.primary {
+        border-color: rgba(60,151,255,0.35);
+        background: linear-gradient(180deg, rgba(60,151,255,0.12), rgba(60,151,255,0.05));
+      }
+
+      .content {
+        display: grid;
+        grid-template-columns: 290px 1fr;
+        gap: 1.1rem;
+        align-items: start;
+      }
+
+      .filters {
+        padding: 0.2rem 0.3rem 0.2rem 0;
+      }
+
+      .filter-box {
+        background: rgba(11, 18, 28, 0.68);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 0.8rem 0.75rem 0.85rem;
+        box-shadow: inset 0 1px 0 rgba(255,255,255,0.02);
+      }
+
+      .filter-box h3 {
+        margin: 0 0 0.85rem;
+        font-size: 0.96rem;
+        color: #dceafc;
+        font-weight: 700;
+      }
+
+      .form-grid {
+        display: grid;
+        gap: 0.5rem;
+      }
+
+      .filter-row {
+        display: grid;
+        grid-template-columns: 1fr 1.35fr;
+        align-items: center;
+        gap: 0.65rem;
+      }
+
+      .filter-row label {
+        font-size: 0.84rem;
+        color: #dfe7f7;
+        font-weight: 600;
+      }
+
+      .filter-row input,
+      .filter-row select {
+        width: 100%;
+        min-height: 32px;
+        border: 1px solid rgba(255,255,255,0.08);
+        border-radius: 999px;
+        background: rgba(255,255,255,0.02);
+        color: #f2f7ff;
+        padding: 0.32rem 0.7rem;
+        font-size: 0.72rem;
+        font-weight: 700;
+        outline: none;
+      }
+
+      .filter-row select {
+        appearance: none;
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        background: linear-gradient(180deg, rgba(60,151,255,0.14), rgba(60,151,255,0.08));
+        border-color: rgba(60,151,255,0.35);
+        background-image: linear-gradient(45deg, transparent 50%, rgba(255,255,255,0.8) 50%), linear-gradient(135deg, rgba(255,255,255,0.8) 50%, transparent 50%);
+        background-position: calc(100% - 16px) calc(50% - 2px), calc(100% - 11px) calc(50% - 2px);
+        background-size: 5px 5px, 5px 5px;
+        background-repeat: no-repeat;
+        padding-right: 2rem;
+        color: #edf6ff;
+      }
+
+      .filter-row input:focus,
+      .filter-row select:focus {
+        border-color: rgba(60,151,255,0.7);
+        box-shadow: 0 0 0 2px rgba(60,151,255,0.18);
+      }
+
+      .filter-box .fv {
+        margin-top: 0.9rem;
+        border-top: 1px solid rgba(255,255,255,0.04);
+        padding-top: 0.8rem;
+      }
+
+      .filter-box .btn-search {
+        width: 100%;
+        border: 1px solid rgba(60,151,255,0.35);
+        background: linear-gradient(180deg, rgba(60,151,255,0.09), rgba(60,151,255,0.04));
+        color: #edf6ff;
+        font-weight: 800;
+        padding: 0.8rem 0.9rem;
+        border-radius: 12px;
+        cursor: pointer;
+        letter-spacing: 0.04em;
+      }
+
+      .table-wrap {
+        background: rgba(8, 15, 25, 0.72);
+        border: 1px solid rgba(255,255,255,0.06);
+        border-radius: 16px;
+        overflow-x: auto;
+        overflow-y: hidden;
+      }
+
+      table {
+        width: 100%;
+        min-width: 980px;
+        border-collapse: collapse;
+      }
+
+      thead th {
+        background: linear-gradient(180deg, rgba(10,32,54,0.85), rgba(11,26,39,0.9));
+        color: #dbe9ff;
+        padding: 0.7rem 0.5rem;
+        text-align: center;
+        font-size: 0.7rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        white-space: nowrap;
+        border-bottom: 1px solid rgba(255,255,255,0.08);
+      }
+
+      tbody td {
+        padding: 0.62rem 0.5rem;
+        border-bottom: 1px solid rgba(255,255,255,0.04);
+        font-size: 0.76rem;
+        color: #e5eefb;
+        white-space: nowrap;
+        text-align: center;
+      }
+
+      tbody tr:last-child td {
+        border-bottom: none;
+      }
+
+      tbody tr:hover {
+        background: rgba(60,151,255,0.04);
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 31px;
+        height: 26px;
+        border-radius: 8px;
+        background: rgba(60, 151, 255, 0.14);
+        border: 1px solid rgba(255, 77, 106, 0.3);
+        color: #ff9aa8;
+        font-weight: 800;
+      }
+
+      @media (max-width: 1100px) {
+        .app { grid-template-columns: 1fr; }
+        .sidebar { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.06); }
+        .content { grid-template-columns: 1fr; }
+        .table-wrap { overflow-x: auto; }
+      }
+    
+    /* Fondo azul uniforme de la interfaz */
+    body { background: radial-gradient(circle at 82% 4%, rgba(60,151,255,.18), transparent 18%), radial-gradient(circle at 0 42%, rgba(60,151,255,.08), transparent 20%), linear-gradient(180deg, #07070a 0%, #08080c 100%) !important; }
+    /* Estilo visual azul uniforme */
+    body { background: #060b13 !important; }
+    .layout, .app { background: #060b13 !important; }
+    .sidebar, .app > .sidebar { background: #09121f !important; border-right-color: rgba(60,151,255,.12) !important; }
+    main, .main, .main-wrap, .content, .content-layout { background: transparent !important; }
+    .nav-item > a:not(#logoutButton), .nav > a:not(#logoutButton) { background: rgba(17,25,36,.9) !important; border-color: transparent !important; }
+    .nav-item > a:not(#logoutButton):hover, .nav-item > a:not(#logoutButton).active, .nav > a:not(#logoutButton):hover, .nav > a:not(#logoutButton).active { background: rgba(60,151,255,.12) !important; border-color: rgba(60,151,255,.3) !important; }
+    main > .page, main > .panel, main > .content, main > .content-shell, main > .card-wrap, .page, .panel, .content-shell, .card-wrap, .main-wrap { background: linear-gradient(180deg, rgba(9,18,31,.98), rgba(8,13,22,.98)) !important; border-color: rgba(60,151,255,.25) !important; box-shadow: 0 20px 60px rgba(0,0,0,.46), inset 0 1px 0 rgba(60,151,255,.04) !important; }
+    .section, .card, .panel-card, .table-panel, .table-card, .search-card, .table-wrap, .data-table-wrap { border-color: rgba(60,151,255,.18) !important; }</style>
+    <link rel="stylesheet" href="typography.css">
+    <link rel="stylesheet" href="table-centering.css">
+</head>
+  <body>
+    <div class="app">
+      <aside class="sidebar">
+        <div class="brand">
+          <div>
+            <h1>FISCALÍA GENERAL DE<br>JUSTICIA CIUDAD DE<br>MEXICO</h1>
+          </div>
+        </div>
+
+        <nav class="nav">
+      <div class="nav-item"><a href="dashboard.html">Mi Perfil</a></div>
+      <div class="nav-item"><a href="#" class="has-submenu">Catalogos</a><div class="submenu"><a href="marca.html">Marca</a><a href="marca-v2.html">Marca V2</a><a href="modelo.html">Modelo</a><a href="modelov2.html">Modelo V2</a><a href="codigoinventario.html">Inventario</a><a href="codigoinventariov2.html">Inventario V2</a><a href="inmueble.html">Inmueble</a><a href="inmueblev2.html">Inmueble V2</a><a href="enlace.html">Enlace</a><a href="enlacev2.html">Enlace V2</a><a href="ua.html">U.A.</a><a href="uav2.html">U.A. V2</a><a href="versionsisoperativos.html">Version Sist-Operativo</a><a href="versionsisoperativosv2.html">Version Sist-Operativo V2</a><a href="versionantivirus.html">Version Anti-Virus</a><a href="versionantivirusv2.html">Version Anti-Virus V2</a><a href="versionmsoffice.html">Version MS-Office</a><a href="versionmsofficev2.html">Version MS-Office V2</a><a href="cpuprocesador.html">CPU-Procesador</a><a href="cpuprocesadorv2.html">CPU-Procesador V2</a><a href="capacidadhd.html">Capacidad HD</a><a href="capacidadhdv2.html">Capacidad HD V2</a><a href="cantidadram.html">Cantidad RAM</a><a href="cantidadramv2.html">Cantidad RAM V2</a></div></div>
+      <div class="nav-item"><a href="#" class="has-submenu">Administracion</a><div class="submenu"><a href="altabajausuariocic.html">Alta-Baja Usuario-CIC</a><a href="cambiopasswordusuariocic.html">Cambio Password Usuario-CIC</a><a href="consultacambiopasswordusuariocic.html">Consulta Cambio Password Usuario-CIC</a></div></div>
+      <div class="nav-item"><a href="#" class="has-submenu">Movimientos SSIU</a><div class="submenu"><a href="entradadebienesaexistencias.html">Entrada de Bienes A Existencias</a><a href="entregaaua.html">Entrega A.U.A.</a><a href="recepcionssiu.html">Recepcion en SSIU</a><a href="bajadeinventario.html">Baja de Inventario</a><a href="cambioetiquetasporgarantia.html">Cambio Etiquetas por Garantia</a><a href="entradabienesdereuso.html">Entrada Bienes de Re-uso</a><a href="consultaenregarecepcionbaja.html">Consulta Entrega Recepcion Baja</a></div></div>
+      <div class="nav-item"><a href="#" class="has-submenu">Movimientos UA</a><div class="submenu"><a href="movimientosenua.html">Movimientos En U.A.</a><a href="datostecnicosdebien.html">Datos Tecnicos de Bien</a><a href="resguardodebien.html">Resguardo de Bien</a><a href="consultabienespornumeroempleado.html">Consulta Bienes por Num. Empleado</a></div></div>
+      <div class="nav-item"><a href="#" class="has-submenu">Consultas</a><div class="submenu"><a href="consultabien.html">Consulta Bien</a><a href="consultabienesporua.html">Consulta Bienes por U.A.</a><a href="consultadatostecnicosporua.html">Consulta Datos Tecnicos por U.A.</a><a href="consultapormodelototal.html">Consulta por Modelo Total</a><a href="consultapormodelomarcainventario.html">Consulta por Modelo, Marca, Inventario</a><a href="consultatotaldebienes.html">Consulta Total de Bienes</a><a href="consultadecierresua.html">Consulta de Cierre U.A.</a><a href="consultadebienesporuaporusuario.html">Consulta de Bienes por U.A. por Usuario</a><a href="consultadebienesporip.html">Consulta de Bienes por IP</a><a href="consultatotaldebienesver2.html">Consulta Total de Bienes Ver. 2</a><a href="extraerreportetotaldebienesversion2.html">Extraer reporte total de bienes Version 2</a></div></div>
+      <div class="nav-item"><a href="inicio-sesion.html" id="logoutButton">Cerrar Sesion</a></div>    </nav><div class="sidebar-footer"><button type="button">Sesion Activa</button></div></aside>
+
+      <main class="main">
+        <section class="panel">
+          <h1>Catálogo de Enlace Administrativo - Búsqueda</h1>
+          <p class="subtitle">Módulo de consulta avanzada, filtro dinámico por estructura institucional y asignación de enlace del Sistema de Gestión.</p>
+
+          <div class="toolbar">
+            <div></div>
+            <div class="toolbar-actions">
+              <button class="icon-btn primary" type="button" aria-label="Buscar">+</button>
+              <button class="icon-btn" type="button" aria-label="Guardar">+</button>
+              <button class="icon-btn" type="button" aria-label="Imprimir">+</button>
+            </div>
+          </div>
+
+          <div class="content">
+            <aside class="filters">
+              <div class="filter-box">
+                <h3>Filtros de Búsqueda Homologada</h3>
+                <form class="form-grid">
+                  <div class="filter-row">
+                    <label for="clave-enlace">Clave Enlace</label>
+                    <input id="clave-enlace" type="text" value="" />
+                  </div>
+                  <div class="filter-row">
+                    <label for="nombre-enlace">Nombre Enlace</label>
+                    <input id="nombre-enlace" type="text" value="" />
+                  </div>
+                  <div class="filter-row">
+                    <label for="paterno-enlace">Paterno Enlace</label>
+                    <input id="paterno-enlace" type="text" value="" />
+                  </div>
+                  <div class="filter-row">
+                    <label for="materno-enlace">Materno Enlace</label>
+                    <input id="materno-enlace" type="text" value="" />
+                  </div>
+                  <div class="filter-row">
+                    <label for="red-enlace">Red Enlace</label>
+                    <input id="red-enlace" type="text" value="" />
+                  </div>
+                  <div class="filter-row">
+                    <label for="email-enlace">Email Enlace</label>
+                    <input id="email-enlace" type="text" value="" />
+                  </div>
+                  <div class="filter-row">
+                    <label for="nombre-resp">Nombre Resp.</label>
+                    <input id="nombre-resp" type="text" value="" />
+                  </div>
+                  <div class="filter-row">
+                    <label for="paterno-resp">Paterno Resp.</label>
+                    <input id="paterno-resp" type="text" value="" />
+                  </div>
+                  <div class="filter-row">
+                    <label for="materno-resp">Materno Resp.</label>
+                    <input id="materno-resp" type="text" value="" />
+                  </div>
+                  <div class="filter-row">
+                    <label for="red-resp">Red Resp.</label>
+                    <input id="red-resp" type="text" value="" />
+                  </div>
+                  <div class="filter-row">
+                    <label for="email-resp">Email Resp.</label>
+                    <input id="email-resp" type="text" value="" />
+                  </div>
+                  <div class="filter-row">
+                    <label for="num-emp-enlace">Num Emp Enlace</label>
+                    <input id="num-emp-enlace" type="text" value="" />
+                  </div>
+                  <div class="filter-row">
+                    <label for="num-emp-resp">Num Emp Resp.</label>
+                    <input id="num-emp-resp" type="text" value="" />
+                  </div>
+                  <div class="filter-row">
+                    <label for="puesto-enlace">Puesto Enlace</label>
+                    <input id="puesto-enlace" type="text" value="" />
+                  </div>
+                  <div class="filter-row">
+                    <label for="puesto-resp">Puesto Resp.</label>
+                    <input id="puesto-resp" type="text" value="" />
+                  </div>
+                  <div class="filter-row">
+                    <label for="status-enlace">Status</label>
+                    <select id="status-enlace" name="status-enlace">
+                      <option value="">Selecciona Status</option>
+                      <option value="activo">Activo</option>
+                      <option value="inactivo">Inactivo</option>
+                    </select>
+                  </div>
+                </form>
+
+                <div class="fv">
+                  <button class="btn-search" type="button">Buscar registro</button>
+                </div>
+              </div>
+            </aside>
+
+            <section class="table-wrap">
+              <table aria-label="Catálogo de enlaces administrativos">
+                <thead>
+                  <tr>
+                    <th>Clave</th>
+                    <th>Nombre</th>
+                    <th>Paterno</th>
+                    <th>Materno</th>
+                    <th>Red</th>
+                    <th>Email</th>
+                    <th>Resp.</th>
+                    <th>Pat. Resp</th>
+                    <th>Mat. Resp</th>
+                  </tr>
+                </thead>
+                <tbody>
+                 <tr>
+                   <td colspan="9" style="text-align:center; color: rgba(237,245,255,0.7);">-</td>
+                 </tr>
+                </tbody>
+              </table>
+
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+  <script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const submenuTriggers = document.querySelectorAll('.nav-item > a.has-submenu');submenuTriggers.forEach((trigger) => {
+      trigger.addEventListener('click', function (event) {
+        event.preventDefault();
+        const item = this.parentElement;
+        const shouldOpen = !item.classList.contains('submenu-open');
+        document.querySelectorAll('.nav-item.submenu-open').forEach((openItem) => openItem.classList.remove('submenu-open'));
+        if (shouldOpen) item.classList.add('submenu-open');
+      });
+    });
+
+    document.addEventListener('click', function (event) {
+      if (!event.target.closest('.nav-item')) {
+        document.querySelectorAll('.nav-item.submenu-open').forEach((item) => item.classList.remove('submenu-open'));
+      }
+    });
+  });
+</script>  <script src="toolbar.js"></script>
+  <script src="database.js"></script>
+  <script src="database-sources.js"></script>
+  <script src="database-demo.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+

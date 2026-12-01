@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Alta Baja Cambios Usuario CIC</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #08101e;
+        --bg-deep: #050b13;
+        --panel: rgba(10, 16, 27, 0.96);
+        --panel-2: rgba(14, 20, 30, 0.98);
+        --surface: rgba(12, 19, 28, 0.94);
+        --text: #edf5ff;
+        --muted: #9aaec7;
+        --accent: #3c97ff;
+        --accent-strong: #2b7be6;
+        --border: rgba(255,255,255,0.08);
+        --border-blue: rgba(60,151,255,0.42);
+        --danger: #ff5b62;
+        --danger-soft: rgba(255,91,98,0.12);
+        --green: #36d399;
+        --green-soft: rgba(54,211,153,0.12);
+        --shadow: 0 30px 80px rgba(0,0,0,0.35);
+      }
+
+      * { box-sizing: border-box; }
+      html, body { margin: 0; min-height: 100%; font-family: Inter, "Segoe UI", Arial, sans-serif; }
+      body {
+        min-height: 100vh;
+        background: radial-gradient(circle at top left, rgba(60,151,255,0.18), transparent 22%), linear-gradient(180deg, #050b13 0%, var(--bg) 100%);
+        color: var(--text);
+      }
+
+      .app {
+        display: grid;
+        grid-template-columns: 260px minmax(0, 1fr);
+        min-height: 100vh;
+      }
+
+      .sidebar {
+        padding: 0.25rem 0.4rem 1rem;
+        min-width: 0;
+        background: #09121f;
+        border-right: 1px solid rgba(255,255,255,0.05);
+        display: flex;
+        flex-direction: column;
+        gap: 3.65rem;
+        min-height: 100vh;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        text-align: center;
+        padding: 0 .55rem;
+        color: #f4f7ff;
+        font-size: .82rem;
+        font-weight: 700;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+        line-height: 1.08rem;
+      }
+
+      .nav { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.4rem; min-width: 0; }
+      .nav-item { position: relative; min-width: 0; }
+      .nav-item > a,
+      .nav > a {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.65rem 1rem;
+        min-height: 54px;
+        border-radius: 14px;
+        border: 1px solid transparent;
+        text-decoration: none;
+        color: var(--text);
+        background: rgba(17, 25, 36, 0.9);
+        transition: background 0.2s ease, border-color 0.2s ease;
+        font-size: 0.95rem;
+        font-weight: 500;
+      }
+      .nav-item > a:hover,
+      .nav-item > a.active,
+      .nav > a:hover,
+      .nav > a.active {
+        background: rgba(60,151,255,0.10);
+        border-color: rgba(60,151,255,0.30);
+        box-shadow: inset 0 1px 0 rgba(255,255,255,0.03);
+        transform: translateX(1px);
+      }
+      .nav-item > a.has-submenu::after {
+        content: "";
+        margin-left: 0.5rem;
+        color: var(--muted);
+        font-size: .8rem;
+        transform: translateY(-1px);
+      }
+      .nav-item .submenu {
+        position: absolute;
+        top: calc(100% + .35rem);
+        left: 0;
+        width: max-content;
+        min-width: 260px;
+        max-width: 340px;
+        max-height: 360px;
+        overflow-y: auto;
+        overflow-x: hidden;
+        padding: .35rem 0;
+        background: rgba(9,18,31,.98);
+        border: 1px solid rgba(255,255,255,0.08);
+        border-radius: 18px;
+        box-shadow: 0 20px 60px rgba(0,0,0,.25);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-8px);
+        transition: opacity .18s ease, transform .18s ease, visibility .18s;
+        z-index: 20;
+      }
+      .nav-item .submenu { -ms-overflow-style: none; scrollbar-width: none; }
+      .nav-item .submenu::-webkit-scrollbar { width: 0; height: 0; }
+      .nav-item:hover .submenu,
+      .nav-item.submenu-open > .submenu {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+      }
+      .nav-item .submenu a {
+        display: block;
+        padding: .72rem 1rem;
+        color: var(--text);
+        text-decoration: none;
+        font-size: .95rem;
+        white-space: nowrap;
+        transition: background .2s ease;
+      }
+      .nav-item .submenu a:hover,
+      .nav-item .submenu a.active { background: rgba(60,151,255,0.1); }
+      .nav-item .submenu a:not(:last-child) { border-bottom: 1px solid rgba(255,255,255,0.05); }
+
+      #logoutButton {
+        color: #ff7d8d;
+        background: rgba(255,90,106,0.06);
+        border-color: rgba(255,90,106,0.20);
+        font-weight: 700;
+      }
+      #logoutButton:hover {
+        color: #ff5a6a;
+        background: rgba(255,90,106,0.12);
+        border-color: rgba(255,90,106,0.25);
+      }
+
+      .sidebar-footer { display: none; }
+      .sidebar-footer button {
+        width: 100%;
+        padding: .8rem 1rem;
+        border-radius: 12px;
+        border: 1px solid rgba(34,197,94,0.6);
+        background: linear-gradient(180deg, rgba(34,197,94,.18), rgba(16,185,129,.08));
+        color: #eafff0;
+        font-weight: 700;
+        box-shadow: 0 8px 20px rgba(16,185,129,.12);
+        cursor: pointer;
+      }
+
+      .main {
+        padding: 1.25rem 1.5rem 1.4rem;
+      }
+
+      .panel {
+        position: relative;
+        min-height: 760px;
+        background: linear-gradient(180deg, rgba(9,13,22,0.96), rgba(11,18,30,0.98));
+        border: 1px solid var(--border-blue);
+        border-radius: 18px;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.46);
+        overflow: hidden;
+        padding: 1.15rem 1.15rem 0.8rem;
+      }
+      .panel::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at top right, rgba(60,151,255,0.08), transparent 26%);
+        pointer-events: none;
+      }
+
+      .panel-header,
+      .panel-body,
+      .toolbar,
+      .table-footer {
+        position: relative;
+        z-index: 1;
+      }
+
+      .panel-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-bottom: 0.5rem;
+      }
+      .panel-header h1 {
+        margin: 0;
+        font-size: clamp(1.8rem, 2.3vw, 2.6rem);
+        line-height: 1.1;
+        letter-spacing: -0.04em;
+        color: #eef5ff;
+        font-weight: 800;
+      }
+
+      .subtitle {
+        margin: .35rem 0 0;
+        color: var(--muted);
+        font-size: .9rem;
+        line-height: 1.5;
+      }
+
+      .toolbar { display: flex; flex-wrap: wrap; gap: .5rem; }
+      .icon-button {
+        display: grid;
+        place-items: center;
+        width: 40px;
+        height: 40px;
+        padding: 0;
+        border: 1px solid rgba(255,255,255,0.08);
+        border-radius: 11px;
+        color: #edf5ff;
+        background: #111a27;
+        cursor: pointer;
+        transition: background .2s ease, border-color .2s ease, box-shadow .2s ease;
+      }
+      .icon-button svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+      .icon-button:first-child { border-color: #3c97ff; color: #fff; background: linear-gradient(180deg,#439dff,#2b82ef); box-shadow: 0 6px 16px rgba(60,151,255,.35); }
+      .icon-button:hover { color: #fff; border-color: var(--accent); background: rgba(60,151,255,.14); }
+      .icon-button:first-child:hover { background: #2b82ef; }
+      .user-search { width: 100%; margin-bottom: .75rem; }
+      .user-search[hidden] { display: none; }
+
+      .tabs {
+        display: flex;
+        gap: .75rem;
+        margin-top: 1rem;
+        margin-bottom: 1rem;
+        flex-wrap: wrap;
+      }
+      .tab {
+        padding: .5rem 0.85rem;
+        border-radius: 10px;
+        border: 1px solid rgba(255,255,255,0.08);
+        background: rgba(255,255,255,0.02);
+        color: #dfeaff;
+        font-size: .82rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .tab.active {
+        background: rgba(60,151,255,0.14);
+        border-color: rgba(60,151,255,0.42);
+        color: #a9d2ff;
+      }
+
+      .section-box {
+        background: rgba(12,17,26,0.92);
+        border: 1px solid rgba(60,151,255,0.18);
+        border-radius: 14px;
+        padding: 1rem 1rem 0.9rem;
+        margin-bottom: 1rem;
+      }
+      .section-title {
+        margin: 0 0 .9rem;
+        color: #eef5ff;
+        font-size: 1rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+
+      .form-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1rem 1rem;
+      }
+      
+      .field {
+        display: grid;
+        gap: .42rem;
+      }
+      .field label {
+        color: rgba(220,230,247,0.86);
+        font-size: .68rem;
+        letter-spacing: .09em;
+        text-transform: uppercase;
+        font-weight: 700;
+      }
+      .field input,
+      .field select {
+        width: 100%;
+        min-height: 42px;
+        padding: .7rem .8rem;
+        border-radius: 10px;
+        border: 1px solid rgba(255,255,255,0.08);
+        background: rgba(11,18,28,0.92);
+        color: var(--text);
+        font-size: .84rem;
+        outline: none;
+      }
+      .field input::placeholder { color: rgba(255,255,255,0.6); }
+      .field input:focus, .field select:focus {
+        border-color: rgba(60,151,255,0.6);
+        box-shadow: 0 0 0 2px rgba(60,151,255,0.12);
+      }
+
+      .required {
+        color: #9ec7ff;
+        margin-left: .15rem;
+      }
+
+      .full-width { grid-column: 1 / -1; }
+
+      .alert-box {
+        margin-top: 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        border-radius: 12px;
+        border: 1px solid rgba(255,255,255,0.06);
+        background: rgba(255,255,255,0.02);
+        padding: .7rem 1rem;
+      }
+      .alert-box .label {
+        color: #95c0ff;
+        font-weight: 800;
+        letter-spacing: .06em;
+        text-transform: uppercase;
+        font-size: .72rem;
+      }
+      .alert-box .message {
+        color: #dfeaff;
+        font-size: .82rem;
+      }
+
+      .primary-btn {
+        margin-left: auto;
+        min-width: 150px;
+        min-height: 42px;
+        border-radius: 10px;
+        border: 1px solid rgba(60,151,255,0.8);
+        background: linear-gradient(180deg, rgba(60,151,255,0.2), rgba(60,151,255,0.12));
+        color: #edf6ff;
+        font-weight: 900;
+        letter-spacing: .06em;
+        text-transform: uppercase;
+        cursor: pointer;
+        box-shadow: 0 12px 24px rgba(60,151,255,0.12);
+      }
+
+      .table-shell {
+        background: rgba(12,17,26,0.92);
+        border: 1px solid rgba(60,151,255,0.18);
+        border-radius: 14px;
+        overflow: hidden;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      thead th {
+        background: linear-gradient(180deg, rgba(15, 24, 40, 0.96), rgba(10,18,29,0.94));
+        color: #dfeeff;
+        font-size: .72rem;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+        text-align: left;
+        padding: .82rem .9rem;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+      }
+      tbody td {
+        padding: .78rem .9rem;
+        border-bottom: 1px solid rgba(255,255,255,0.04);
+        color: var(--text);
+        font-size: .9rem;
+        vertical-align: middle;
+        text-align: center;
+      }
+      tbody tr:nth-child(even) { background: rgba(19, 27, 38, 0.4); }
+      tbody tr:hover { background: rgba(60,151,255,0.06); }
+
+      .badge {
+        display: inline-block;
+        min-width: 130px;
+        text-align: center;
+        padding: .28rem .6rem;
+        border-radius: 999px;
+        font-size: .72rem;
+        font-weight: 800;
+        letter-spacing: .06em;
+        text-transform: uppercase;
+        background: rgba(60,151,255,0.12);
+        color: #a9d2ff;
+        border: 1px solid rgba(60,151,255,0.4);
+      }
+
+      .icon-cell {
+        width: 40px;
+        text-align: center;
+      }
+      .icon-btn-small {
+        display: inline-grid;
+        place-items: center;
+        width: 24px;
+        height: 24px;
+        border-radius: 8px;
+        border: 1px solid rgba(60,151,255,0.4);
+        background: rgba(60,151,255,0.08);
+        color: #a9d2ff;
+        font-size: .82rem;
+        font-weight: 800;
+      }
+
+      @media (max-width: 980px) {
+        .app { grid-template-columns: minmax(0, 1fr); }
+        .sidebar { min-height: auto; }
+        .form-grid { grid-template-columns: 1fr 1fr; }
+      }
+
+      @media (max-width: 640px) {
+        .main { padding: 1rem; }
+        .panel-header { flex-direction: column; }
+        .form-grid { grid-template-columns: 1fr; }
+        .alert-box { flex-direction: column; align-items: flex-start; }
+        .primary-btn { width: 100%; margin-left: 0; }
+      }
+    
+    /* Fondo azul uniforme de la interfaz */
+    body { background: radial-gradient(circle at 82% 4%, rgba(60,151,255,.18), transparent 18%), radial-gradient(circle at 0 42%, rgba(60,151,255,.08), transparent 20%), linear-gradient(180deg, #07070a 0%, #08080c 100%) !important; }
+    /* Estilo visual azul uniforme */
+    body { background: #060b13 !important; }
+    .layout, .app { background: #060b13 !important; }
+    .sidebar, .app > .sidebar { background: #09121f !important; border-right-color: rgba(60,151,255,.12) !important; }
+    main, .main, .main-wrap, .content, .content-layout { background: transparent !important; }
+    .nav-item > a:not(#logoutButton), .nav > a:not(#logoutButton) { background: rgba(17,25,36,.9) !important; border-color: transparent !important; }
+    .nav-item > a:not(#logoutButton):hover, .nav-item > a:not(#logoutButton).active, .nav > a:not(#logoutButton):hover, .nav > a:not(#logoutButton).active { background: rgba(60,151,255,.12) !important; border-color: rgba(60,151,255,.3) !important; }
+    main > .page, main > .panel, main > .content, main > .content-shell, main > .card-wrap, .page, .panel, .content-shell, .card-wrap, .main-wrap { background: linear-gradient(180deg, rgba(9,18,31,.98), rgba(8,13,22,.98)) !important; border-color: rgba(60,151,255,.25) !important; box-shadow: 0 20px 60px rgba(0,0,0,.46), inset 0 1px 0 rgba(60,151,255,.04) !important; }
+    .section, .card, .panel-card, .table-panel, .table-card, .search-card, .table-wrap, .data-table-wrap { border-color: rgba(60,151,255,.18) !important; }</style>
+    <link rel="stylesheet" href="table-centering.css">
+</head>
+  <body>
+    <div class="app">
+      <aside class="sidebar">
+        <div class="brand">FISCALÍA GENERAL DE<br>JUSTICIA CIUDAD DE<br>MEXICO</div>
+
+        <nav class="nav">
+       <div class="nav-item"><a href="dashboard.html">Mi Perfil</a></div>
+      <div class="nav-item"><a href="#" class="has-submenu">Catalogos</a><div class="submenu"><a href="marca.html">Marca</a><a href="marca-v2.html">Marca V2</a><a href="modelo.html">Modelo</a><a href="modelov2.html">Modelo V2</a><a href="codigoinventario.html">Inventario</a><a href="codigoinventariov2.html">Inventario V2</a><a href="inmueble.html">Inmueble</a><a href="inmueblev2.html">Inmueble V2</a><a href="enlace.html">Enlace</a><a href="enlacev2.html">Enlace V2</a><a href="ua.html">U.A.</a><a href="uav2.html">U.A. V2</a><a href="versionsisoperativos.html">Version Sist-Operativo</a><a href="versionsisoperativosv2.html">Version Sist-Operativo V2</a><a href="versionantivirus.html">Version Anti-Virus</a><a href="versionantivirusv2.html">Version Anti-Virus V2</a><a href="versionmsoffice.html">Version MS-Office</a><a href="versionmsofficev2.html">Version MS-Office V2</a><a href="cpuprocesador.html">CPU-Procesador</a><a href="cpuprocesadorv2.html">CPU-Procesador V2</a><a href="capacidadhd.html">Capacidad HD</a><a href="capacidadhdv2.html">Capacidad HD V2</a><a href="cantidadram.html">Cantidad RAM</a><a href="cantidadramv2.html">Cantidad RAM V2</a></div></div>
+      <div class="nav-item"><a href="#" class="has-submenu">Administracion</a><div class="submenu"><a href="altabajausuariocic.html">Alta-Baja Usuario-CIC</a><a href="cambiopasswordusuariocic.html">Cambio Password Usuario-CIC</a><a href="consultacambiopasswordusuariocic.html">Consulta Cambio Password Usuario-CIC</a></div></div>
+      <div class="nav-item"><a href="#" class="has-submenu">Movimientos SSIU</a><div class="submenu"><a href="entradadebienesaexistencias.html">Entrada de Bienes A Existencias</a><a href="entregaaua.html">Entrega A.U.A.</a><a href="recepcionssiu.html">Recepcion en SSIU</a><a href="bajadeinventario.html">Baja de Inventario</a><a href="cambioetiquetasporgarantia.html">Cambio Etiquetas por Garantia</a><a href="entradabienesdereuso.html">Entrada Bienes de Re-uso</a><a href="consultaenregarecepcionbaja.html">Consulta Entrega Recepcion Baja</a></div></div>
+      <div class="nav-item"><a href="#" class="has-submenu">Movimientos UA</a><div class="submenu"><a href="movimientosenua.html">Movimientos En U.A.</a><a href="datostecnicosdebien.html">Datos Tecnicos de Bien</a><a href="resguardodebien.html">Resguardo de Bien</a><a href="consultabienespornumeroempleado.html">Consulta Bienes por Num. Empleado</a></div></div>
+      <div class="nav-item"><a href="#" class="has-submenu">Consultas</a><div class="submenu"><a href="consultabien.html">Consulta Bien</a><a href="consultabienesporua.html">Consulta Bienes por U.A.</a><a href="consultadatostecnicosporua.html">Consulta Datos Tecnicos por U.A.</a><a href="consultapormodelototal.html">Consulta por Modelo Total</a><a href="consultapormodelomarcainventario.html">Consulta por Modelo, Marca, Inventario</a><a href="consultatotaldebienes.html">Consulta Total de Bienes</a><a href="consultadecierresua.html">Consulta de Cierre U.A.</a><a href="consultadebienesporuaporusuario.html">Consulta de Bienes por U.A. por Usuario</a><a href="consultadebienesporip.html">Consulta de Bienes por IP</a><a href="consultatotaldebienesver2.html">Consulta Total de Bienes Ver. 2</a><a href="extraerreportetotaldebienesversion2.html">Extraer reporte total de bienes Version 2</a></div></div>
+      <div class="nav-item"><a href="inicio-sesion.html" id="logoutButton">Cerrar Sesion</a></div>    </nav><div class="sidebar-footer"><button type="button">Sesion Activa</button></div></aside>
+
+      <main class="main">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h1>Alta Baja Cambios Usuario CIC</h1>
+              <p class="subtitle">Modulo de administración y control de cuentas de la plataforma CIC.</p>
+            </div>
+            <div class="toolbar" aria-label="Acciones de usuarios">
+              <button class="icon-button" type="button" data-action="search" aria-label="Buscar usuarios" title="Buscar usuarios"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="5.8"></circle><path d="m15.2 15.2 4.2 4.2"></path></svg></button>
+              <button class="icon-button" type="button" data-action="new" aria-label="Nuevo usuario" title="Nuevo usuario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
+              <button class="icon-button" type="button" data-action="refresh" aria-label="Actualizar usuarios" title="Actualizar usuarios"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5"></path><path d="M19 12a7 7 0 1 1-2-4.9L20 12"></path></svg></button>
+              <button class="icon-button" type="button" data-action="download" aria-label="Descargar usuarios" title="Descargar usuarios"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"></path><path d="m7 11 5 5 5-5"></path><path d="M5 20h14"></path></svg></button>
+              <button class="icon-button" type="button" data-action="copy" aria-label="Copiar usuarios" title="Copiar usuarios"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="1.5"></rect><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"></path></svg></button>
+              <button class="icon-button" type="button" data-action="clear" aria-label="Limpiar controles" title="Limpiar controles"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12 9 6h11a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-6-6Z"></path><path d="m11 9 6 6m0-6-6 6"></path></svg></button>
+            </div>
+          </div>
+
+          <div class="tabs" aria-label="Opciones de usuario CIC">
+            <button type="button" class="tab active" id="tabAltaUsuario">Alta usuario</button>
+            <button type="button" class="tab" id="tabBajaUsuario">Baja usuario</button>
+            <button type="button" class="tab" id="tabLimpiarControles">Limpiar controles</button>
+          </div>
+
+          <div class="section-box">
+            <h2 class="section-title">Formulario de Registro / Modificación</h2>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="numEmpleado">Núm. Emp.<span class="required"></span></label>
+                <input id="numEmpleado" type="text" placeholder="Escriba número de empleado" />
+              </div>
+              <div class="field">
+                <label for="nombre">Nombre<span class="required"></span></label>
+                <input id="nombre" type="text" placeholder="Ingrese nombre(s)" />
+              </div>
+              <div class="field">
+                <label for="apellidoPaterno">Apellido Paterno<span class="required"></span></label>
+                <input id="apellidoPaterno" type="text" placeholder="Apellido paterno" />
+              </div>
+              <div class="field">
+                <label for="apellidoMaterno">Apellido Materno<span class="required"></span></label>
+                <input id="apellidoMaterno" type="text" placeholder="Apellido materno" />
+              </div>
+
+              <div class="field">
+                <label for="password">Password<span class="required"></span></label>
+                <input id="password" type="password" placeholder="" autocomplete="new-password" />
+              </div>
+              <div class="field">
+                <label for="area">Área<span class="required"></span></label>
+                <select id="area">
+                  <option value="">Seleccione área</option>
+                  <option value="area1">Área 1</option>
+                  <option value="area2">Área 2</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="rolUsuario">Rol del Usuario<span class="required"></span></label>
+                <select id="rolUsuario">
+                  <option value="">Seleccione rol</option>
+                  <option value="rol1">Rol 1</option>
+                  <option value="rol2">Rol 2</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="subArea">Sub Área<span class="required"></span></label>
+                <select id="subArea">
+                  <option value="">Seleccione sub área</option>
+                  <option value="subarea1">Sub área 1</option>
+                  <option value="subarea2">Sub área 2</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="departamento">Departamento<span class="required"></span></label>
+                <select id="departamento">
+                  <option value="">Seleccione departamento</option>
+                  <option value="d1">Departamento 1</option>
+                  <option value="d2">Departamento 2</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="unidadesAdministrativasBase">Unidades Administrativas Base<span class="required"></span></label>
+                <select id="unidadesAdministrativasBase">
+                  <option value="">Seleccione U.A. Base</option>
+                  <option value="ua1">U.A. Base 1</option>
+                  <option value="ua2">U.A. Base 2</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="unidadesAdministrativas">Unidades Administrativas<span class="required"></span></label>
+                <select id="unidadesAdministrativas">
+                  <option value="">Seleccione unidad</option>
+                  <option value="un1">Unidad 1</option>
+                  <option value="un2">Unidad 2</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="areasUA">Áreas de U.A.<span class="required"></span></label>
+                <select id="areasUA">
+                  <option value="">Seleccione área</option>
+                  <option value="au1">Área de U.A. 1</option>
+                  <option value="au2">Área de U.A. 2</option>
+                </select>
+              </div>
+
+              <div class="field full-width">
+                <div class="alert-box">
+                  <div class="label">Para todos los usuarios</div>
+                </div>
+              </div>
+
+              <div class="field full-width">
+                <label for="email">E-MAIL</label>
+                <input id="email" type="email" placeholder="correo@fgj.ciudad.gob.mx" autocomplete="off" />
+              </div>
+
+              <div class="field full-width" style="display:flex; justify-content:flex-end; align-items:center; margin-top: .3rem;">
+                <button type="button" class="primary-btn" id="altaUsuarioButton">Alta usuario</button>
+                <span id="altaUsuarioMessage" role="status" aria-live="polite" hidden></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-box">
+            <h2 class="section-title">Usuarios de sistema CIC</h2>
+
+            <input id="userSearchInput" class="user-search" type="search" placeholder="Buscar por número, nombre o adscripción" aria-label="Buscar usuarios" hidden />
+            <div class="table-shell">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Núm. Emp.</th>
+                    <th>Nombre completo</th>
+                    <th>Adscripción / Cargo</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="usuariosCicTableBody">
+                  <tr>
+                    <td colspan="4" style="text-align:center; color: var(--muted); padding: 1.4rem;">-</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        const userFields = {
+          employeeNumber: document.getElementById('numEmpleado'),
+          firstName: document.getElementById('nombre'),
+          lastName: document.getElementById('apellidoPaterno'),
+          secondLastName: document.getElementById('apellidoMaterno'),
+          password: document.getElementById('password'),
+          area: document.getElementById('area'),
+          role: document.getElementById('rolUsuario'),
+          subArea: document.getElementById('subArea'),
+          department: document.getElementById('departamento'),
+          baseUnit: document.getElementById('unidadesAdministrativasBase'),
+          administrativeUnit: document.getElementById('unidadesAdministrativas'),
+          unitArea: document.getElementById('areasUA'),
+          email: document.getElementById('email')
+        };
+        const demoUserCatalogs = window.APP_DATA_MODE === 'demo'
+          ? window.APP_DATABASE_DEMO.catalogosUsuario
+          : null;
+        if (demoUserCatalogs) {
+          Object.keys(demoUserCatalogs).forEach((fieldId) => {
+            const select = document.getElementById(fieldId);
+            const placeholder = select.options[0].textContent;
+            select.replaceChildren(new Option(placeholder, ''));
+            demoUserCatalogs[fieldId].forEach((item) => {
+              select.add(new Option(item.label, item.value));
+            });
+          });
+        }
+        const usersTableBody = document.getElementById('usuariosCicTableBody');
+        const altaUsuarioButton = document.getElementById('altaUsuarioButton');
+        const altaUsuarioMessage = document.getElementById('altaUsuarioMessage');
+        const userSearchInput = document.getElementById('userSearchInput');
+        const tabAltaUsuario = document.getElementById('tabAltaUsuario');
+        const tabBajaUsuario = document.getElementById('tabBajaUsuario');
+        const tabLimpiarControles = document.getElementById('tabLimpiarControles');
+        const storageKey = 'fgj_usuarios_cic';
+        let users = [];
+        let userSearchTerm = '';
+
+        function normalizeText(value) {
+          return String(value == null ? '' : value).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase();
+        }
+
+        function mergeUserRecords(databaseUsers, storedUsers) {
+          const mergedUsers = [];
+          (databaseUsers || []).concat(storedUsers || []).forEach((user) => {
+            if (!user || typeof user !== 'object') return;
+            const employeeNumber = String(user.employeeNumber || user.numeroEmpleado || user.numEmpleado || '').trim();
+            if (!employeeNumber) return;
+            const normalizedUser = {
+              employeeNumber: employeeNumber,
+              fullName: String(user.fullName || [
+                user.firstName, user.lastName, user.secondLastName
+              ].filter(Boolean).join(' ') || '').trim(),
+              affiliation: String(user.affiliation || [
+                user.area, user.role, user.description
+              ].filter(Boolean).join(' / ') || '').trim(),
+              email: String(user.email || '').trim()
+            };
+            const existingIndex = mergedUsers.findIndex((existing) =>
+              normalizeText(existing.employeeNumber) === normalizeText(employeeNumber)
+            );
+            if (existingIndex === -1) {
+              mergedUsers.push(normalizedUser);
+              return;
+            }
+            const existingUser = mergedUsers[existingIndex];
+            mergedUsers[existingIndex] = {
+              employeeNumber: employeeNumber,
+              fullName: normalizedUser.fullName || existingUser.fullName,
+              affiliation: normalizedUser.affiliation || existingUser.affiliation,
+              email: normalizedUser.email || existingUser.email
+            };
+          });
+          return mergedUsers;
+        }
+
+        function getImportedUsers() {
+          return window.APP_DATABASE && Array.isArray(window.APP_DATABASE.usuariosCIC)
+            ? window.APP_DATABASE.usuariosCIC
+            : [];
+        }
+
+        function getVisibleUsers() {
+          if (!userSearchTerm) return users;
+          return users.filter((user) => normalizeText([
+            user.employeeNumber, user.fullName, user.affiliation, user.email
+          ].join(' ')).includes(userSearchTerm));
+        }
+
+        function showAltaUsuarioMessage(message, isError) {
+          altaUsuarioMessage.textContent = message;
+          altaUsuarioMessage.hidden = false;
+          altaUsuarioMessage.style.color = isError ? '#ff9aa5' : '#7cf0bf';
+        }
+
+        function setActiveTab(activeTab) {
+          [tabAltaUsuario, tabBajaUsuario, tabLimpiarControles].forEach((tab) => {
+            tab.classList.toggle('active', tab === activeTab);
+          });
+        }
+
+        function clearControls() {
+          Object.values(userFields).forEach((field) => { field.value = ''; });
+          userSearchInput.value = '';
+          userSearchInput.hidden = true;
+          userSearchTerm = '';
+          renderUsers();
+          showAltaUsuarioMessage('Controles limpiados; los usuarios guardados se conservaron.', false);
+          userFields.employeeNumber.focus();
+        }
+
+        function renderUsers() {
+          usersTableBody.replaceChildren();
+          const visibleUsers = getVisibleUsers();
+          if (!visibleUsers.length) {
+            const emptyRow = document.createElement('tr');
+            const emptyCell = document.createElement('td');
+            emptyCell.colSpan = 4;
+            emptyCell.textContent = userSearchTerm
+              ? 'No se encontraron usuarios.'
+              : 'No hay usuarios cargados. Sube un Excel de usuarios CIC o registra uno nuevo.';
+            emptyCell.style.cssText = 'text-align:center;color:var(--muted);padding:1.4rem';
+            emptyRow.appendChild(emptyCell);
+            usersTableBody.appendChild(emptyRow);
+            return;
+          }
+
+          visibleUsers.forEach((user) => {
+            const row = document.createElement('tr');
+            [user.employeeNumber, user.fullName, user.affiliation].forEach((value) => {
+              const cell = document.createElement('td');
+              cell.textContent = value;
+              row.appendChild(cell);
+            });
+            const actionsCell = document.createElement('td');
+            actionsCell.textContent = 'Registrado';
+            row.appendChild(actionsCell);
+            usersTableBody.appendChild(row);
+          });
+        }
+
+        try {
+          const storedUsers = localStorage.getItem(storageKey);
+          if (storedUsers) {
+            const parsedUsers = JSON.parse(storedUsers);
+            if (!Array.isArray(parsedUsers)) throw new Error('El formato de usuarios guardados no es válido.');
+            users = mergeUserRecords(getImportedUsers(), parsedUsers);
+          } else {
+            users = mergeUserRecords(getImportedUsers(), []);
+          }
+        } catch (error) {
+          console.error('No se pudieron cargar los usuarios CIC guardados.', error);
+          users = mergeUserRecords(getImportedUsers(), []);
+          showAltaUsuarioMessage('No se pudieron cargar los usuarios guardados.', true);
+        }
+        renderUsers();
+
+        altaUsuarioButton.addEventListener('click', function () {
+          const requiredFields = [
+            userFields.employeeNumber, userFields.firstName, userFields.lastName,
+            userFields.secondLastName, userFields.password, userFields.area,
+            userFields.role, userFields.subArea, userFields.department,
+            userFields.baseUnit, userFields.administrativeUnit, userFields.unitArea
+          ];
+          const missingField = requiredFields.find((field) => !field.value.trim());
+          if (missingField) {
+            showAltaUsuarioMessage('Completa todos los campos obligatorios antes de dar de alta al usuario.', true);
+            missingField.focus();
+            return;
+          }
+
+          const employeeNumber = userFields.employeeNumber.value.trim();
+          if (users.some((user) => user.employeeNumber.toLowerCase() === employeeNumber.toLowerCase())) {
+            showAltaUsuarioMessage('Ya existe un usuario registrado con ese número de empleado.', true);
+            userFields.employeeNumber.focus();
+            return;
+          }
+
+          const fullName = [
+            userFields.firstName.value.trim(),
+            userFields.lastName.value.trim(),
+            userFields.secondLastName.value.trim()
+          ].join(' ');
+          const affiliation = [
+            userFields.area, userFields.role, userFields.subArea,
+            userFields.department, userFields.baseUnit,
+            userFields.administrativeUnit, userFields.unitArea
+          ].map((field) => field.selectedOptions[0].textContent.trim()).join(' / ');
+          const newUser = {
+            employeeNumber: employeeNumber,
+            fullName: fullName,
+            affiliation: affiliation,
+            email: userFields.email.value.trim()
+          };
+          const updatedUsers = users.concat(newUser);
+
+          try {
+            localStorage.setItem(storageKey, JSON.stringify(updatedUsers));
+          } catch (error) {
+            console.error('No se pudo guardar el usuario CIC.', error);
+            showAltaUsuarioMessage('No se pudo guardar el usuario. Revisa el almacenamiento del navegador e inténtalo de nuevo.', true);
+            return;
+          }
+
+          users = updatedUsers;
+          renderUsers();
+          Object.values(userFields).forEach((field) => { field.value = ''; });
+          showAltaUsuarioMessage('Usuario dado de alta correctamente.', false);
+        });
+
+        tabAltaUsuario.addEventListener('click', function () {
+          setActiveTab(tabAltaUsuario);
+          altaUsuarioButton.click();
+        });
+
+        tabBajaUsuario.addEventListener('click', function () {
+          setActiveTab(tabBajaUsuario);
+          const employeeNumber = userFields.employeeNumber.value.trim();
+          if (!employeeNumber) {
+            showAltaUsuarioMessage('Escribe el número de empleado que deseas dar de baja.', true);
+            userFields.employeeNumber.focus();
+            return;
+          }
+
+          const userIndex = users.findIndex((user) =>
+            String(user.employeeNumber == null ? '' : user.employeeNumber).trim().toLowerCase() === employeeNumber.toLowerCase()
+          );
+          if (userIndex === -1) {
+            showAltaUsuarioMessage('No se encontró un usuario con ese número de empleado.', true);
+            userFields.employeeNumber.focus();
+            return;
+          }
+
+          if (!window.confirm('¿Confirmas dar de baja al usuario con número de empleado ' + employeeNumber + '?')) return;
+
+          const updatedUsers = users.filter((user, index) => index !== userIndex);
+          try {
+            localStorage.setItem(storageKey, JSON.stringify(updatedUsers));
+          } catch (error) {
+            console.error('No se pudo guardar la baja del usuario CIC.', error);
+            showAltaUsuarioMessage('No se pudo dar de baja al usuario. Revisa el almacenamiento del navegador e inténtalo de nuevo.', true);
+            return;
+          }
+
+          users = updatedUsers;
+          renderUsers();
+          showAltaUsuarioMessage('Usuario dado de baja correctamente.', false);
+        });
+
+        tabLimpiarControles.addEventListener('click', function () {
+          setActiveTab(tabLimpiarControles);
+          clearControls();
+        });
+
+        userSearchInput.addEventListener('input', function () {
+          userSearchTerm = normalizeText(this.value.trim());
+          renderUsers();
+        });
+
+        function csvEscape(value) {
+          return '"' + String(value == null ? '' : value).replace(/"/g, '""') + '"';
+        }
+
+        function copyText(text) {
+          return navigator.clipboard.writeText(text).catch((error) => {
+            const temporaryInput = document.createElement('textarea');
+            temporaryInput.value = text;
+            temporaryInput.setAttribute('readonly', '');
+            temporaryInput.style.position = 'fixed';
+            temporaryInput.style.opacity = '0';
+            document.body.appendChild(temporaryInput);
+            temporaryInput.select();
+            const copied = document.execCommand('copy');
+            temporaryInput.remove();
+            if (!copied) throw error;
+          });
+        }
+
+        document.querySelectorAll('[data-action]').forEach((button) => {
+          button.addEventListener('click', async function () {
+            switch (this.dataset.action) {
+              case 'search':
+                userSearchInput.hidden = false;
+                userSearchInput.focus();
+                break;
+              case 'new':
+                Object.values(userFields).forEach((field) => { field.value = ''; });
+                showAltaUsuarioMessage('Formulario listo para capturar un usuario nuevo.', false);
+                userFields.employeeNumber.focus();
+                break;
+              case 'refresh':
+                try {
+                  const storedUsers = localStorage.getItem(storageKey);
+                  const parsedUsers = storedUsers ? JSON.parse(storedUsers) : [];
+                  if (!Array.isArray(parsedUsers)) throw new Error('El formato de usuarios guardados no es válido.');
+                  users = mergeUserRecords(getImportedUsers(), parsedUsers);
+                  renderUsers();
+                  showAltaUsuarioMessage('Lista de usuarios actualizada.', false);
+                } catch (error) {
+                  console.error('No se pudieron actualizar los usuarios CIC guardados.', error);
+                  showAltaUsuarioMessage('No se pudieron actualizar los usuarios guardados.', true);
+                }
+                break;
+              case 'download': {
+                const visibleUsers = getVisibleUsers();
+                if (!visibleUsers.length) {
+                  showAltaUsuarioMessage('No hay usuarios para descargar.', true);
+                  break;
+                }
+                const rows = [
+                  ['Núm. Emp.', 'Nombre completo', 'Adscripción / Cargo', 'E-mail'].map(csvEscape).join(','),
+                  ...visibleUsers.map((user) => [
+                    user.employeeNumber, user.fullName, user.affiliation, user.email
+                  ].map(csvEscape).join(','))
+                ];
+                const file = new Blob(['\uFEFF' + rows.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+                const url = URL.createObjectURL(file);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = 'usuarios-cic.csv';
+                document.body.appendChild(link);
+                link.click();
+                link.remove();
+                window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+                showAltaUsuarioMessage('Usuarios descargados en CSV.', false);
+                break;
+              }
+              case 'copy': {
+                const visibleUsers = getVisibleUsers();
+                if (!visibleUsers.length) {
+                  showAltaUsuarioMessage('No hay usuarios para copiar.', true);
+                  break;
+                }
+                const rows = [
+                  ['Núm. Emp.', 'Nombre completo', 'Adscripción / Cargo', 'E-mail'].join('\t'),
+                  ...visibleUsers.map((user) => [
+                    user.employeeNumber, user.fullName, user.affiliation, user.email
+                  ].map((value) => value == null ? '' : String(value)).join('\t'))
+                ];
+                try {
+                  await copyText(rows.join('\n'));
+                  showAltaUsuarioMessage('Usuarios copiados al portapapeles.', false);
+                } catch (error) {
+                  console.error('No se pudieron copiar los usuarios CIC.', error);
+                  showAltaUsuarioMessage('No se pudieron copiar los usuarios.', true);
+                }
+                break;
+              }
+              case 'clear':
+                clearControls();
+                break;
+              default:
+                break;
+            }
+          });
+        });
+
+        const submenuTriggers = document.querySelectorAll('.nav-item > a.has-submenu');
+        submenuTriggers.forEach((trigger) => {
+          trigger.addEventListener('click', function (event) {
+            event.preventDefault();
+            const item = this.parentElement;
+            const shouldOpen = !item.classList.contains('submenu-open');
+            document.querySelectorAll('.nav-item.submenu-open').forEach((openItem) => openItem.classList.remove('submenu-open'));
+            if (shouldOpen) item.classList.add('submenu-open');
+          });
+        });
+
+        document.addEventListener('click', function (event) {
+          if (!event.target.closest('.nav-item')) {
+            document.querySelectorAll('.nav-item.submenu-open').forEach((item) => item.classList.remove('submenu-open'));
+          }
+        });
+      });
+    </script>
+    <script src="database.js"></script>
+  <script src="database-sources.js"></script>
+  <script src="database-demo.js"></script>
+  <script src="toolbar.js"></script>
+</body>
+</html>

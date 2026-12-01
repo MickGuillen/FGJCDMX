@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catálogo Anti Virus</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #08101e;
+      --bg-deep: #050b13;
+      --panel: rgba(10, 16, 27, 0.96);
+      --panel-2: rgba(14, 20, 30, 0.98);
+      --surface: rgba(12, 19, 28, 0.94);
+      --text: #edf5ff;
+      --muted: #9aaec7;
+      --accent: #3c97ff;
+      --accent-strong: #2b7be6;
+      --border: rgba(255,255,255,0.08);
+      --border-blue: rgba(60,151,255,0.42);
+      --danger: #3c97ff;
+      --danger-soft: rgba(60,151,255,0.14);
+      --green: #36d399;
+      --green-soft: rgba(54,211,153,0.12);
+      --shadow: 0 30px 80px rgba(0,0,0,0.35);
+    }
+
+    * { box-sizing: border-box; } html { font-size: 16px; } body { font-size: 16px; }
+    html, body { margin: 0; min-height: 100%; font-family: Inter, "Segoe UI", Arial, sans-serif; }
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top left, rgba(60,151,255,0.18), transparent 22%), linear-gradient(180deg, #050b13 0%, var(--bg) 100%);
+      color: var(--text);
+    }
+
+    .app { display: grid; grid-template-columns: 260px 1fr; min-height: 100vh; }
+    .sidebar { padding: 1.2rem 1.1rem 1rem; background: #09121f; border-right: 1px solid rgba(255,255,255,0.05); display: flex; flex-direction: column; gap: 1rem; min-height: 100vh; }
+    .brand { display: flex; align-items: center; justify-content: center; text-align: center; padding: .45rem 0; color: #f4f7ff; font-size: .82rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; line-height: 1.08rem; }
+    .nav { display: grid; gap: 0.45rem; }
+    .nav-item { position: relative; }
+    .nav-item > a,
+    .nav > a {
+      display: flex; align-items: center; justify-content: space-between; padding: 0.9rem 1rem; min-height: 52px; border-radius: 14px; border: 1px solid transparent; text-decoration: none; color: var(--text); background: rgba(17, 25, 36, 0.9); transition: background 0.2s ease, border-color 0.2s ease; font-size: 0.95rem; font-weight: 600;
+    }
+        .nav-item > a:hover,
+    .nav-item > a.active,
+    .nav > a:hover,
+    .nav > a.active {
+      background: rgba(60,151,255,0.10);
+      border-color: rgba(60,151,255,0.30);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.03);
+      transform: translateX(1px);
+    }
+    .nav-item > a.has-submenu::after { content: "+"; margin-left: 0.5rem; color: var(--muted); font-size: .8rem; transform: translateY(-1px); }
+    .nav-item .submenu { position: absolute; top: calc(100% + .35rem); left: 0; width: max-content; min-width: 260px; max-width: 340px; max-height: 360px; overflow-y: auto; overflow-x: hidden; padding: .35rem 0; background: rgba(9,18,31,.98); border: 1px solid rgba(255,255,255,0.08); border-radius: 18px; box-shadow: 0 20px 60px rgba(0,0,0,.25); opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity .18s ease, transform .18s ease, visibility .18s; z-index: 20; }
+    .nav-item .submenu { -ms-overflow-style: none; scrollbar-width: none; }
+    .nav-item .submenu::-webkit-scrollbar { width: 0; height: 0; }
+    .nav-item:hover .submenu, .nav-item.submenu-open > .submenu { opacity: 1; visibility: visible; transform: translateY(0); }
+    .nav-item .submenu a { display: block; padding: .72rem 1rem; color: var(--text); text-decoration: none; font-size: .95rem; white-space: nowrap; transition: background .2s ease; }
+    .nav-item .submenu a:hover, .nav-item .submenu a.active { background: rgba(60,151,255,0.1); }
+    .nav-item .submenu a:not(:last-child) { border-bottom: 1px solid rgba(255,255,255,0.05); }
+
+    /* logout link matches dashboard styles */
+            #logoutButton {
+      color: #ff7d8d;
+      background: rgba(255,90,106,0.06);
+      border-color: rgba(255,90,106,0.20);
+      font-weight: 700;
+    }
+    #logoutButton:hover {
+      color: #ff5a6a;
+      background: rgba(255,90,106,0.12);
+      border-color: rgba(255,90,106,0.25);
+    }
+    .sidebar-footer { margin-top: auto; }
+    .sidebar-footer button { width: 100%; padding: .8rem 1rem; border-radius: 12px; border: 1px solid rgba(34,197,94,0.6); background: linear-gradient(180deg, rgba(34,197,94,.18), rgba(16,185,129,.08)); color: #eafff0; font-weight: 700; box-shadow: 0 8px 20px rgba(16,185,129,.12); cursor: pointer; }
+
+    .main { padding: 1.25rem 1.5rem 1.4rem; }
+    .panel {
+      position: relative;
+      min-height: 760px;
+      background: linear-gradient(180deg, rgba(9,13,22,0.96), rgba(11,18,30,0.98));
+      border: 1px solid var(--border-blue);
+      border-radius: 18px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.46);
+      overflow: hidden;
+      padding: 1.15rem 1.15rem 0.7rem;
+    }
+    .panel::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right, rgba(60,151,255,0.08), transparent 26%);
+      pointer-events: none;
+    }
+    .panel-header, .toolbar, .panel-body, .table-footer { position: relative; z-index: 1; }
+
+    .panel-header h1 {
+      margin: 0;
+      font-size: clamp(1.8rem, 2.5vw, 2.3rem);
+      line-height: 1.1;
+      letter-spacing: -0.04em;
+      color: #eef5ff;
+      font-weight: 800;
+    }
+    .panel-header p {
+      margin: .3rem 0 0;
+      color: var(--muted);
+      font-size: .92rem;
+      line-height: 1.5;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-top: 1rem;
+      padding: .75rem 0 .5rem;
+      flex-wrap: wrap;
+    }
+    .toolbar-label {
+      font-size: .8rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: rgba(220,230,247,0.9);
+      font-weight: 700;
+    }
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+    }
+    .icon-btn {
+      width: 35px;
+      height: 35px;
+      border-radius: 9px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.02);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform .15s ease, border-color .2s ease, background .2s ease;
+    }
+    .icon-btn:hover { transform: translateY(-1px); border-color: rgba(60,151,255,0.25); background: rgba(60,151,255,0.1); }
+    .icon-btn.primary { border-color: rgba(60,151,255,0.32); background: linear-gradient(180deg, rgba(60,151,255,0.18), rgba(60,151,255,0.06)); }
+
+    .panel-body {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 1rem;
+      margin-top: .35rem;
+    }
+    .filters {
+      background: rgba(12,17,26,0.92);
+      border: 1px solid rgba(60,151,255,0.18);
+      border-radius: 14px;
+      padding: 1rem .8rem;
+      min-height: 280px;
+    }
+    .filters h3 {
+      margin: 0 0 .9rem;
+      color: #eef5ff;
+      font-size: .73rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      font-weight: 800;
+    }
+    .field { display: grid; gap: .45rem; margin-bottom: .8rem; }
+    .field label {
+      color: rgba(220,230,247,0.86);
+      font-size: .68rem;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+    .field input, .field select {
+      width: 100%;
+      min-height: 38px;
+      padding: .62rem .7rem;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(11,18,28,0.92);
+      color: var(--text);
+      font-size: .82rem;
+      outline: none;
+    }
+    .field input:focus, .field select:focus { border-color: rgba(60,151,255,0.6); box-shadow: 0 0 0 2px rgba(60,151,255,0.12); }
+    .primary-btn {
+      width: 100%;
+      margin-top: 0.4rem;
+      min-height: 42px;
+      border-radius: 10px;
+      border: 1px solid rgba(60,151,255,0.8);
+      background: linear-gradient(180deg, rgba(60,151,255,0.18), rgba(60,151,255,0.08));
+      color: #edf6ff;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 12px 24px rgba(60,151,255,0.12);
+    }
+
+    .table-panel {
+      background: rgba(12,17,26,0.92);
+      border: 1px solid rgba(60,151,255,0.18);
+      border-radius: 14px;
+      overflow: hidden;
+      min-height: 280px;
+    }
+    .table-head {
+      display: grid;
+      grid-template-columns: 1.15fr 1.8fr 0.8fr;
+      gap: 0;
+      background: linear-gradient(180deg, rgba(15, 24, 40, 0.96), rgba(10,18,29,0.94));
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .table-head > div {
+      padding: .8rem .75rem;
+      border-right: 1px solid rgba(255,255,255,0.04);
+      color: #dfe9ff;
+      font-size: .72rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      font-weight: 800;
+      text-align: center;
+    }
+    .table-head > div:last-child { border-right: none; }
+    .table-row {
+      display: grid;
+      grid-template-columns: 1.15fr 1.8fr 0.8fr;
+      gap: 0;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      background: rgba(10,17,27,0.28);
+      transition: background .15s ease;
+    }
+    .table-row:last-child { border-bottom: none; }
+    .table-row:hover { background: rgba(60,151,255,0.05); }
+    .table-row > div {
+      padding: .8rem .75rem;
+      border-right: 1px solid rgba(255,255,255,0.04);
+      color: var(--text);
+      font-size: .88rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 52px;
+    }
+    .table-row > div:last-child { border-right: none; }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 58px;
+      padding: .28rem .6rem;
+      border-radius: 999px;
+      font-size: .7rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      border: 1px solid rgba(54,211,153,0.55);
+      background: rgba(54,211,153,0.12);
+      color: #7df0b1;
+    }
+    .status-pill.inactive {
+      border-color: rgba(255,90,106,0.55);
+      background: rgba(255,90,106,0.12);
+      color: #ff9aaa;
+    }
+
+    .table-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-top: 1rem;
+      padding: 0.2rem 0.1rem 0;
+      color: var(--muted);
+      font-size: .86rem;
+    }
+    .page-numbers,
+    .page-number { display: none !important; }
+
+    @media (max-width: 980px) {
+      .app { grid-template-columns: 1fr; }
+      .sidebar { min-height: auto; }
+      .panel-body { grid-template-columns: 1fr; }
+    }
+  
+    /* Fondo azul uniforme de la interfaz */
+    body { background: radial-gradient(circle at 82% 4%, rgba(60,151,255,.18), transparent 18%), radial-gradient(circle at 0 42%, rgba(60,151,255,.08), transparent 20%), linear-gradient(180deg, #07070a 0%, #08080c 100%) !important; }
+    /* Estilo visual azul uniforme */
+    body { background: #060b13 !important; }
+    .layout, .app { background: #060b13 !important; }
+    .sidebar, .app > .sidebar { background: #09121f !important; border-right-color: rgba(60,151,255,.12) !important; }
+    main, .main, .main-wrap, .content, .content-layout { background: transparent !important; }
+    .nav-item > a:not(#logoutButton), .nav > a:not(#logoutButton) { background: rgba(17,25,36,.9) !important; border-color: transparent !important; }
+    .nav-item > a:not(#logoutButton):hover, .nav-item > a:not(#logoutButton).active, .nav > a:not(#logoutButton):hover, .nav > a:not(#logoutButton).active { background: rgba(60,151,255,.12) !important; border-color: rgba(60,151,255,.3) !important; }
+    main > .page, main > .panel, main > .content, main > .content-shell, main > .card-wrap, .page, .panel, .content-shell, .card-wrap, .main-wrap { background: linear-gradient(180deg, rgba(9,18,31,.98), rgba(8,13,22,.98)) !important; border-color: rgba(60,151,255,.25) !important; box-shadow: 0 20px 60px rgba(0,0,0,.46), inset 0 1px 0 rgba(60,151,255,.04) !important; }
+    .section, .card, .panel-card, .table-panel, .table-card, .search-card, .table-wrap, .data-table-wrap { border-color: rgba(60,151,255,.18) !important; }</style>
+  <link rel="stylesheet" href="typography.css">
+  <link rel="stylesheet" href="table-centering.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div>FISCALÍA GENERAL DE<br>JUSTICIA CIUDAD DE<br>MEXICO</div>
+      </div>
+
+      <nav class="nav">
+      <div class="nav-item"><a href="dashboard.html">Mi Perfil</a></div>
+      <div class="nav-item"><a href="#" class="has-submenu">Catalogos</a><div class="submenu"><a href="marca.html">Marca</a><a href="marca-v2.html">Marca V2</a><a href="modelo.html">Modelo</a><a href="modelov2.html">Modelo V2</a><a href="codigoinventario.html">Inventario</a><a href="codigoinventariov2.html">Inventario V2</a><a href="inmueble.html">Inmueble</a><a href="inmueblev2.html">Inmueble V2</a><a href="enlace.html">Enlace</a><a href="enlacev2.html">Enlace V2</a><a href="ua.html">U.A.</a><a href="uav2.html">U.A. V2</a><a href="versionsisoperativos.html">Version Sist-Operativo</a><a href="versionsisoperativosv2.html">Version Sist-Operativo V2</a><a href="versionantivirus.html">Version Anti-Virus</a><a href="versionantivirusv2.html">Version Anti-Virus V2</a><a href="versionmsoffice.html">Version MS-Office</a><a href="versionmsofficev2.html">Version MS-Office V2</a><a href="cpuprocesador.html">CPU-Procesador</a><a href="cpuprocesadorv2.html">CPU-Procesador V2</a><a href="capacidadhd.html">Capacidad HD</a><a href="capacidadhdv2.html">Capacidad HD V2</a><a href="cantidadram.html">Cantidad RAM</a><a href="cantidadramv2.html">Cantidad RAM V2</a></div></div>
+      <div class="nav-item"><a href="#" class="has-submenu">Administracion</a><div class="submenu"><a href="altabajausuariocic.html">Alta-Baja Usuario-CIC</a><a href="cambiopasswordusuariocic.html">Cambio Password Usuario-CIC</a><a href="consultacambiopasswordusuariocic.html">Consulta Cambio Password Usuario-CIC</a></div></div>
+      <div class="nav-item"><a href="#" class="has-submenu">Movimientos SSIU</a><div class="submenu"><a href="entradadebienesaexistencias.html">Entrada de Bienes A Existencias</a><a href="entregaaua.html">Entrega A.U.A.</a><a href="recepcionssiu.html">Recepcion en SSIU</a><a href="bajadeinventario.html">Baja de Inventario</a><a href="cambioetiquetasporgarantia.html">Cambio Etiquetas por Garantia</a><a href="entradabienesdereuso.html">Entrada Bienes de Re-uso</a><a href="consultaenregarecepcionbaja.html">Consulta Entrega Recepcion Baja</a></div></div>
+      <div class="nav-item"><a href="#" class="has-submenu">Movimientos UA</a><div class="submenu"><a href="movimientosenua.html">Movimientos En U.A.</a><a href="datostecnicosdebien.html">Datos Tecnicos de Bien</a><a href="resguardodebien.html">Resguardo de Bien</a><a href="consultabienespornumeroempleado.html">Consulta Bienes por Num. Empleado</a></div></div>
+      <div class="nav-item"><a href="#" class="has-submenu">Consultas</a><div class="submenu"><a href="consultabien.html">Consulta Bien</a><a href="consultabienesporua.html">Consulta Bienes por U.A.</a><a href="consultadatostecnicosporua.html">Consulta Datos Tecnicos por U.A.</a><a href="consultapormodelototal.html">Consulta por Modelo Total</a><a href="consultapormodelomarcainventario.html">Consulta por Modelo, Marca, Inventario</a><a href="consultatotaldebienes.html">Consulta Total de Bienes</a><a href="consultadecierresua.html">Consulta de Cierre U.A.</a><a href="consultadebienesporuaporusuario.html">Consulta de Bienes por U.A. por Usuario</a><a href="consultadebienesporip.html">Consulta de Bienes por IP</a><a href="consultatotaldebienesver2.html">Consulta Total de Bienes Ver. 2</a><a href="extraerreportetotaldebienesversion2.html">Extraer reporte total de bienes Version 2</a></div></div>
+      <div class="nav-item"><a href="inicio-sesion.html" id="logoutButton">Cerrar Sesion</a></div>    </nav><div class="sidebar-footer"><button type="button">Sesion Activa</button></div></aside>
+
+
+    <main class="main">
+      <div class="panel">
+        <div class="panel-header">
+          <h1>Catálogo Anti Virus</h1>
+          <p>Módulo de consulta, auditoría y cruces de firmas de seguridad instaladas en los puestos y servidores del Sistema Interno.</p>
+        </div>
+
+        <div class="toolbar">
+          <div class="toolbar-label">Filtros &amp; Búsqueda Homologada Territorial de Antivirus</div>
+          <div class="toolbar-actions">
+            <button class="icon-btn primary" type="button" aria-label="Buscar">+</button>
+            <button class="icon-btn" type="button" aria-label="Guardar">+</button>
+            <button class="icon-btn" type="button" aria-label="Editar">+</button>
+            <button class="icon-btn" type="button" aria-label="Eliminar">+</button>
+          </div>
+        </div>
+
+        <div class="panel-body">
+          <aside class="filters">
+            <h3>Criterios de Búsqueda</h3>
+
+            <div class="field">
+              <label for="idAntivirus">Cve Version Antivirus</label>
+              <input id="idAntivirus" type="text" value="" placeholder="" />
+            </div>
+
+            <div class="field">
+              <label for="nombreAntivirus">Desc Antivirus</label>
+              <input id="nombreAntivirus" type="text" value="" placeholder="" />
+            </div>
+
+            <div class="field">
+              <label for="statusAntivirus">Selecciona Status</label>
+              <select id="statusAntivirus">
+                <option value="" selected>Seleccionar status</option>
+                <option value="ACTIVO">Activo</option>
+                <option value="INACTIVO">Inactivo</option>
+              </select>
+            </div>
+
+            <button class="primary-btn" id="buscarBtn" type="button">Buscar Registro</button>
+          </aside>
+
+          <section class="table-panel">
+            <div class="table-head">
+              <div>CveVersionAntivirus</div>
+              <div>DescVersionAV</div>
+              <div>StatusAV</div>
+            </div>
+            <div id="tableRows"></div>
+          </section>
+        </div>
+
+        <div class="table-footer">
+          <span id="recordsLabel">Mostrando 0 registros</span>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="database.js"></script>
+  <script src="database-sources.js"></script>
+  <script src="database-demo.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const submenuTriggers = document.querySelectorAll('.nav-item > a.has-submenu');submenuTriggers.forEach((trigger) => {
+        trigger.addEventListener('click', function (event) {
+          event.preventDefault();
+          const item = this.parentElement;
+          const shouldOpen = !item.classList.contains('submenu-open');
+          document.querySelectorAll('.nav-item.submenu-open').forEach((openItem) => openItem.classList.remove('submenu-open'));
+          if (shouldOpen) item.classList.add('submenu-open');
+        });
+      });
+
+      document.addEventListener('click', function (event) {
+        if (!event.target.closest('.nav-item')) {
+          document.querySelectorAll('.nav-item.submenu-open').forEach((item) => item.classList.remove('submenu-open'));
+        }
+      });
+
+      const tableRows = document.getElementById('tableRows');
+      const recordsLabel = document.getElementById('recordsLabel');
+      const claveInput = document.getElementById('idAntivirus');
+      const descripcionInput = document.getElementById('nombreAntivirus');
+      const statusInput = document.getElementById('statusAntivirus');
+      const buscarBtn = document.getElementById('buscarBtn');
+      const searchIconBtn = document.querySelector('.icon-btn.primary');
+      document.querySelectorAll('.page-number, .page-numbers').forEach((el) => el.remove());
+      const rows = (window.APP_DATABASE && Array.isArray(window.APP_DATABASE.antivirus)) ? window.APP_DATABASE.antivirus : [];
+
+      function normalizeText(value) {
+        if (value === undefined || value === null || value === '') return 'A';
+        const text = String(value).trim();
+        return text || 'A';
+      }
+
+      function statusText(value) {
+        const safeValue = value !== undefined && value !== null ? value : '';
+        const raw = String(safeValue).trim().toUpperCase();
+        if (raw === '1' || raw === 'ACTIVO' || raw === 'TRUE') return 'ACTIVO';
+        if (raw === '0' || raw === 'INACTIVO' || raw === 'FALSE') return 'INACTIVO';
+        return raw || 'ACTIVO';
+      }
+
+      function firstValue(item, keys, fallback) {
+        for (let index = 0; index < keys.length; index += 1) {
+          const value = item[keys[index]];
+          if (value !== undefined && value !== null && value !== '') return value;
+        }
+        return fallback;
+      }
+
+      function getFilteredRows() {
+        const clave = (claveInput.value || '').trim().toLowerCase();
+        const descripcion = (descripcionInput.value || '').trim().toLowerCase();
+        const status = (statusInput.value || '').trim().toUpperCase();
+
+        return rows.filter((item) => {
+          const itemId = firstValue(item, ['id', 'clave', 'CveVersionAntivirus', 'CveVersionAV', 'cveVersionAntivirus', 'claveVersionAntivirus'], 'A');
+          const itemNombre = firstValue(item, ['name', 'nombre', 'descripcion', 'Descripcion', 'DescVersionAV', 'descVersionAV', 'descAntivirus', 'version', 'Version'], 'A');
+          const statusValue = statusText(firstValue(item, ['status', 'Status', 'estado', 'Estado', 'activo', 'isActive'], 1));
+          const claveValue = normalizeText(itemId).toLowerCase();
+          const descripcionValue = normalizeText(itemNombre).toLowerCase();
+
+          const matchClave = !clave || claveValue.includes(clave);
+          const matchDescripcion = !descripcion || descripcionValue.includes(descripcion);
+          const matchStatus = !status || statusValue === status;
+
+          return matchClave && matchDescripcion && matchStatus;
+        });
+      }
+
+      function renderRows() {
+        const filtered = getFilteredRows();
+
+        if (!filtered.length) {
+          tableRows.innerHTML = '<div class="table-row"><div style="grid-column: 1 / -1; text-align: center; color: var(--muted);">-</div></div>';
+          recordsLabel.textContent = 'Mostrando 0 registros';
+          return;
+        }
+
+        tableRows.innerHTML = filtered.map((item) => {
+          const itemId = firstValue(item, ['id', 'clave', 'CveVersionAntivirus', 'CveVersionAV', 'cveVersionAntivirus', 'claveVersionAntivirus'], 'A');
+          const itemNombre = firstValue(item, ['name', 'nombre', 'descripcion', 'Descripcion', 'DescVersionAV', 'descVersionAV', 'descAntivirus', 'version', 'Version'], 'A');
+          const statusValue = statusText(firstValue(item, ['status', 'Status', 'estado', 'Estado', 'activo', 'isActive'], 1));
+          const id = normalizeText(itemId);
+          const nombre = normalizeText(itemNombre);
+          const statusClass = statusValue === 'ACTIVO' ? '' : 'inactive';
+
+          return `
+            <div class="table-row">
+              <div>${id}</div>
+              <div>${nombre}</div>
+              <div><span class="status-pill ${statusClass}">${statusValue}</span></div>
+            </div>
+          `;
+        }).join('');
+
+        recordsLabel.textContent = `Mostrando ${filtered.length} registro${filtered.length === 1 ? '' : 's'}`;
+      }
+
+      claveInput.addEventListener('input', renderRows);
+      descripcionInput.addEventListener('input', renderRows);
+      statusInput.addEventListener('change', renderRows);
+      if (buscarBtn) {
+        buscarBtn.addEventListener('click', renderRows);
+      }
+      if (searchIconBtn) {
+        searchIconBtn.addEventListener('click', renderRows);
+      }
+      renderRows();
+    });
+  </script>
+  <script src="toolbar.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+

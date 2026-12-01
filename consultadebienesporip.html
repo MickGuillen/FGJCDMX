@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Consulta de Bienes por IP</title>
+  <style>
+    :root{color-scheme:dark;--field:#181622;--text:#f5f3f8;--muted:#928d9f;--label:#a6a1b1;--blue:#3c97ff;--soft:rgba(60,151,255,.14)}
+    *{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Inter,"Segoe UI",Arial,sans-serif}body{min-height:100vh;color:var(--text);background:#060b13}.layout{display:grid;grid-template-columns:260px 1fr;min-height:100vh}.sidebar{padding:1.2rem 1.1rem 1rem;background:#09121f;border-right:1px solid rgba(60,151,255,.12);display:flex;flex-direction:column;gap:1rem}.brand{padding:.5rem 0;text-align:center;font-size:.78rem;font-weight:800;letter-spacing:.1em;line-height:1.2}.nav{display:grid;gap:.45rem}.nav-item{position:relative}.nav-item>a{display:flex;align-items:center;justify-content:space-between;min-height:52px;padding:.75rem 1rem;border:1px solid transparent;border-radius:16px;color:var(--text);background:rgba(17,25,36,.9);text-decoration:none;font-size:.95rem}.nav-item>a:hover,.nav-item>a.active{border-color:rgba(60,151,255,.45);background:var(--soft)}.nav-item>a.has-submenu::after{content:"+";color:var(--muted)}.submenu{position:absolute;top:calc(100% + .3rem);left:0;z-index:20;width:max-content;min-width:260px;max-width:340px;max-height:360px;overflow-y:auto;padding:.35rem 0;border:1px solid rgba(60,151,255,.2);border-radius:14px;background:#09121f;box-shadow:0 20px 50px rgba(0,0,0,.45);opacity:0;visibility:hidden;transform:translateY(-6px);transition:.18s ease}.nav-item:hover .submenu,.nav-item.submenu-open .submenu{opacity:1;visibility:visible;transform:translateY(0)}.submenu a{display:block;padding:.65rem .9rem;color:var(--text);text-decoration:none;font-size:.78rem;white-space:nowrap}.submenu a:hover,.submenu a.active{background:var(--soft)}#logoutButton{color:#ff7d8d;background:rgba(255,90,106,.06);border-color:rgba(255,90,106,.35);font-weight:700}#logoutButton:hover{color:#ff5a6a;background:rgba(255,90,106,.12)}.sidebar-footer{margin-top:auto;padding-top:1rem;border-top:1px solid rgba(255,255,255,.08)}.sidebar-footer button{width:100%;min-height:46px;border:1px solid rgba(34,197,94,.75);border-radius:16px;color:#eafff0;background:rgba(16,185,129,.12);font-weight:700}
+    .main{min-width:0;background:#060b13}.page{width:100%;min-height:100vh;padding:1.2rem;background:linear-gradient(180deg,rgba(9,18,31,.98),rgba(8,13,22,.98));border:1px solid rgba(60,151,255,.25);border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.46),inset 0 1px 0 rgba(60,151,255,.04)}.header{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:1rem}.header h1{margin:0;font-size:clamp(1.45rem,2.2vw,2rem)}.header p{margin:.3rem 0 0;color:var(--muted);font-size:.85rem}.toolbar{display:flex;gap:.5rem;flex-wrap:wrap}.icon-button{display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;padding:0;border:1px solid rgba(255,255,255,.1);border-radius:11px;color:#edf6ff;background:#111a27;cursor:pointer;transition:all .18s ease}.icon-button svg{display:block;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.icon-button:hover,.icon-button.primary{color:#fff;border-color:var(--blue);background:linear-gradient(180deg,#4fa2ff,#2d82e8);box-shadow:0 6px 16px rgba(52,127,255,.22)}.section{padding:1.15rem 1.25rem;border:1px solid rgba(60,151,255,.18);border-radius:15px;background:linear-gradient(180deg,rgba(15,20,31,.96),rgba(11,15,24,.96))}.section-heading{padding-bottom:.8rem;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:1rem}.section-title{margin:0;font-size:.95rem}.section-heading p{margin:.35rem 0 0;color:var(--muted);font-size:.75rem}.search-row{display:grid;grid-template-columns:1fr auto;gap:.8rem;align-items:end}.field{display:flex;flex-direction:column;gap:.45rem}label{color:var(--label);font-size:.7rem;text-transform:uppercase}input{width:100%;min-height:38px;padding:.55rem .7rem;border:1px solid rgba(255,255,255,.1);border-radius:9px;outline:none;color:var(--text);background:var(--field);font:inherit;font-size:.75rem}input:focus{border-color:rgba(60,151,255,.75);box-shadow:0 0 0 2px rgba(60,151,255,.1)}.primary-button{min-width:150px;min-height:38px;border:1px solid var(--blue);border-radius:9px;color:#fff;background:var(--blue);font-weight:700}.primary-button:hover{background:#2479d1}.results-title{margin:1rem 0 .65rem;font-size:.95rem}.detail-section{margin-top:1rem}.detail-section h3{margin:0 0 .8rem;font-size:.82rem}.details-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}.details-grid.two-columns{grid-template-columns:repeat(2,minmax(0,1fr))}.detail{min-width:0}.detail strong{display:block;color:var(--label);font-size:.62rem;text-transform:uppercase;margin-bottom:.3rem;font-weight:500}.detail input{min-height:34px;padding:.5rem .65rem;border-radius:8px;font-size:.72rem}.detail-divider{margin:1rem 0;border:0;border-top:1px solid rgba(255,255,255,.08)}.table-wrap{overflow-x:auto;border:1px solid rgba(60,151,255,.16);border-radius:10px}.results-table{width:100%;min-width:820px;border-collapse:collapse;font-size:.65rem}.results-table th{padding:.55rem .45rem;text-align:left;color:var(--label);background:rgba(24,22,34,.95);font-size:.58rem;font-weight:500;text-transform:uppercase;white-space:nowrap}.results-table td{padding:.6rem .45rem;border-top:1px solid rgba(255,255,255,.07);color:var(--text);white-space:nowrap}.results-table tr:first-child td{background:rgba(60,151,255,.04)}.results-table .status{color:#ff1744;font-weight:700}.results-table input[type=checkbox]{width:auto;min-height:auto;accent-color:#ff1744}@media(max-width:800px){.layout{grid-template-columns:1fr}.sidebar{min-height:auto}.search-row,.details-grid,.details-grid.two-columns{grid-template-columns:1fr}}@media(max-width:520px){.header{flex-direction:column}.section{padding:1.1rem}.primary-button{width:100%}}
+  </style>
+  <link rel="stylesheet" href="table-centering.css">
+</head>
+<body><div class="layout"><aside class="sidebar">
+  <div class="brand">FISCALIA GENERAL DE<br>JUSTICIA CIUDAD DE<br>MEXICO</div><nav class="nav">
+    <div class="nav-item"><a href="dashboard.html">Mi Perfil</a></div>
+      <div class="nav-item"><a href="#" class="has-submenu">Catalogos</a><div class="submenu"><a href="marca.html">Marca</a><a href="marca-v2.html">Marca V2</a><a href="modelo.html">Modelo</a><a href="modelov2.html">Modelo V2</a><a href="codigoinventario.html">Inventario</a><a href="codigoinventariov2.html">Inventario V2</a><a href="inmueble.html">Inmueble</a><a href="inmueblev2.html">Inmueble V2</a><a href="enlace.html">Enlace</a><a href="enlacev2.html">Enlace V2</a><a href="ua.html">U.A.</a><a href="uav2.html">U.A. V2</a><a href="versionsisoperativos.html">Version Sist-Operativo</a><a href="versionsisoperativosv2.html">Version Sist-Operativo V2</a><a href="versionantivirus.html">Version Anti-Virus</a><a href="versionantivirusv2.html">Version Anti-Virus V2</a><a href="versionmsoffice.html">Version MS-Office</a><a href="versionmsofficev2.html">Version MS-Office V2</a><a href="cpuprocesador.html">CPU-Procesador</a><a href="cpuprocesadorv2.html">CPU-Procesador V2</a><a href="capacidadhd.html">Capacidad HD</a><a href="capacidadhdv2.html">Capacidad HD V2</a><a href="cantidadram.html">Cantidad RAM</a><a href="cantidadramv2.html">Cantidad RAM V2</a></div></div>
+      <div class="nav-item"><a href="#" class="has-submenu">Administracion</a><div class="submenu"><a href="altabajausuariocic.html">Alta-Baja Usuario-CIC</a><a href="cambiopasswordusuariocic.html">Cambio Password Usuario-CIC</a><a href="consultacambiopasswordusuariocic.html">Consulta Cambio Password Usuario-CIC</a></div></div>
+      <div class="nav-item"><a href="#" class="has-submenu">Movimientos SSIU</a><div class="submenu"><a href="entradadebienesaexistencias.html">Entrada de Bienes A Existencias</a><a href="entregaaua.html">Entrega A.U.A.</a><a href="recepcionssiu.html">Recepcion en SSIU</a><a href="bajadeinventario.html">Baja de Inventario</a><a href="cambioetiquetasporgarantia.html">Cambio Etiquetas por Garantia</a><a href="entradabienesdereuso.html">Entrada Bienes de Re-uso</a><a href="consultaenregarecepcionbaja.html">Consulta Entrega Recepcion Baja</a></div></div>
+      <div class="nav-item"><a href="#" class="has-submenu">Movimientos UA</a><div class="submenu"><a href="movimientosenua.html">Movimientos En U.A.</a><a href="datostecnicosdebien.html">Datos Tecnicos de Bien</a><a href="resguardodebien.html">Resguardo de Bien</a><a href="consultabienespornumeroempleado.html">Consulta Bienes por Num. Empleado</a></div></div>
+      <div class="nav-item"><a href="#" class="has-submenu">Consultas</a><div class="submenu"><a href="consultabien.html">Consulta Bien</a><a href="consultabienesporua.html">Consulta Bienes por U.A.</a><a href="consultadatostecnicosporua.html">Consulta Datos Tecnicos por U.A.</a><a href="consultapormodelototal.html">Consulta por Modelo Total</a><a href="consultapormodelomarcainventario.html">Consulta por Modelo, Marca, Inventario</a><a href="consultatotaldebienes.html">Consulta Total de Bienes</a><a href="consultadecierresua.html">Consulta de Cierre U.A.</a><a href="consultadebienesporuaporusuario.html">Consulta de Bienes por U.A. por Usuario</a><a href="consultadebienesporip.html">Consulta de Bienes por IP</a><a href="consultatotaldebienesver2.html">Consulta Total de Bienes Ver. 2</a><a href="extraerreportetotaldebienesversion2.html">Extraer reporte total de bienes Version 2</a></div></div>
+      <div class="nav-item"><a href="inicio-sesion.html" id="logoutButton">Cerrar Sesion</a></div>    </nav><div class="sidebar-footer"><button type="button">Sesion Activa</button></div></aside>
+<main class="main"><div class="page">
+  <header class="header"><div><h1>Consulta de Bienes por IP</h1><p>Administracion y consulta del catalogo de bienes informaticos de la Fiscalia.</p></div><div class="toolbar" role="toolbar" aria-label="Herramientas"><button class="icon-button primary" type="button" data-action="search" aria-label="Buscar" title="Buscar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="5.8"></circle><path d="m15.2 15.2 4.2 4.2"></path></svg></button><button class="icon-button" type="button" data-action="new" aria-label="Nuevo" title="Nuevo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button><button class="icon-button" type="button" data-action="refresh" aria-label="Actualizar" title="Actualizar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5"></path><path d="M19 12a7 7 0 1 1-2-4.9L20 12"></path></svg></button><button class="icon-button" type="button" data-action="download" aria-label="Descargar" title="Descargar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"></path><path d="m7 11 5 5 5-5"></path><path d="M5 20h14"></path></svg></button><button class="icon-button" type="button" data-action="copy" aria-label="Copiar" title="Copiar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"></path></svg></button><button class="icon-button" type="button" data-action="clear" aria-label="Limpiar" title="Limpiar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"></path><path d="M3 12a9 9 0 0 1 9-9h7v18h-7a9 9 0 0 1-9-9Z"></path></svg></button></div></header>
+  <section class="section"><div class="section-heading"><h2 class="section-title">Buscar Bien por IP</h2></div><form id="consultaIpForm"><div class="search-row"><div class="field"><label for="ip">IP Asignada</label><input id="ip" name="ip" type="text" placeholder="Ej. 192.168.1.15"></div><button class="primary-button" type="submit">Buscar Bien</button></div></form></section>
+  <section class="section detail-section"><div class="detail-section"><h3>Datos de Red del Bien</h3><div class="details-grid two-columns"><div class="detail"><strong>IP asignada</strong><input data-result="ip" aria-label="IP asignada" readonly></div><div class="detail"><strong>MAC Address</strong><input aria-label="MAC Address" readonly></div></div></div><hr class="detail-divider"><div class="detail-section"><h3>Datos Inventario del Bien</h3><div class="details-grid"><div class="detail"><strong>Clave Inventario</strong><input aria-label="Clave Inventario" readonly></div><div class="detail"><strong>Numero de inventario</strong><input aria-label="Número de inventario" readonly></div><div class="detail"><strong>Numero de serie</strong><input aria-label="Número de serie" readonly></div></div></div><hr class="detail-divider"><div class="detail-section"><h3>Informacion del Bien</h3><div class="details-grid"><div class="detail"><strong>Marca</strong><input aria-label="Marca" readonly></div><div class="detail"><strong>Clave modelo</strong><input aria-label="Clave modelo" readonly></div><div class="detail"><strong>Nombre modelo</strong><input aria-label="Nombre modelo" readonly></div><div class="detail"><strong>Caracter modelo</strong><input aria-label="Carácter modelo" readonly></div><div class="detail"><strong>Estatus del bien</strong><input aria-label="Estatus del bien" readonly></div></div></div><hr class="detail-divider"><div class="detail-section"><h3>Informacion de area / Usuario</h3><div class="details-grid two-columns"><div class="detail"><strong>area a la que se entrega el bien</strong><input aria-label="Área a la que se entregó el bien" readonly></div><div class="detail"><strong>area ubicacion fisica del bien</strong><input aria-label="Área ubicación física del bien" readonly></div></div><div class="details-grid"><div class="detail"><strong>Fecha entrega</strong><input aria-label="Fecha entrega" readonly></div><div class="detail"><strong>Numero empleado usuario</strong><input aria-label="Número empleado usuario" readonly></div><div class="detail"><strong>Nombre de usuario</strong><input aria-label="Nombre de usuario" readonly></div><div class="detail"><strong>Numero red usuario</strong><input aria-label="Número red usuario" readonly></div><div class="detail"><strong>Perfil puesto usuario</strong><input aria-label="Perfil puesto usuario" readonly></div><div class="detail"><strong>Correo usuario</strong><input aria-label="Correo usuario" readonly></div><div class="detail"><strong>Tipo personal</strong><input aria-label="Tipo personal" readonly></div><div class="detail"><strong>Funcion personal</strong><input aria-label="Función personal" readonly></div></div></div></section>
+  <p class="message" id="statusMessage" role="status" aria-live="polite">Ingresa una IP para buscar bienes en los datos disponibles de este navegador.</p>
+  <h2 class="results-title">Tabla de Resultados Consolidada</h2><div class="table-wrap"><table class="results-table"><thead><tr><th>IP asignada</th><th>MAC Address</th><th>Clave inventario</th><th>Numero inventario</th><th>Numero serie</th><th>Nombre modelo</th><th>Marca</th><th>Estatus</th><th>Usuario</th></tr></thead><tbody id="resultsBody"></tbody></table></div>
+</div></main></div>
+  <script src="database.js"></script>
+  <script src="database-sources.js"></script>
+  <script src="database-demo.js"></script>
+  <script>
+    (function () {
+      document.querySelectorAll('.has-submenu').forEach(function (toggle) {
+        toggle.addEventListener('click', function (event) {
+          event.preventDefault();
+          this.parentElement.classList.toggle('submenu-open');
+        });
+      });
+
+      var form = document.getElementById('consultaIpForm');
+      var ipInput = document.getElementById('ip');
+      var resultsBody = document.getElementById('resultsBody');
+      var message = document.getElementById('statusMessage');
+      var results = [];
+      var labels = {
+        'IP asignada': ['ip', 'IP', 'ipAsignada', 'IP Asignada', 'direccionIp', 'direccionIP'],
+        'MAC Address': ['mac', 'MAC', 'macAddress', 'MAC Address', 'direccionMac'],
+        'Clave Inventario': ['claveInventario', 'inventoryKey'],
+        'Número de inventario': ['inventario', 'inventory', 'numeroInventario'],
+        'Número de serie': ['serie', 'serial', 'numeroSerie'],
+        'Marca': ['marca', 'brand'],
+        'Clave modelo': ['claveModelo', 'modelKey'],
+        'Nombre modelo': ['modelo', 'model', 'nombreModelo'],
+        'Carácter modelo': ['caracterModelo', 'tipoBien', 'descripcion', 'description'],
+        'Estatus del bien': ['status', 'estatus'],
+        'Área a la que se entregó el bien': ['areaEntregada', 'area', 'unidad', 'ua'],
+        'Área ubicación física del bien': ['areaUbicacion', 'ubicacion', 'location'],
+        'Fecha entrega': ['startDate', 'fechaEntrega', 'savedAt'],
+        'Número empleado usuario': ['employee', 'employeeDetails', 'numeroEmpleado'],
+        'Nombre de usuario': ['userName', 'nombreUsuario', 'firstName'],
+        'Número red usuario': ['networkUser', 'numeroRed', 'network'],
+        'Perfil puesto usuario': ['jobTitle', 'puesto', 'perfilPuesto', 'position'],
+        'Correo usuario': ['email', 'correo'],
+        'Tipo personal': ['personnelType', 'tipoPersonal', 'personType'],
+        'Función personal': ['function', 'funcionPersonal', 'personFunction']
+      };
+      var tableColumns = ['IP asignada', 'MAC Address', 'Clave Inventario', 'Número de inventario', 'Número de serie', 'Nombre modelo', 'Marca', 'Estatus del bien', 'Nombre de usuario'];
+      var fields = Array.prototype.slice.call(document.querySelectorAll('.detail input[aria-label]'));
+
+      function normalizedKey(value) {
+        return String(value).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+      }
+
+      function valueFrom(record, aliases) {
+        for (var i = 0; i < aliases.length; i += 1) {
+          if (record[aliases[i]] !== undefined && record[aliases[i]] !== null && record[aliases[i]] !== '') return record[aliases[i]];
+        }
+        var keys = Object.keys(record);
+        for (var j = 0; j < keys.length; j += 1) {
+          if (aliases.some(function (alias) { return normalizedKey(alias) === normalizedKey(keys[j]); }) && record[keys[j]] !== null && record[keys[j]] !== '') {
+            return record[keys[j]];
+          }
+        }
+        return '';
+      }
+
+      function linkedRecord(item, records) {
+        var inventory = String(valueFrom(item, labels['Número de inventario']));
+        return records.find(function (record) {
+          return String(valueFrom(record, labels['Número de inventario'])) === inventory;
+        }) || {};
+      }
+
+      function combined(item, record) {
+        var output = {};
+        Object.keys(labels).forEach(function (label) {
+          output[label] = valueFrom(item, labels[label]) || valueFrom(record, labels[label]);
+        });
+        output.item = item;
+        return output;
+      }
+
+      function setMessage(text) {
+        message.textContent = text;
+      }
+
+      function render() {
+        resultsBody.textContent = '';
+        results.forEach(function (result, index) {
+          var row = document.createElement('tr');
+          tableColumns.forEach(function (column) {
+            var cell = document.createElement('td');
+            cell.textContent = result[column] || '';
+            if (column === 'Estatus del bien') cell.className = 'status';
+            row.appendChild(cell);
+          });
+          row.addEventListener('click', function (event) {
+            fields.forEach(function (field) {
+              field.value = result[field.getAttribute('aria-label')] || '';
+            });
+          });
+          resultsBody.appendChild(row);
+        });
+      }
+
+      function search() {
+        var query = ipInput.value.trim();
+        if (!query) {
+          results = [];
+          render();
+          setMessage('Escribe una IP para realizar la búsqueda.');
+          ipInput.focus();
+          return;
+        }
+        var inventoryItems = window.APP_DATABASE && Array.isArray(window.APP_DATABASE.inventarios) ? window.APP_DATABASE.inventarios : [];
+        var savedRecords = [];
+        try {
+          var stored = localStorage.getItem('fgj_resguardos_bienes');
+          savedRecords = stored ? JSON.parse(stored) : [];
+          if (!Array.isArray(savedRecords)) throw new Error('El contenido de resguardos guardado no es una lista.');
+        } catch (error) {
+          setMessage('No se pudieron leer los resguardos locales: ' + error.message);
+          return;
+        }
+        results = inventoryItems.map(function (item) {
+          return combined(item, linkedRecord(item, savedRecords));
+        }).filter(function (record) {
+          return String(record['IP asignada']).trim().toLowerCase() === query.toLowerCase();
+        });
+        render();
+        if (results.length) {
+          fields.forEach(function (field) {
+            field.value = results[0][field.getAttribute('aria-label')] || '';
+          });
+          setMessage(results.length + ' bien(es) encontrado(s) para la IP indicada.');
+        } else {
+          fields.forEach(function (field) { field.value = ''; });
+          setMessage(inventoryItems.length ? 'No se encontraron bienes con esa IP. El catálogo local disponible no incluye direcciones IP asignadas.' : 'No hay inventarios locales disponibles para consultar.');
+        }
+      }
+
+      function clear() {
+        form.reset();
+        fields.forEach(function (field) { field.value = ''; });
+        results = [];
+        render();
+        setMessage('Búsqueda y resultados limpiados.');
+      }
+
+      function csvEscape(value) {
+        return '"' + String(value || '').replace(/"/g, '""') + '"';
+      }
+
+      function resultText() {
+        return [tableColumns.join('\t')].concat(results.map(function (record) {
+          return tableColumns.map(function (column) { return record[column] || ''; }).join('\t');
+        })).join('\n');
+      }
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        search();
+      });
+      document.querySelector('[data-action="search"]').addEventListener('click', search);
+      document.querySelector('[data-action="new"]').addEventListener('click', function () {
+        clear();
+        ipInput.focus();
+      });
+      document.querySelector('[data-action="refresh"]').addEventListener('click', function () {
+        if (ipInput.value.trim()) search();
+        else setMessage('Ingresa una IP antes de actualizar la consulta.');
+      });
+      document.querySelector('[data-action="download"]').addEventListener('click', function () {
+        if (!results.length) {
+          setMessage('No hay resultados para descargar.');
+          return;
+        }
+        var csv = '\uFEFF' + [tableColumns.join(','), ...results.map(function (record) {
+          return tableColumns.map(function (column) { return csvEscape(record[column]); }).join(',');
+        })].join('\r\n');
+        var link = document.createElement('a');
+        link.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+        link.download = 'consulta-bienes-por-ip.csv';
+        link.click();
+        URL.revokeObjectURL(link.href);
+        setMessage('Resultados descargados en formato CSV compatible con Excel.');
+      });
+      document.querySelector('[data-action="copy"]').addEventListener('click', async function () {
+        if (!results.length) {
+          setMessage('No hay resultados para copiar.');
+          return;
+        }
+        try {
+          await navigator.clipboard.writeText(resultText());
+          setMessage('Resultados copiados al portapapeles.');
+        } catch (error) {
+          var temporary = document.createElement('textarea');
+          temporary.value = resultText();
+          temporary.setAttribute('readonly', '');
+          temporary.style.position = 'fixed';
+          temporary.style.opacity = '0';
+          document.body.appendChild(temporary);
+          temporary.select();
+          var copied = document.execCommand('copy');
+          temporary.remove();
+          if (!copied) {
+            setMessage('No se pudieron copiar los resultados. Revisa los permisos del portapapeles.');
+            return;
+          }
+          setMessage('Resultados copiados al portapapeles.');
+        }
+      });
+      document.querySelector('[data-action="clear"]').addEventListener('click', clear);
+    }());
+  </script>
+  <script src="toolbar.js"></script>
+</body></html>

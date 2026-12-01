@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iniciar Sesion</title>
+  <style>
+   
+    :root {
+      color-scheme: dark;
+      --bg: #08101e;
+      --panel: #111b29;
+      --text: #e8eef7;
+      --text-muted: #9cb1c6;
+      --accent: #3c97ff;
+      --accent-strong: #2b7be6;
+      --border: rgba(255, 255, 255, 0.12);
+      --shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; } html { font-size: 16px; } body { font-size: 16px; }
+   
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Inter, system-ui, sans-serif;
+      background: radial-gradient(circle at top, rgba(60, 151, 255, 0.18), transparent 30%),
+                  linear-gradient(180deg, #08101e 0%, #060b13 100%);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      padding: 1.5rem;
+    }
+    .login-shell {
+      width: min(100%, 420px);
+      background: rgba(15, 27, 41, 0.96);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 2rem;
+      box-shadow: var(--shadow);
+    }
+    .brand {
+      text-align: center;
+      margin-bottom: 1.8rem;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.4rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #d9e1ec;
+    }
+    .brand p {
+      margin: 0.6rem 0 0;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+    .panel {
+      background: #131f2f;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 20px;
+      padding: 1.7rem;
+    }
+    .panel h2 {
+      margin: 0 0 1rem;
+      font-size: 1.3rem;
+      color: var(--text);
+    }
+    .field {
+      margin-bottom: 1rem;
+    }
+    .field label {
+      display: block;
+      margin-bottom: 0.45rem;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+    .field input {
+      width: 100%;
+      padding: 0.95rem 1rem;
+      font-size: 1rem;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      background: #0d1724;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .field input::placeholder {
+      color: #7f95b0;
+    }
+    .field input:focus {
+      border-color: rgba(60, 151, 255, 0.75);
+      box-shadow: 0 0 0 4px rgba(60, 151, 255, 0.12);
+    }
+    
+    .actions {
+      margin-top: 1.4rem;
+    }
+    .actions button {
+      width: 100%;
+      padding: 1rem 1.1rem;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+    .actions button:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.05);
+    }
+    .footer-text {
+      margin-top: 1rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      text-align: center;
+      line-height: 1.5;
+    }
+    .message {
+      margin-top: 1rem;
+      padding: 0.9rem 1rem;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.05);
+      color: #ffd7d7;
+      display: none;
+      text-align: center;
+      font-size: 0.95rem;
+    }
+  
+    /* Fondo azul uniforme de la interfaz */
+    body { background: radial-gradient(circle at 82% 4%, rgba(60,151,255,.18), transparent 18%), radial-gradient(circle at 0 42%, rgba(60,151,255,.08), transparent 20%), linear-gradient(180deg, #07070a 0%, #08080c 100%) !important; }
+    /* Estilo visual azul uniforme */
+    body { background: #060b13 !important; }
+    .layout, .app { background: #060b13 !important; }
+    .sidebar, .app > .sidebar { background: #09121f !important; border-right-color: rgba(60,151,255,.12) !important; }
+    main, .main, .main-wrap, .content, .content-layout { background: transparent !important; }
+    .nav-item > a:not(#logoutButton), .nav > a:not(#logoutButton) { background: rgba(17,25,36,.9) !important; border-color: transparent !important; }
+    .nav-item > a:not(#logoutButton):hover, .nav-item > a:not(#logoutButton).active, .nav > a:not(#logoutButton):hover, .nav > a:not(#logoutButton).active { background: rgba(60,151,255,.12) !important; border-color: rgba(60,151,255,.3) !important; }
+    main > .page, main > .panel, main > .content, main > .content-shell, main > .card-wrap, .page, .panel, .content-shell, .card-wrap, .main-wrap { background: linear-gradient(180deg, rgba(9,18,31,.98), rgba(8,13,22,.98)) !important; border-color: rgba(60,151,255,.25) !important; box-shadow: 0 20px 60px rgba(0,0,0,.46), inset 0 1px 0 rgba(60,151,255,.04) !important; }
+    .section, .card, .panel-card, .table-panel, .table-card, .search-card, .table-wrap, .data-table-wrap { border-color: rgba(60,151,255,.18) !important; }</style>
+  <link rel="stylesheet" href="typography.css">
+  <link rel="stylesheet" href="table-centering.css">
+</head>
+<body>
+  <div class="login-shell">
+    <div class="brand">
+      <h1>Fiscalía General de Justicia Ciudad de Mxico</h1>
+    </div>
+    <div class="panel">
+      <form id="loginForm">
+        <div class="field">
+          <label for="usuario">Usuario</label>
+          <input type="text" id="usuario" name="usuario" placeholder="Ingrese su usuario" autocomplete="username" required>
+        </div>
+        <div class="field">
+          <label for="contrasena">Contraseña</label>
+          <input type="password" id="contrasena" name="contrasena" placeholder="Ingrese su contrasea" autocomplete="current-password" required>
+        </div>
+        <div class="actions">
+          <button type="submit">Entrar al sistema</button>
+        </div>
+      </form>
+      <div id="loginMessage" class="message"></div>
+    </div>
+  </div>
+  <script>
+    const loginForm = document.getElementById('loginForm');
+    const loginMessage = document.getElementById('loginMessage');
+
+    const STORAGE_KEY = 'fgj_login_users';
+    const DEFAULT_USERS = {
+      administrador: 'admin2026',
+      usuario1: 'clave123',
+      usuario2: 'password456'
+    };
+
+    
+    function getUsers() {
+      const stored = localStorage.getItem(STORAGE_KEY);
+      if (!stored) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_USERS));
+        return {...DEFAULT_USERS};
+      }
+      try {
+        const parsed = JSON.parse(stored);
+        if (parsed && typeof parsed === 'object') {
+          return parsed;
+        }
+      } catch (error) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_USERS));
+      }
+      return {...DEFAULT_USERS};
+    }
+
+    
+    function showMessage(text, success = false) {
+      loginMessage.textContent = text;
+      loginMessage.style.display = 'block';
+      loginMessage.style.color = success ? '#b3ffcf' : '#ffd7d7';
+    }
+
+    loginForm.addEventListener('submit', function(event) {
+      event.preventDefault();
+      loginMessage.style.display = 'none';
+
+      const usuario = document.getElementById('usuario').value.trim();
+      const contrasena = document.getElementById('contrasena').value.trim();
+
+      if (!usuario || !contrasena) {
+        showMessage('Por favor, ingresa usuario y contrasea.');
+        return;
+      }
+
+      if (usuario === 'demo' && contrasena === 'demo2026') {
+        sessionStorage.setItem('fgj_data_mode', 'demo');
+        showMessage('Acceso concedido.', true);
+        setTimeout(() => {
+          window.location.href = 'dashboard.html';
+        }, 500);
+        return;
+      }
+
+      sessionStorage.setItem('fgj_data_mode', 'real');
+      const users = getUsers();
+      if (!users[usuario] || users[usuario] !== contrasena) {
+        showMessage('Usuario o contrasea incorrectos.');
+        return;
+      }
+
+     
+      showMessage('Acceso concedido. ¡Bienvenido al sistema!', true);
+      localStorage.setItem('fgj_current_user', usuario);
+      setTimeout(() => {
+        window.location.href = 'dashboard.html';
+      }, 800);
+    });
+  </script>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const submenuTriggers = document.querySelectorAll('.nav-item > a.has-submenu');submenuTriggers.forEach((trigger) => {
+      trigger.addEventListener('click', function (event) {
+        event.preventDefault();
+        const item = this.parentElement;
+        const shouldOpen = !item.classList.contains('submenu-open');
+        document.querySelectorAll('.nav-item.submenu-open').forEach((openItem) => openItem.classList.remove('submenu-open'));
+        if (shouldOpen) item.classList.add('submenu-open');
+      });
+    });
+
+    document.addEventListener('click', function (event) {
+      if (!event.target.closest('.nav-item')) {
+        document.querySelectorAll('.nav-item.submenu-open').forEach((item) => item.classList.remove('submenu-open'));
+      }
+    });
+  });
+</script>  <script src="database.js"></script>
+  <script src="database-sources.js"></script>
+  <script src="database-demo.js"></script>
+</body>
+</html>
+
+
+<!-- usuario: administrador -->
+<!-- contrasea: admin2026 -->
+<!--usario: demo-->
+<!--contrasea: demo2026-->
+

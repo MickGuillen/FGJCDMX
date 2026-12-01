@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resguardo de Bien</title>
+  <style>
+    :root{color-scheme:dark;--bg:#08080c;--field:#181622;--text:#f5f3f8;--muted:#928d9f;--label:#a6a1b1;--border:rgba(255,255,255,.1);--accent:#3c97ff;--accent-soft:rgba(60,151,255,.18)}
+    *{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Inter,"Segoe UI",Arial,sans-serif}body{min-height:100vh;color:var(--text);background:radial-gradient(circle at 82% 4%,rgba(60,151,255,.18),transparent 18%),radial-gradient(circle at 0 42%,rgba(60,151,255,.1),transparent 20%),linear-gradient(180deg,#07070a 0%,var(--bg) 100%)}
+    .layout{display:grid;grid-template-columns:260px 1fr;min-height:100vh}.sidebar{padding:1.2rem 1.1rem 1rem;background:#0b0a10;border-right:1px solid rgba(255,255,255,.06);display:flex;flex-direction:column;gap:1rem}.brand{padding:.5rem 0;color:#f5f3f8;text-align:center;font-size:.78rem;font-weight:800;letter-spacing:.1em;line-height:1.2}.nav{display:grid;gap:.45rem}.nav-item{position:relative}.nav-item>a{display:flex;align-items:center;justify-content:space-between;min-height:46px;padding:.75rem .9rem;border:1px solid transparent;border-radius:12px;color:var(--text);background:rgba(255,255,255,.03);text-decoration:none;font-size:.85rem;font-weight:600}.nav-item>a:hover,.nav-item>a.active{border-color:rgba(60,151,255,.35);background:var(--accent-soft)}.nav-item>a.has-submenu::after{content:"+";color:var(--muted)}.submenu{position:absolute;top:calc(100% + .3rem);left:0;z-index:20;width:max-content;min-width:260px;max-width:340px;max-height:360px;overflow-y:auto;padding:.35rem 0;border:1px solid var(--border);border-radius:14px;background:#121019;box-shadow:0 20px 50px rgba(0,0,0,.45);opacity:0;visibility:hidden;transform:translateY(-6px);transition:.18s ease}.nav-item:hover .submenu,.nav-item.submenu-open .submenu{opacity:1;visibility:visible;transform:translateY(0)}.submenu a{display:block;padding:.65rem .9rem;color:var(--text);text-decoration:none;font-size:.78rem;white-space:nowrap}.submenu a:hover,.submenu a.active{background:var(--accent-soft)}.sidebar-footer{margin-top:auto}.sidebar-footer button{width:100%;padding:.7rem;border:1px solid rgba(34,197,94,.55);border-radius:10px;color:#eafff0;background:rgba(34,197,94,.12);font-weight:700}#logoutButton{color:#ff9aaa}
+    .main{min-width:0;padding:0}.page{width:100%;min-height:100vh;margin:0;padding:1.2rem;background:linear-gradient(180deg,rgba(9,9,13,.98),rgba(11,10,15,.98));border:1px solid var(--border);border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.025)}.header{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:1rem}.header h1{margin:0;font-size:clamp(1.45rem,2.2vw,2rem);letter-spacing:-.025em}.header p{margin:.3rem 0 0;color:var(--muted);font-size:.85rem}.toolbar{display:flex;gap:.5rem}.icon-button{display:grid;place-items:center;width:38px;height:38px;border:1px solid rgba(255,255,255,.1);border-radius:10px;color:#f5f3f8;background:#111a27;cursor:pointer}.icon-button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.icon-button:hover,.icon-button.primary{color:#fff;border-color:var(--accent);background:var(--accent);box-shadow:0 5px 16px rgba(60,151,255,.3)}
+    .section{min-width:0;padding:1rem;border:1px solid var(--border);border-radius:15px;background:linear-gradient(180deg,rgba(15,14,20,.96),rgba(11,10,15,.96))}.section+.section{margin-top:1rem}.section-title{margin:0 0 .95rem;color:var(--text);font-size:1rem;font-weight:800}.section-title.accent{color:var(--accent)}.form-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.72rem .9rem}.field{min-width:0;display:flex;flex-direction:column;gap:.36rem}.field.span-2{grid-column:span 2}.field.span-4{grid-column:1/-1}.field.action{align-items:flex-end;justify-content:flex-end}label{color:var(--label);font-size:.65rem}input,select,textarea{width:100%;min-height:34px;padding:.55rem .7rem;border:1px solid rgba(255,255,255,.08);border-radius:8px;outline:none;color:var(--text);background:var(--field);font:inherit;font-size:.75rem}textarea{min-height:72px;resize:vertical}input::placeholder,textarea::placeholder{color:#777282}input:focus,select:focus,textarea:focus{border-color:rgba(60,151,255,.65);box-shadow:0 0 0 2px rgba(60,151,255,.1)}select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#918c9d 50%),linear-gradient(135deg,#918c9d 50%,transparent 50%);background-position:calc(100% - 14px) 14px,calc(100% - 10px) 14px;background-size:5px 5px;background-repeat:no-repeat}.note{margin:0 0 .7rem;color:var(--accent);font-size:.7rem;font-weight:700}.radio-group{display:flex;align-items:center;gap:.8rem;min-height:34px}.radio{display:flex;align-items:center;gap:.35rem;color:#d4d0da;font-size:.75rem}.radio input{width:14px;min-height:14px;accent-color:var(--accent)}.primary-button{min-height:34px;padding:.5rem .9rem;border:1px solid var(--accent);border-radius:8px;color:#fff;background:rgba(60,151,255,.08);font-size:.72rem;font-weight:700;cursor:pointer}.primary-button:hover{background:var(--accent)}.secondary-button{min-height:34px;padding:.5rem .9rem;border:1px solid rgba(255,255,255,.12);border-radius:8px;color:var(--text);background:#171520;font-size:.72rem;cursor:pointer}.danger-button{border-color:var(--accent);color:#a9d2ff}.message{margin-top:1rem;padding:.8rem;color:var(--muted);text-align:center;font-size:.75rem;border-top:1px solid rgba(255,255,255,.06)}
+    @media(max-width:800px){.layout{grid-template-columns:1fr}.sidebar{min-height:auto}.main{padding:.75rem}.form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.header{flex-direction:column}.toolbar{flex-wrap:wrap}.form-grid{grid-template-columns:1fr}.field.span-2,.field.span-4{grid-column:auto}}
+  
+    /* Fondo azul uniforme de la interfaz */
+    body { background: radial-gradient(circle at 82% 4%, rgba(60,151,255,.18), transparent 18%), radial-gradient(circle at 0 42%, rgba(60,151,255,.08), transparent 20%), linear-gradient(180deg, #07070a 0%, #08080c 100%) !important; }
+    /* Estilo visual azul uniforme */
+    body { background: #060b13 !important; }
+    .layout, .app { background: #060b13 !important; }
+    .sidebar, .app > .sidebar { background: #09121f !important; border-right-color: rgba(60,151,255,.12) !important; }
+    main, .main, .main-wrap, .content, .content-layout { background: transparent !important; }
+    .nav-item > a:not(#logoutButton), .nav > a:not(#logoutButton) { background: rgba(17,25,36,.9) !important; border-color: transparent !important; }
+    .nav-item > a:not(#logoutButton):hover, .nav-item > a:not(#logoutButton).active, .nav > a:not(#logoutButton):hover, .nav > a:not(#logoutButton).active { background: rgba(60,151,255,.12) !important; border-color: rgba(60,151,255,.3) !important; }
+    main > .page, main > .panel, main > .content, main > .content-shell, main > .card-wrap, .page, .panel, .content-shell, .card-wrap, .main-wrap { background: linear-gradient(180deg, rgba(9,18,31,.98), rgba(8,13,22,.98)) !important; border-color: rgba(60,151,255,.25) !important; box-shadow: 0 20px 60px rgba(0,0,0,.46), inset 0 1px 0 rgba(60,151,255,.04) !important; }
+    .section, .card, .panel-card, .table-panel, .table-card, .search-card, .table-wrap, .data-table-wrap { border-color: rgba(60,151,255,.18) !important; }</style>
+  <link rel="stylesheet" href="table-centering.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">FISCALIA GENERAL DE<br>JUSTICIA CIUDAD DE<br>MEXICO</div>
+      <nav class="nav">
+     <div class="nav-item"><a href="dashboard.html">Mi Perfil</a></div>
+      <div class="nav-item"><a href="#" class="has-submenu">Catalogos</a><div class="submenu"><a href="marca.html">Marca</a><a href="marca-v2.html">Marca V2</a><a href="modelo.html">Modelo</a><a href="modelov2.html">Modelo V2</a><a href="codigoinventario.html">Inventario</a><a href="codigoinventariov2.html">Inventario V2</a><a href="inmueble.html">Inmueble</a><a href="inmueblev2.html">Inmueble V2</a><a href="enlace.html">Enlace</a><a href="enlacev2.html">Enlace V2</a><a href="ua.html">U.A.</a><a href="uav2.html">U.A. V2</a><a href="versionsisoperativos.html">Version Sist-Operativo</a><a href="versionsisoperativosv2.html">Version Sist-Operativo V2</a><a href="versionantivirus.html">Version Anti-Virus</a><a href="versionantivirusv2.html">Version Anti-Virus V2</a><a href="versionmsoffice.html">Version MS-Office</a><a href="versionmsofficev2.html">Version MS-Office V2</a><a href="cpuprocesador.html">CPU-Procesador</a><a href="cpuprocesadorv2.html">CPU-Procesador V2</a><a href="capacidadhd.html">Capacidad HD</a><a href="capacidadhdv2.html">Capacidad HD V2</a><a href="cantidadram.html">Cantidad RAM</a><a href="cantidadramv2.html">Cantidad RAM V2</a></div></div>
+      <div class="nav-item"><a href="#" class="has-submenu">Administracion</a><div class="submenu"><a href="altabajausuariocic.html">Alta-Baja Usuario-CIC</a><a href="cambiopasswordusuariocic.html">Cambio Password Usuario-CIC</a><a href="consultacambiopasswordusuariocic.html">Consulta Cambio Password Usuario-CIC</a></div></div>
+      <div class="nav-item"><a href="#" class="has-submenu">Movimientos SSIU</a><div class="submenu"><a href="entradadebienesaexistencias.html">Entrada de Bienes A Existencias</a><a href="entregaaua.html">Entrega A.U.A.</a><a href="recepcionssiu.html">Recepcion en SSIU</a><a href="bajadeinventario.html">Baja de Inventario</a><a href="cambioetiquetasporgarantia.html">Cambio Etiquetas por Garantia</a><a href="entradabienesdereuso.html">Entrada Bienes de Re-uso</a><a href="consultaenregarecepcionbaja.html">Consulta Entrega Recepcion Baja</a></div></div>
+      <div class="nav-item"><a href="#" class="has-submenu">Movimientos UA</a><div class="submenu"><a href="movimientosenua.html">Movimientos En U.A.</a><a href="datostecnicosdebien.html">Datos Tecnicos de Bien</a><a href="resguardodebien.html">Resguardo de Bien</a><a href="consultabienespornumeroempleado.html">Consulta Bienes por Num. Empleado</a></div></div>
+      <div class="nav-item"><a href="#" class="has-submenu">Consultas</a><div class="submenu"><a href="consultabien.html">Consulta Bien</a><a href="consultabienesporua.html">Consulta Bienes por U.A.</a><a href="consultadatostecnicosporua.html">Consulta Datos Tecnicos por U.A.</a><a href="consultapormodelototal.html">Consulta por Modelo Total</a><a href="consultapormodelomarcainventario.html">Consulta por Modelo, Marca, Inventario</a><a href="consultatotaldebienes.html">Consulta Total de Bienes</a><a href="consultadecierresua.html">Consulta de Cierre U.A.</a><a href="consultadebienesporuaporusuario.html">Consulta de Bienes por U.A. por Usuario</a><a href="consultadebienesporip.html">Consulta de Bienes por IP</a><a href="consultatotaldebienesver2.html">Consulta Total de Bienes Ver. 2</a><a href="extraerreportetotaldebienesversion2.html">Extraer reporte total de bienes Version 2</a></div></div>
+      <div class="nav-item"><a href="inicio-sesion.html" id="logoutButton">Cerrar Sesion</a></div>    </nav><div class="sidebar-footer"><button type="button">Sesion Activa</button></div></aside>
+      
+    <main class="main"><div class="page">
+      <header class="header"><div><h1>Resguardo de Bien</h1><p>Módulo para control, asignación e individualización de bienes.</p></div><div class="toolbar" aria-label="Herramientas">
+        <button class="icon-button primary" type="button" data-action="search" aria-label="Buscar" title="Buscar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="5.8"></circle><path d="m15.2 15.2 4.2 4.2"></path></svg></button>
+        <button class="icon-button" type="button" data-action="new" aria-label="Nuevo" title="Nuevo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
+        <button class="icon-button" type="button" data-action="refresh" aria-label="Actualizar" title="Actualizar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5"></path><path d="M19 12a7 7 0 1 1-2-4.9L20 12"></path></svg></button>
+        <button class="icon-button" type="button" data-action="download" aria-label="Descargar" title="Descargar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"></path><path d="m7 11 5 5 5-5"></path><path d="M5 20h14"></path></svg></button>
+        <button class="icon-button" type="button" data-action="copy" aria-label="Copiar" title="Copiar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="1.5"></rect><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"></path></svg></button>
+        <button class="icon-button" type="button" data-action="clear" aria-label="Limpiar" title="Limpiar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12 9 6h11a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-6-6Z"></path><path d="m11 9 6 6m0-6-6 6"></path></svg></button>
+      </div></header>
+      <section class="section">
+        <h2 class="section-title">Búsqueda de Bien</h2><p class="note">* Imprime el reporte solicitado por número de inventario.</p>
+        <div class="form-grid"><div class="field"><label for="codigoTipo">Código Tipo Inventario</label><select id="codigoTipo"><option value="">Seleccione tipo</option></select></div><div class="field"><label for="inventario">Núm. Inventario</label><input id="inventario" placeholder="ID de inventario..."></div><div class="field"><label for="serie">Número Serie</label><input id="serie" placeholder="Serie del fabricante..."></div><div class="field span-4"><label for="variantes">Variantes del Resguardo</label><input id="variantes" readonly></div></div>
+      </section>
+      <section class="section">
+        <h2 class="section-title">Información del Bien</h2>
+        <div class="form-grid"><div class="field"><label for="marca">Marca</label><input id="marca"></div><div class="field"><label for="modelo">Modelo</label><input id="modelo"></div><div class="field"><label for="status">Status</label><input id="status"></div><div class="field"><label for="nombreResguarda">Nombre Resguarda</label><input id="nombreResguarda"></div><div class="field span-4"><label for="descripcion">Descripción Modelo</label><input id="descripcion"></div><div class="field span-2"><label for="numEmpleado">Número Empleado</label><input id="numEmpleado" placeholder="Escriba ID de empleado para asignación..."></div><div class="field span-2"><p class="note">Nota: Aquí consultas e imprimes el reporte individual por número de empleado.</p></div></div>
+      </section>
+      <section class="section">
+        <h2 class="section-title">Alta/Baja de Resguardante</h2>
+        <div class="form-grid"><div class="field span-2"><label for="fechaAlta">Fecha de Alta</label><input id="fechaAlta" type="date"></div><div class="field span-2"><label for="empleadoAlta">Núm. Empleado</label><input id="empleadoAlta"></div><div class="field"><label for="personaNombre">Nombre</label><input id="personaNombre"></div><div class="field"><label for="paterno">Paterno</label><input id="paterno"></div><div class="field"><label for="materno">Materno</label><input id="materno"></div><div class="field"><label for="red">Red</label><input id="red"></div><div class="field"><label for="usuarioDominio">Usuario Dominio</label><input id="usuarioDominio"></div><div class="field"><label for="puesto">Puesto</label><input id="puesto"></div><div class="field"><label for="correo">Correo Institucional</label><input id="correo" type="email"></div><div class="field"><label for="rfc">RFC</label><input id="rfc"></div><div class="field span-2"><label for="tipoPersona">Tipo Persona</label><select id="tipoPersona"><option value="">Seleccione tipo</option></select></div><div class="field span-2"><label for="funcionPersona">Función Persona</label><select id="funcionPersona"><option value="">Seleccione función</option></select></div><div class="field span-4"><label for="observaciones">Observaciones del Resguardo</label><textarea id="observaciones"></textarea></div><div class="field action span-4"><div><button class="secondary-button danger-button" id="quitarResguardo" type="button">Quitar</button> <button class="secondary-button" id="actualizarResguardo" type="button">Actualizar</button> <button class="secondary-button" id="imprimirResguardo" type="button">Imprimir</button> <button class="primary-button" id="guardarResguardo" type="button">Guardar Resguardo</button></div></div></div><div class="message" id="message" role="status" aria-live="polite">Capture los datos para guardar el resguardo.</div>
+      </section>
+    </div></main>
+  </div>
+  <script src="database.js"></script>
+  <script src="database-sources.js"></script>
+  <script src="database-demo.js"></script>
+  <script>
+    document.querySelectorAll('.has-submenu').forEach(function(toggle) {
+      toggle.addEventListener('click', function(event) {
+        event.preventDefault();
+        this.parentElement.classList.toggle('submenu-open');
+      });
+    });
+    var inventories = window.APP_DATABASE && Array.isArray(window.APP_DATABASE.inventarios) ? window.APP_DATABASE.inventarios : [];
+    var inventorySelect = document.getElementById('codigoTipo');
+    var storageKey = 'fgj_resguardos_bienes';
+    var message = document.getElementById('message');
+    var fields = {
+      inventory: document.getElementById('inventario'),
+      serial: document.getElementById('serie'),
+      variants: document.getElementById('variantes'),
+      brand: document.getElementById('marca'),
+      model: document.getElementById('modelo'),
+      status: document.getElementById('status'),
+      guardian: document.getElementById('nombreResguarda'),
+      description: document.getElementById('descripcion'),
+      employee: document.getElementById('numEmpleado'),
+      startDate: document.getElementById('fechaAlta'),
+      employeeDetails: document.getElementById('empleadoAlta'),
+      firstName: document.getElementById('personaNombre'),
+      paternalName: document.getElementById('paterno'),
+      maternalName: document.getElementById('materno'),
+      network: document.getElementById('red'),
+      domainUser: document.getElementById('usuarioDominio'),
+      position: document.getElementById('puesto'),
+      email: document.getElementById('correo'),
+      rfc: document.getElementById('rfc'),
+      personType: document.getElementById('tipoPersona'),
+      personFunction: document.getElementById('funcionPersona'),
+      observations: document.getElementById('observaciones')
+    };
+    var activeRecord = null;
+    inventories.forEach(function(item) {
+      var option = document.createElement('option');
+      option.value = item.inventario;
+      option.textContent = item.inventario;
+      inventorySelect.appendChild(option);
+    });
+    function normalize(value) {
+      return String(value == null ? '' : value).trim().toLocaleLowerCase();
+    }
+    function showMessage(text, isError) {
+      message.textContent = text;
+      message.style.color = isError ? '#ff9aaa' : '';
+    }
+    function readRecords() {
+      var stored = localStorage.getItem(storageKey);
+      var records = stored ? JSON.parse(stored) : [];
+      if (!Array.isArray(records)) throw new Error('El formato de los resguardos guardados no es válido.');
+      return records;
+    }
+    function getCurrentRecord() {
+      var record = {};
+      Object.keys(fields).forEach(function(key) {
+        record[key] = fields[key].value.trim();
+      });
+      record.inventory = record.inventory || inventorySelect.value;
+      return record;
+    }
+    function clearForm() {
+      inventorySelect.value = '';
+      Object.keys(fields).forEach(function(key) { fields[key].value = ''; });
+      activeRecord = null;
+    }
+    function displayRecord(record, inventory) {
+      inventorySelect.value = record.inventory || (inventory && inventory.inventario) || '';
+      fields.inventory.value = record.inventory || (inventory && inventory.inventario) || '';
+      fields.serial.value = record.serial || (inventory && inventory.serie) || '';
+      fields.brand.value = record.brand || (inventory && inventory.marca) || '';
+      fields.model.value = record.model || (inventory && inventory.modelo) || '';
+      fields.description.value = record.description || (inventory && inventory.descripcion) || '';
+      fields.status.value = record.status || (inventory && inventory.status != null ? (inventory.status ? 'ACTIVO' : 'INACTIVO') : '');
+      Object.keys(fields).forEach(function(key) {
+        if (['inventory','serial','brand','model','description','status','variants'].indexOf(key) === -1) {
+          fields[key].value = record[key] || '';
+        }
+      });
+      fields.variants.value = record.inventory ? 'Resguardo guardado en este navegador' : '';
+      activeRecord = record.inventory ? record.inventory : null;
+    }
+    function runSearch() {
+      var inventoryNumber = normalize(fields.inventory.value || inventorySelect.value);
+      var serialNumber = normalize(fields.serial.value);
+      var employeeNumber = normalize(fields.employee.value || fields.employeeDetails.value);
+      if (!inventoryNumber && !serialNumber && !employeeNumber) {
+        showMessage('Selecciona un código o ingresa el número de inventario, serie o empleado para buscar.', true);
+        return;
+      }
+      try {
+        var records = readRecords();
+        var saved = records.find(function(record) {
+          return (inventoryNumber && normalize(record.inventory) === inventoryNumber) ||
+            (serialNumber && normalize(record.serial) === serialNumber) ||
+            (employeeNumber && (normalize(record.employee) === employeeNumber || normalize(record.employeeDetails) === employeeNumber));
+        });
+        var inventory = inventories.find(function(item) {
+          return (inventoryNumber && normalize(item.inventario) === inventoryNumber) ||
+            (serialNumber && normalize(item.serie) === serialNumber);
+        });
+        if (!saved && !inventory) {
+          clearForm();
+          showMessage('No se encontró un bien o resguardo con los datos ingresados.', true);
+          return;
+        }
+        displayRecord(saved || {}, inventory);
+        showMessage(saved ? 'Resguardo encontrado y cargado.' : 'Bien encontrado. Completa los datos del resguardante y guarda el resguardo.', false);
+      } catch (error) {
+        console.error('No se pudieron consultar los resguardos guardados.', error);
+        showMessage('No se pudieron leer los resguardos guardados en este navegador.', true);
+      }
+    }
+    function saveRecord() {
+      var record = getCurrentRecord();
+      if (!record.inventory) {
+        showMessage('Selecciona o ingresa un número de inventario antes de guardar.', true);
+        fields.inventory.focus();
+        return;
+      }
+      try {
+        var records = readRecords();
+        record.savedAt = new Date().toISOString();
+        var existingIndex = records.findIndex(function(item) { return normalize(item.inventory) === normalize(record.inventory); });
+        if (existingIndex === -1) records.push(record);
+        else records[existingIndex] = record;
+        localStorage.setItem(storageKey, JSON.stringify(records));
+        activeRecord = record.inventory;
+        fields.variants.value = 'Resguardo guardado en este navegador';
+        showMessage(existingIndex === -1 ? 'Resguardo guardado en este navegador.' : 'Resguardo actualizado en este navegador.', false);
+      } catch (error) {
+        console.error('No se pudo guardar el resguardo.', error);
+        showMessage('No se pudo guardar el resguardo en este navegador.', true);
+      }
+    }
+    function currentCsv() {
+      var record = getCurrentRecord();
+      if (!record.inventory) {
+        showMessage('Busca un bien o captura un número de inventario antes de exportar.', true);
+        return '';
+      }
+      var headers = ['Núm. Inventario', 'Serie', 'Marca', 'Modelo', 'Status', 'Descripción', 'Número de empleado', 'Nombre resguardante', 'Fecha de alta', 'Observaciones'];
+      var values = [record.inventory, record.serial, record.brand, record.model, record.status, record.description, record.employee || record.employeeDetails, [record.firstName, record.paternalName, record.maternalName].filter(Boolean).join(' '), record.startDate, record.observations];
+      return '\uFEFF' + [headers, values].map(function(row) {
+        return row.map(function(value) { return '"' + String(value || '').replace(/"/g, '""') + '"'; }).join(',');
+      }).join('\r\n');
+    }
+    function copyText(text) {
+      var temporaryField = document.createElement('textarea');
+      temporaryField.value = text;
+      temporaryField.setAttribute('readonly', '');
+      temporaryField.style.position = 'fixed';
+      temporaryField.style.opacity = '0';
+      document.body.appendChild(temporaryField);
+      temporaryField.select();
+      var copied = false;
+      try { copied = document.execCommand('copy'); }
+      catch (error) { console.error('No se pudieron copiar los datos del resguardo.', error); }
+      temporaryField.remove();
+      return copied;
+    }
+    document.querySelector('[data-action="search"]').addEventListener('click', runSearch);
+    document.querySelector('[data-action="new"]').addEventListener('click', function() {
+      clearForm();
+      showMessage('Formulario listo para capturar un nuevo resguardo.', false);
+      fields.inventory.focus();
+    });
+    document.querySelector('[data-action="refresh"]').addEventListener('click', runSearch);
+    document.querySelector('[data-action="download"]').addEventListener('click', function() {
+      var csv = currentCsv();
+      if (!csv) return;
+      var url = URL.createObjectURL(new Blob([csv], {type: 'text/csv;charset=utf-8'}));
+      var link = document.createElement('a');
+      link.href = url;
+      link.download = 'resguardo_de_bien.csv';
+      link.click();
+      window.setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
+      showMessage('Datos del resguardo descargados.', false);
+    });
+    document.querySelector('[data-action="copy"]').addEventListener('click', function() {
+      var csv = currentCsv();
+      if (!csv) return;
+      var text = csv.replace(/^\uFEFF/, '');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function() {
+          showMessage('Datos del resguardo copiados.', false);
+        }).catch(function(error) {
+          if (copyText(text)) showMessage('Datos del resguardo copiados.', false);
+          else {
+            console.error('No se pudieron copiar los datos del resguardo.', error);
+            showMessage('El navegador no permitió copiar los datos.', true);
+          }
+        });
+      } else if (copyText(text)) showMessage('Datos del resguardo copiados.', false);
+      else showMessage('El navegador no permitió copiar los datos.', true);
+    });
+    document.querySelector('[data-action="clear"]').addEventListener('click', function() {
+      clearForm();
+      showMessage('Formulario limpiado.', false);
+    });
+    document.getElementById('guardarResguardo').addEventListener('click', saveRecord);
+    document.getElementById('actualizarResguardo').addEventListener('click', saveRecord);
+    document.getElementById('imprimirResguardo').addEventListener('click', function() { window.print(); });
+    document.getElementById('quitarResguardo').addEventListener('click', function() {
+      if (!activeRecord) {
+        showMessage('Busca un resguardo guardado antes de quitarlo.', true);
+        return;
+      }
+      if (!window.confirm('¿Deseas quitar el resguardo guardado para este bien?')) return;
+      try {
+        var records = readRecords().filter(function(record) { return normalize(record.inventory) !== normalize(activeRecord); });
+        localStorage.setItem(storageKey, JSON.stringify(records));
+        clearForm();
+        showMessage('Resguardo quitado de los registros de este navegador.', false);
+      } catch (error) {
+        console.error('No se pudo quitar el resguardo.', error);
+        showMessage('No se pudo quitar el resguardo de este navegador.', true);
+      }
+    });
+    fields.inventory.addEventListener('change', function() { inventorySelect.value = this.value; });
+    inventorySelect.addEventListener('change', function() { fields.inventory.value = this.value; });
+    fields.employee.addEventListener('input', function() { fields.employeeDetails.value = this.value; });
+    fields.employeeDetails.addEventListener('input', function() { fields.employee.value = this.value; });
+  </script>
+  <script src="toolbar.js"></script>
+</body>
+</html>

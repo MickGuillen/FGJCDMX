@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Extraer Reporte Total de Bienes Versión 2.0</title>
+  <style>
+    :root{color-scheme:dark;--field:#181622;--text:#f5f3f8;--muted:#928d9f;--label:#a6a1b1;--blue:#3c97ff;--soft:rgba(60,151,255,.14)}
+    *{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Inter,"Segoe UI",Arial,sans-serif}body{min-height:100vh;color:var(--text);background:#060b13}.layout{display:grid;grid-template-columns:260px 1fr;min-height:100vh}.sidebar{padding:1.2rem 1.1rem 1rem;background:#09121f;border-right:1px solid rgba(60,151,255,.12);display:flex;flex-direction:column;gap:1rem}.brand{padding:.5rem 0;text-align:center;font-size:.78rem;font-weight:800;letter-spacing:.1em;line-height:1.2}.nav{display:grid;gap:.45rem}.nav-item{position:relative}.nav-item>a{display:flex;align-items:center;justify-content:space-between;min-height:52px;padding:.75rem 1rem;border:1px solid transparent;border-radius:16px;color:var(--text);background:rgba(17,25,36,.9);text-decoration:none;font-size:.95rem}.nav-item>a:hover,.nav-item>a.active{border-color:rgba(60,151,255,.45);background:var(--soft)}.nav-item>a.has-submenu:after{content:"+";color:var(--muted)}.submenu{position:absolute;top:calc(100% + .3rem);left:0;z-index:20;width:max-content;min-width:260px;max-width:340px;max-height:360px;overflow-y:auto;padding:.35rem 0;border:1px solid rgba(60,151,255,.2);border-radius:14px;background:#09121f;box-shadow:0 20px 50px rgba(0,0,0,.45);opacity:0;visibility:hidden;transform:translateY(-6px);transition:.18s ease}.nav-item:hover .submenu,.nav-item.submenu-open .submenu{opacity:1;visibility:visible;transform:translateY(0)}.submenu a{display:block;padding:.65rem .9rem;color:var(--text);text-decoration:none;font-size:.78rem;white-space:nowrap}.submenu a:hover,.submenu a.active{background:var(--soft)}#logoutButton{color:#ff7d8d;background:rgba(255,90,106,.06);border-color:rgba(255,90,106,.35);font-weight:700}.sidebar-footer{margin-top:auto;padding-top:1rem;border-top:1px solid rgba(255,255,255,.08)}.sidebar-footer button{width:100%;min-height:46px;border:1px solid rgba(34,197,94,.75);border-radius:16px;color:#eafff0;background:rgba(16,185,129,.12);font-weight:700}
+    .main{min-width:0;background:#060b13}.page{width:100%;min-height:100vh;padding:1.2rem;background:linear-gradient(180deg,rgba(9,18,31,.98),rgba(8,13,22,.98));border:1px solid rgba(60,151,255,.25);border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.46),inset 0 1px 0 rgba(60,151,255,.04)}.header{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:1.2rem}.header h1{margin:0;font-size:clamp(1.45rem,2.2vw,2rem)}.header p{margin:.3rem 0 0;color:var(--muted);font-size:.85rem}.primary-button{min-width:170px;min-height:40px;border:1px solid var(--blue);border-radius:10px;color:#fff;background:var(--blue);font-weight:700;cursor:pointer}.primary-button:hover{background:#2479d1}.results-title{margin:0 0 .8rem;font-size:1rem}.table-wrap{overflow-x:auto;border:1px solid rgba(60,151,255,.18);border-radius:15px;background:rgba(15,20,31,.96)}table{width:100%;min-width:900px;border-collapse:collapse;font-size:.72rem}th{padding:.65rem .75rem;text-align:left;color:var(--label);background:rgba(24,22,34,.95);font-size:.62rem;font-weight:500;white-space:nowrap}td{padding:.75rem;border-top:1px solid rgba(255,255,255,.07);color:var(--text);white-space:nowrap;max-width:280px;overflow:hidden;text-overflow:ellipsis}tr:hover td{background:var(--soft)}input[type=checkbox]{accent-color:var(--blue);width:16px;height:16px}.pagination{display:flex;justify-content:center;gap:1rem;padding:1rem;color:var(--muted);font-size:.75rem}.pagination .current{color:var(--blue);font-weight:700}@media(max-width:700px){.layout{grid-template-columns:1fr}.header{flex-direction:column}.primary-button{width:100%}}
+  </style>
+  <style>
+    body{background:radial-gradient(ellipse at top right,rgba(60,151,255,.1),transparent 34%),#050a12}
+    .layout{grid-template-columns:240px minmax(0,1fr);gap:1.25rem;padding:1rem}
+    .sidebar{position:sticky;top:1rem;height:calc(100vh - 2rem);border:1px solid rgba(60,151,255,.12);border-radius:18px}
+    .main{background:transparent}
+    .page{min-height:calc(100vh - 2rem);padding:clamp(1.2rem,2.2vw,2rem);border-radius:20px}
+    .header{align-items:center;padding:0 0 1.35rem;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:1.35rem}
+    .header h1{font-size:clamp(1.45rem,2vw,1.9rem);letter-spacing:-.035em}
+    .header p{max-width:650px;line-height:1.6}
+    .primary-button{min-width:0;padding:.75rem 1rem;border-radius:11px;box-shadow:0 8px 22px rgba(60,151,255,.2)}
+    .primary-button:focus-visible,.pagination button:focus-visible{outline:2px solid #8bc5ff;outline-offset:3px}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    .results-title{margin-bottom:.65rem;font-size:1.05rem;letter-spacing:-.02em}
+    .message{display:flex;align-items:center;gap:.55rem;margin:0 0 1rem;padding:.7rem .9rem;border:1px solid rgba(60,151,255,.16);border-radius:10px;color:#b9cce0;background:rgba(60,151,255,.06);font-size:.75rem;line-height:1.5}
+    .message:empty{display:none}
+    .table-wrap{max-height:calc(100vh - 300px);min-height:240px;border-color:rgba(147,177,213,.14);border-radius:13px;background:rgba(9,15,25,.8)}
+    table{min-width:740px;font-size:.78rem}
+    th{position:sticky;top:0;z-index:1;padding:.85rem 1rem;color:#b8cbe0;background:#111c2b;font-size:.66rem;font-weight:700;letter-spacing:.045em;text-transform:uppercase}
+    td{padding:.78rem 1rem;border-color:rgba(255,255,255,.055);color:#e4eaf2}
+    tbody tr:nth-child(even) td{background:rgba(255,255,255,.018)}
+    tbody tr:hover td{background:rgba(60,151,255,.09)}
+    tbody td:first-child,thead th:first-child{width:76px;text-align:center}
+    input[type=checkbox]{cursor:pointer;width:17px;height:17px}
+    .pagination{align-items:center;justify-content:space-between;padding:.9rem .1rem 0}
+    .pagination button{padding:.55rem .85rem;border:1px solid rgba(255,255,255,.11);border-radius:9px;color:#e2eaf4;background:#111a27;cursor:pointer}
+    .pagination button:hover:not(:disabled){border-color:rgba(60,151,255,.55);background:rgba(60,151,255,.14)}
+    .pagination button:disabled{opacity:.4;cursor:not-allowed}
+    .pagination .current{color:#a9cfff}
+    @media(max-width:900px){.layout{grid-template-columns:1fr;padding:.6rem}.sidebar{position:relative;top:0;height:auto}.page{min-height:0}.table-wrap{max-height:65vh}}
+    @media(max-width:600px){.header{align-items:stretch;flex-direction:column}.primary-button{width:100%}.page{padding:1rem}.pagination{gap:.5rem}.pagination button{padding:.5rem .65rem}}
+  </style>
+  <link rel="stylesheet" href="table-centering.css">
+</head>
+<body data-disabled-toolbar-actions="download"><div class="layout"><aside class="sidebar"><div class="brand">FISCALIA GENERAL DE<br>JUSTICIA CIUDAD DE<br>MEXICO</div><nav class="nav">
+  <div class="nav-item"><a href="dashboard.html">Mi Perfil</a></div>
+      <div class="nav-item"><a href="#" class="has-submenu">Catalogos</a><div class="submenu"><a href="marca.html">Marca</a><a href="marca-v2.html">Marca V2</a><a href="modelo.html">Modelo</a><a href="modelov2.html">Modelo V2</a><a href="codigoinventario.html">Inventario</a><a href="codigoinventariov2.html">Inventario V2</a><a href="inmueble.html">Inmueble</a><a href="inmueblev2.html">Inmueble V2</a><a href="enlace.html">Enlace</a><a href="enlacev2.html">Enlace V2</a><a href="ua.html">U.A.</a><a href="uav2.html">U.A. V2</a><a href="versionsisoperativos.html">Version Sist-Operativo</a><a href="versionsisoperativosv2.html">Version Sist-Operativo V2</a><a href="versionantivirus.html">Version Anti-Virus</a><a href="versionantivirusv2.html">Version Anti-Virus V2</a><a href="versionmsoffice.html">Version MS-Office</a><a href="versionmsofficev2.html">Version MS-Office V2</a><a href="cpuprocesador.html">CPU-Procesador</a><a href="cpuprocesadorv2.html">CPU-Procesador V2</a><a href="capacidadhd.html">Capacidad HD</a><a href="capacidadhdv2.html">Capacidad HD V2</a><a href="cantidadram.html">Cantidad RAM</a><a href="cantidadramv2.html">Cantidad RAM V2</a></div></div>
+      <div class="nav-item"><a href="#" class="has-submenu">Administracion</a><div class="submenu"><a href="altabajausuariocic.html">Alta-Baja Usuario-CIC</a><a href="cambiopasswordusuariocic.html">Cambio Password Usuario-CIC</a><a href="consultacambiopasswordusuariocic.html">Consulta Cambio Password Usuario-CIC</a></div></div>
+      <div class="nav-item"><a href="#" class="has-submenu">Movimientos SSIU</a><div class="submenu"><a href="entradadebienesaexistencias.html">Entrada de Bienes A Existencias</a><a href="entregaaua.html">Entrega A.U.A.</a><a href="recepcionssiu.html">Recepcion en SSIU</a><a href="bajadeinventario.html">Baja de Inventario</a><a href="cambioetiquetasporgarantia.html">Cambio Etiquetas por Garantia</a><a href="entradabienesdereuso.html">Entrada Bienes de Re-uso</a><a href="consultaenregarecepcionbaja.html">Consulta Entrega Recepcion Baja</a></div></div>
+      <div class="nav-item"><a href="#" class="has-submenu">Movimientos UA</a><div class="submenu"><a href="movimientosenua.html">Movimientos En U.A.</a><a href="datostecnicosdebien.html">Datos Tecnicos de Bien</a><a href="resguardodebien.html">Resguardo de Bien</a><a href="consultabienespornumeroempleado.html">Consulta Bienes por Num. Empleado</a></div></div>
+      <div class="nav-item"><a href="#" class="has-submenu">Consultas</a><div class="submenu"><a href="consultabien.html">Consulta Bien</a><a href="consultabienesporua.html">Consulta Bienes por U.A.</a><a href="consultadatostecnicosporua.html">Consulta Datos Tecnicos por U.A.</a><a href="consultapormodelototal.html">Consulta por Modelo Total</a><a href="consultapormodelomarcainventario.html">Consulta por Modelo, Marca, Inventario</a><a href="consultatotaldebienes.html">Consulta Total de Bienes</a><a href="consultadecierresua.html">Consulta de Cierre U.A.</a><a href="consultadebienesporuaporusuario.html">Consulta de Bienes por U.A. por Usuario</a><a href="consultadebienesporip.html">Consulta de Bienes por IP</a><a href="consultatotaldebienesver2.html">Consulta Total de Bienes Ver. 2</a><a href="extraerreportetotaldebienesversion2.html">Extraer reporte total de bienes Version 2</a></div></div>
+      <div class="nav-item"><a href="inicio-sesion.html" id="logoutButton">Cerrar Sesion</a></div>    </nav><div class="sidebar-footer"><button type="button">Sesion Activa</button></div></aside>
+
+<main class="main"><div class="page"><header class="header"><div><h1>Extraer Reporte Total de Bienes Version 2.0</h1><p>Consulta los datos originales de ubicacion administrativa disponibles en el catalogo local.</p></div></header>
+<h2 class="results-title">Registros Consolidados</h2><p id="message" class="message" role="status" aria-live="polite"></p><div class="table-wrap"><table><thead><tr><th>FechaUbicacionUA</th><th>UAAdmva</th><th>AreaUbicaUAA</th><th>UbicaFinalBien</th></tr></thead><tbody id="reportBody"></tbody></table></div><nav class="pagination" aria-label="Paginacion del reporte"><button id="previousPage" type="button" aria-label="Pagina anterior">Anterior</button><span id="pageInfo" class="current"></span><button id="nextPage" type="button" aria-label="Pagina siguiente">Siguiente</button></nav></div></main></div>
+  <script src="database.js"></script>
+  <script src="database-sources.js"></script>
+  <script src="database-demo.js"></script>
+  <script>
+    (function () {
+      document.querySelectorAll('.has-submenu').forEach(function (toggle) {
+        toggle.addEventListener('click', function (event) {
+          event.preventDefault();
+          this.parentElement.classList.toggle('submenu-open');
+        });
+      });
+
+      var inventory = window.APP_DATABASE && Array.isArray(window.APP_DATABASE.inventarios)
+        ? window.APP_DATABASE.inventarios
+        : [];
+      var records = inventory.map(function (item) {
+        return {
+          FechaUbicacionUA: item.FechaUbicacionUA || item.fechaUbicacionUA || '',
+          UAAdmva: item.UAAdmva || item.uaAdmva || item.area || '',
+          AreaUbicaUAA: item.AreaUbicaUAA || item.areaUbicaUAA || item.ubicacion || '',
+          UbicaFinalBien: item.UbicaFinalBien || item.ubicaFinalBien || ''
+        };
+      }).filter(function (record) {
+        return Object.keys(record).some(function (key) { return String(record[key]).trim() !== ''; });
+      });
+      var pageSize = 10;
+      var page = 0;
+      var reportBody = document.getElementById('reportBody');
+      var message = document.getElementById('message');
+      var pageInfo = document.getElementById('pageInfo');
+      var previousPage = document.getElementById('previousPage');
+      var nextPage = document.getElementById('nextPage');
+      function display(value) {
+        return value === undefined || value === null || String(value).trim() === ''
+          ? 'No registrada'
+          : String(value);
+      }
+
+      function rowsForPage() {
+        return records.slice(page * pageSize, (page + 1) * pageSize);
+      }
+
+      function render() {
+        reportBody.replaceChildren();
+        rowsForPage().forEach(function (record) {
+          var row = document.createElement('tr');
+          [
+            record.FechaUbicacionUA,
+            record.UAAdmva,
+            record.AreaUbicaUAA,
+            record.UbicaFinalBien
+          ].forEach(function (value) {
+            var cell = document.createElement('td');
+            cell.textContent = display(value);
+            row.appendChild(cell);
+          });
+          reportBody.appendChild(row);
+        });
+
+        var pageCount = Math.max(1, Math.ceil(records.length / pageSize));
+        pageInfo.textContent = records.length
+          ? 'Página ' + (page + 1) + ' de ' + pageCount
+          : 'Sin páginas';
+        previousPage.disabled = page === 0;
+        nextPage.disabled = page + 1 >= pageCount;
+        if (!records.length) {
+          message.textContent = 'El catálogo no contiene registros para este reporte.';
+        } else {
+          message.textContent = '';
+        }
+      }
+
+      previousPage.addEventListener('click', function () {
+        if (page > 0) {
+          page -= 1;
+          render();
+        }
+      });
+      nextPage.addEventListener('click', function () {
+        if ((page + 1) * pageSize < records.length) {
+          page += 1;
+          render();
+        }
+      });
+      render();
+    }());
+  </script>
+  <script src="toolbar.js"></script>
+</body></html>

@@ -1,0 +1,299 @@
+html,
+body {
+  max-width: 100%;
+}
+
+.mobile-menu-toggle {
+  display: none;
+}
+
+@media (max-width: 960px) {
+  .dashboard-menu-layout {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .dashboard-menu-layout > .dashboard-menu-sidebar {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 1000 !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    align-items: center !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    padding: 0.65rem 0.85rem !important;
+    gap: 0.5rem !important;
+    border-right: 0 !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+    flex-direction: initial !important;
+    flex-wrap: initial !important;
+  }
+
+  .dashboard-menu-sidebar .brand {
+    grid-column: 1;
+    justify-content: flex-start !important;
+    align-items: flex-start !important;
+    padding: 0 !important;
+    text-align: left !important;
+  }
+
+  .dashboard-menu-sidebar .brand h1 {
+    font-size: 0.72rem !important;
+    line-height: 1.05 !important;
+    letter-spacing: 0.08em !important;
+  }
+
+  .mobile-menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    grid-column: 2;
+    min-height: 42px;
+    padding: 0.55rem 0.85rem;
+    border: 1px solid rgba(60, 151, 255, 0.38);
+    border-radius: 10px;
+    color: #e8eef7;
+    background: rgba(60, 151, 255, 0.14);
+    font: 600 0.9rem/1.2 Inter, system-ui, sans-serif;
+    cursor: pointer;
+  }
+
+  .mobile-menu-toggle:focus-visible {
+    outline: 2px solid #93c5fd;
+    outline-offset: 2px;
+  }
+
+  .dashboard-menu-sidebar .nav {
+    display: none !important;
+    grid-column: 1 / -1;
+    width: 100% !important;
+    max-height: min(65vh, 520px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0.25rem 0;
+  }
+
+  .dashboard-menu-sidebar.mobile-menu-open .nav {
+    display: grid !important;
+  }
+
+  .dashboard-menu-sidebar .nav-item {
+    width: 100% !important;
+  }
+
+  .dashboard-menu-sidebar .nav-item .submenu {
+    position: static !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    max-height: 0 !important;
+    overflow: auto !important;
+    margin-top: 0.25rem !important;
+    box-shadow: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+    visibility: hidden !important;
+  }
+
+  .dashboard-menu-sidebar .nav-item.submenu-open > .submenu {
+    max-height: min(60vh, 440px) !important;
+    visibility: visible !important;
+  }
+
+  .dashboard-menu-sidebar .sidebar-footer {
+    display: none !important;
+    grid-column: 1 / -1;
+    margin: 0 !important;
+    padding: 0.5rem 0 0 !important;
+  }
+
+  .dashboard-menu-sidebar.mobile-menu-open .sidebar-footer {
+    display: block !important;
+  }
+
+  .dashboard-menu-layout > main {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+}
+
+@media (max-width: 700px) {
+  main,
+  .main,
+  .content,
+  .main-wrap,
+  .main-content,
+  .page-content {
+    width: 100%;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    padding: 0.75rem !important;
+  }
+
+  .page,
+  .panel,
+  .card,
+  .section,
+  .content-shell,
+  .card-wrap,
+  .search-card,
+  .table-card {
+    width: 100%;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    padding: 0.9rem !important;
+    border-radius: 14px !important;
+  }
+
+  .header,
+  .panel-header,
+  .page-header,
+  .section-header {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .header {
+    flex-direction: column;
+  }
+
+  h1,
+  .page-title {
+    overflow-wrap: anywhere;
+    font-size: clamp(1.3rem, 6vw, 1.8rem);
+    line-height: 1.2;
+  }
+
+  .form-grid,
+  .filter-bar,
+  .form-row,
+  .form-layout,
+  .form-fields,
+  .fields-grid,
+  .filters-grid,
+  .search-grid,
+  .input-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .field,
+  .form-group {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .field.span-2,
+  .span-2 {
+    grid-column: auto !important;
+  }
+
+  input,
+  select,
+  textarea,
+  button {
+    max-width: 100%;
+  }
+
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+
+  .toolbar button,
+  .controls button,
+  .icon-button,
+  .icon-btn {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .toolbar,
+  .controls,
+  .actions,
+  .form-actions {
+    max-width: 100%;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .actions > button,
+  .form-actions > button,
+  .search-btn,
+  .primary-button {
+    width: 100%;
+  }
+
+  .table-shell,
+  .query-results,
+  .table-container,
+  .table-wrap,
+  .table-responsive,
+  .data-table-wrap,
+  .table-scroll {
+    max-width: 100%;
+    overflow-x: auto !important;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  table {
+    max-width: 100%;
+  }
+
+  .dashboard-import-dialog {
+    width: 100%;
+    max-width: 100%;
+    max-height: 94dvh;
+    padding: 0.9rem;
+  }
+
+  .dashboard-import-header {
+    flex-wrap: wrap;
+  }
+
+  .dashboard-import-actions {
+    justify-content: stretch;
+  }
+
+  .dashboard-import-upload,
+  .dashboard-import-backup {
+    width: 100%;
+  }
+}
+
+@media (min-width: 961px) and (max-width: 1440px) {
+  html {
+    font-size: clamp(14px, 1.1vw, 16px);
+  }
+
+  .layout,
+  .app,
+  .dashboard-menu-layout {
+    width: 100%;
+    min-width: 0;
+    grid-template-columns: clamp(210px, 21vw, 250px) minmax(0, 1fr) !important;
+  }
+
+  .layout > .sidebar,
+  .app > .sidebar,
+  .dashboard-menu-layout > .dashboard-menu-sidebar {
+    min-width: 0 !important;
+    padding: clamp(1rem, 1.6vw, 1.5rem) clamp(0.75rem, 1.2vw, 1rem) !important;
+    gap: clamp(1rem, 1.6vw, 1.5rem) !important;
+  }
+
+  .layout > main,
+  .app > main,
+  .dashboard-menu-layout > main,
+  .main {
+    min-width: 0;
+    padding: clamp(1rem, 1.8vw, 1.5rem) !important;
+  }
+}

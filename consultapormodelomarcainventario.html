@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Consulta por Modelo, Marca, Inventario</title>
+  <style>
+    :root{color-scheme:dark;--bg:#08080c;--field:#181622;--text:#f5f3f8;--muted:#928d9f;--label:#a6a1b1;--border:rgba(255,255,255,.1);--menu-accent:#3c97ff;--menu-accent-soft:rgba(60,151,255,.14)}
+    *{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Inter,"Segoe UI",Arial,sans-serif}body{min-height:100vh;color:var(--text);background:radial-gradient(circle at 82% 4%,rgba(60,151,255,.18),transparent 18%),radial-gradient(circle at 0 42%,rgba(60,151,255,.08),transparent 20%),linear-gradient(180deg,#07070a 0%,var(--bg) 100%)}
+    .layout{display:grid;grid-template-columns:260px 1fr;min-height:100vh}.sidebar{padding:1.2rem 1.1rem 1rem;background:#0b0a10;border-right:1px solid rgba(255,255,255,.06);display:flex;flex-direction:column;gap:1rem}.brand{padding:.5rem 0;color:#f5f3f8;text-align:center;font-size:.78rem;font-weight:800;letter-spacing:.1em;line-height:1.2}.nav{display:grid;gap:.45rem}.nav-item{position:relative}.nav-item>a{display:flex;align-items:center;justify-content:space-between;min-height:52px;padding:.75rem 1rem;border:1px solid transparent;border-radius:16px;color:var(--text);background:rgba(17,25,36,.72);text-decoration:none;font-size:.95rem;font-weight:500}.nav-item>a:hover,.nav-item>a.active{border-color:rgba(60,151,255,.45);background:var(--menu-accent-soft)}.nav-item>a.has-submenu::after{content:"+";color:var(--muted);font-size:.8rem}.submenu{position:absolute;top:calc(100% + .3rem);left:0;z-index:20;width:max-content;min-width:260px;max-width:340px;max-height:360px;overflow-y:auto;padding:.35rem 0;border:1px solid var(--border);border-radius:14px;background:#121019;box-shadow:0 20px 50px rgba(0,0,0,.45);opacity:0;visibility:hidden;transform:translateY(-6px);transition:.18s ease}.nav-item:hover .submenu,.nav-item.submenu-open .submenu{opacity:1;visibility:visible;transform:translateY(0)}.submenu a{display:block;padding:.65rem .9rem;color:var(--text);text-decoration:none;font-size:.78rem;white-space:nowrap}.submenu a:hover,.submenu a.active{background:var(--menu-accent-soft);border-color:rgba(60,151,255,.35)}
+    #logoutButton{color:#ff7d8d;background:rgba(255,90,106,.06);border-color:rgba(255,90,106,.35);font-weight:700}#logoutButton:hover{color:#ff5a6a;background:rgba(255,90,106,.12);border-color:rgba(255,90,106,.55)}.sidebar-footer{margin-top:auto;padding-top:1rem;border-top:1px solid rgba(255,255,255,.08)}.sidebar-footer button{width:100%;min-height:46px;padding:.7rem;border:1px solid rgba(34,197,94,.75);border-radius:16px;color:#eafff0;background:rgba(16,185,129,.12);font-weight:700;cursor:pointer}
+    .main{min-width:0}.page{width:100%;min-height:100vh;padding:1.2rem;background:linear-gradient(180deg,rgba(9,9,13,.98),rgba(11,10,15,.98));border:1px solid var(--border);border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.025)}.header{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:1rem}.header h1{margin:0;font-size:clamp(1.45rem,2.2vw,2rem);letter-spacing:-.025em}.header p{margin:.3rem 0 0;color:var(--muted);font-size:.85rem}.toolbar{display:flex;gap:.5rem}.icon-button{width:34px;height:34px;border:1px solid rgba(255,255,255,.1);border-radius:9px;color:#aaa5b6;background:#171520;cursor:pointer}.icon-button:hover{color:#fff;border-color:var(--menu-accent);background:var(--menu-accent-soft)}
+    .section{padding:1.6rem 1.7rem;border:1px solid var(--border);border-radius:15px;background:linear-gradient(180deg,rgba(15,14,20,.96),rgba(11,10,15,.96))}.section-heading{padding-bottom:1.2rem;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:1.5rem}.section-title{margin:0;font-size:1.05rem;font-weight:800}.section-heading p{margin:.35rem 0 0;color:var(--muted);font-size:.75rem}.form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem 1.1rem}.field{display:flex;flex-direction:column;gap:.45rem;min-width:0}label{color:var(--label);font-size:.7rem;text-transform:uppercase}select{width:100%;min-height:44px;padding:.65rem .8rem;border:1px solid rgba(255,255,255,.1);border-radius:10px;outline:none;color:var(--text);background:var(--field);font:inherit;font-size:.78rem;appearance:none;background-image:linear-gradient(45deg,transparent 50%,#918c9d 50%),linear-gradient(135deg,#918c9d 50%,transparent 50%);background-position:calc(100% - 15px) 18px,calc(100% - 11px) 18px;background-size:5px 5px;background-repeat:no-repeat}select:focus{border-color:rgba(60,151,255,.75);box-shadow:0 0 0 2px rgba(60,151,255,.1)}.actions{display:flex;justify-content:flex-end;margin-top:1.5rem}.primary-button{min-width:220px;min-height:44px;padding:.65rem 1rem;border:1px solid var(--menu-accent);border-radius:10px;color:#fff;background:linear-gradient(180deg,rgba(60,151,255,.16),rgba(60,151,255,.05));font-size:.78rem;font-weight:700;cursor:pointer}.primary-button:hover{background:var(--menu-accent)}.results-title{margin:1rem 0 .65rem;font-size:.95rem}.empty-state{min-height:98px;display:grid;place-items:center;padding:1rem;border:1px solid var(--border);border-radius:15px;color:var(--muted);font-size:.75rem;text-align:center}.query-feedback{margin:.9rem 0 0;color:var(--muted);font-size:.8rem}.results-table{width:100%;border-collapse:collapse;font-size:.78rem}.results-table th,.results-table td{padding:.7rem;text-align:left;border-bottom:1px solid rgba(255,255,255,.08)}.results-table th{color:#dfe8f7;background:#171521}.results-table td{color:var(--muted)}.results-scroll{overflow-x:auto}
+    @media(max-width:800px){.layout{grid-template-columns:1fr}.sidebar{min-height:auto}.main{padding:.75rem}.form-grid{grid-template-columns:1fr}}@media(max-width:520px){.header{flex-direction:column}.section{padding:1.1rem}.actions{justify-content:stretch}.primary-button{width:100%}}
+  
+    /* Fondo azul uniforme de la interfaz */
+    body { background: radial-gradient(circle at 82% 4%, rgba(60,151,255,.18), transparent 18%), radial-gradient(circle at 0 42%, rgba(60,151,255,.08), transparent 20%), linear-gradient(180deg, #07070a 0%, #08080c 100%) !important; }
+    /* Estilo visual azul uniforme */
+    body { background: #060b13 !important; }
+    .layout, .app { background: #060b13 !important; }
+    .sidebar, .app > .sidebar { background: #09121f !important; border-right-color: rgba(60,151,255,.12) !important; }
+    main, .main, .main-wrap, .content, .content-layout { background: transparent !important; }
+    .nav-item > a:not(#logoutButton), .nav > a:not(#logoutButton) { background: rgba(17,25,36,.9) !important; border-color: transparent !important; }
+    .nav-item > a:not(#logoutButton):hover, .nav-item > a:not(#logoutButton).active, .nav > a:not(#logoutButton):hover, .nav > a:not(#logoutButton).active { background: rgba(60,151,255,.12) !important; border-color: rgba(60,151,255,.3) !important; }
+    main > .page, main > .panel, main > .content, main > .content-shell, main > .card-wrap, .page, .panel, .content-shell, .card-wrap, .main-wrap { background: linear-gradient(180deg, rgba(9,18,31,.98), rgba(8,13,22,.98)) !important; border-color: rgba(60,151,255,.25) !important; box-shadow: 0 20px 60px rgba(0,0,0,.46), inset 0 1px 0 rgba(60,151,255,.04) !important; }
+    .section, .card, .panel-card, .table-panel, .table-card, .search-card, .table-wrap, .data-table-wrap { border-color: rgba(60,151,255,.18) !important; }</style>
+  <style>
+    .toolbar{display:flex;flex-wrap:wrap;gap:.5rem}
+    .icon-button{display:grid;place-items:center;width:40px;height:40px;padding:0;border:1px solid rgba(255,255,255,.08);border-radius:11px;color:#edf5ff;background:#111a27;cursor:pointer;transition:background .2s ease,border-color .2s ease,box-shadow .2s ease}
+    .icon-button svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .icon-button:first-child{border-color:#3c97ff;color:#fff;background:linear-gradient(180deg,#439dff,#2b82ef);box-shadow:0 6px 16px rgba(60,151,255,.35)}
+    .icon-button:hover{color:#fff;border-color:var(--menu-accent);background:var(--menu-accent-soft)}
+    .icon-button:first-child:hover{background:#2b82ef}
+    .icon-button:focus-visible{outline:2px solid #83bdff;outline-offset:2px}
+    @media(max-width:520px){.toolbar{width:100%}}
+  </style>
+  <link rel="stylesheet" href="table-centering.css">
+</head>
+<body>
+  <div class="layout"><aside class="sidebar">
+    <div class="brand">FISCALIA GENERAL DE<br>JUSTICIA CIUDAD DE<br>MEXICO</div>
+    <nav class="nav">
+       <div class="nav-item"><a href="dashboard.html">Mi Perfil</a></div>
+      <div class="nav-item"><a href="#" class="has-submenu">Catalogos</a><div class="submenu"><a href="marca.html">Marca</a><a href="marca-v2.html">Marca V2</a><a href="modelo.html">Modelo</a><a href="modelov2.html">Modelo V2</a><a href="codigoinventario.html">Inventario</a><a href="codigoinventariov2.html">Inventario V2</a><a href="inmueble.html">Inmueble</a><a href="inmueblev2.html">Inmueble V2</a><a href="enlace.html">Enlace</a><a href="enlacev2.html">Enlace V2</a><a href="ua.html">U.A.</a><a href="uav2.html">U.A. V2</a><a href="versionsisoperativos.html">Version Sist-Operativo</a><a href="versionsisoperativosv2.html">Version Sist-Operativo V2</a><a href="versionantivirus.html">Version Anti-Virus</a><a href="versionantivirusv2.html">Version Anti-Virus V2</a><a href="versionmsoffice.html">Version MS-Office</a><a href="versionmsofficev2.html">Version MS-Office V2</a><a href="cpuprocesador.html">CPU-Procesador</a><a href="cpuprocesadorv2.html">CPU-Procesador V2</a><a href="capacidadhd.html">Capacidad HD</a><a href="capacidadhdv2.html">Capacidad HD V2</a><a href="cantidadram.html">Cantidad RAM</a><a href="cantidadramv2.html">Cantidad RAM V2</a></div></div>
+      <div class="nav-item"><a href="#" class="has-submenu">Administracion</a><div class="submenu"><a href="altabajausuariocic.html">Alta-Baja Usuario-CIC</a><a href="cambiopasswordusuariocic.html">Cambio Password Usuario-CIC</a><a href="consultacambiopasswordusuariocic.html">Consulta Cambio Password Usuario-CIC</a></div></div>
+      <div class="nav-item"><a href="#" class="has-submenu">Movimientos SSIU</a><div class="submenu"><a href="entradadebienesaexistencias.html">Entrada de Bienes A Existencias</a><a href="entregaaua.html">Entrega A.U.A.</a><a href="recepcionssiu.html">Recepcion en SSIU</a><a href="bajadeinventario.html">Baja de Inventario</a><a href="cambioetiquetasporgarantia.html">Cambio Etiquetas por Garantia</a><a href="entradabienesdereuso.html">Entrada Bienes de Re-uso</a><a href="consultaenregarecepcionbaja.html">Consulta Entrega Recepcion Baja</a></div></div>
+      <div class="nav-item"><a href="#" class="has-submenu">Movimientos UA</a><div class="submenu"><a href="movimientosenua.html">Movimientos En U.A.</a><a href="datostecnicosdebien.html">Datos Tecnicos de Bien</a><a href="resguardodebien.html">Resguardo de Bien</a><a href="consultabienespornumeroempleado.html">Consulta Bienes por Num. Empleado</a></div></div>
+      <div class="nav-item"><a href="#" class="has-submenu">Consultas</a><div class="submenu"><a href="consultabien.html">Consulta Bien</a><a href="consultabienesporua.html">Consulta Bienes por U.A.</a><a href="consultadatostecnicosporua.html">Consulta Datos Tecnicos por U.A.</a><a href="consultapormodelototal.html">Consulta por Modelo Total</a><a href="consultapormodelomarcainventario.html">Consulta por Modelo, Marca, Inventario</a><a href="consultatotaldebienes.html">Consulta Total de Bienes</a><a href="consultadecierresua.html">Consulta de Cierre U.A.</a><a href="consultadebienesporuaporusuario.html">Consulta de Bienes por U.A. por Usuario</a><a href="consultadebienesporip.html">Consulta de Bienes por IP</a><a href="consultatotaldebienesver2.html">Consulta Total de Bienes Ver. 2</a><a href="extraerreportetotaldebienesversion2.html">Extraer reporte total de bienes Version 2</a></div></div>
+      <div class="nav-item"><a href="inicio-sesion.html" id="logoutButton">Cerrar Sesion</a></div>    </nav><div class="sidebar-footer"><button type="button">Sesion Activa</button></div></aside>
+
+      <main class="main"><div class="page">
+    <header class="header"><div><h1>Consulta por Modelo, Marca, Inventario</h1><p>Busqueda de bienes por especificaciones homologadas.</p></div><div class="toolbar" aria-label="Acciones de consulta"><button class="icon-button" type="button" data-action="search" aria-label="Buscar" title="Buscar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="5.8"></circle><path d="m15.2 15.2 4.2 4.2"></path></svg></button><button class="icon-button" type="button" data-action="new" aria-label="Nueva consulta" title="Nueva consulta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button><button class="icon-button" type="button" data-action="refresh" aria-label="Actualizar consulta" title="Actualizar consulta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5"></path><path d="M19 12a7 7 0 1 1-2-4.9L20 12"></path></svg></button><button class="icon-button" type="button" data-action="download" aria-label="Descargar resultados" title="Descargar resultados"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"></path><path d="m7 11 5 5 5-5"></path><path d="M5 20h14"></path></svg></button><button class="icon-button" type="button" data-action="copy" aria-label="Copiar resultados" title="Copiar resultados"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="1.5"></rect><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"></path></svg></button><button class="icon-button" type="button" data-action="clear" aria-label="Limpiar" title="Limpiar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12 9 6h11a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-6-6Z"></path><path d="m11 9 6 6m0-6-6 6"></path></svg></button></div></header>
+    <section class="section"><div class="section-heading"><h2 class="section-title">Filtro de Consulta por Especificacion</h2><p>Defina los rangos de inventario, marca y modelo requeridos</p></div><form id="modeloMarcaInventarioForm"><div class="form-grid"><div class="field"><label for="inventario">Inventario</label><select id="inventario"><option value="">Selecciona una opcion</option></select></div><div class="field"><label for="marca">Marca</label><select id="marca"><option value="">Selecciona una opcion</option></select></div><div class="field"><label for="modelo">Modelo</label><select id="modelo"><option value="">Selecciona una opcion</option></select></div></div><div class="actions"><button class="primary-button" type="submit">Realizar Consulta</button></div></form><p id="queryFeedback" class="query-feedback" role="status" aria-live="polite" hidden></p></section>
+    <h2 class="results-title">Relacion de Bienes</h2><section id="queryResults" class="empty-state"><span>Utilice los filtros superiores para cargar la relacion de bienes del modelo, marca e inventario correspondientes.</span></section>
+  </div></main></div>
+  <script src="database.js"></script>
+  <script src="database-sources.js"></script>
+  <script src="database-demo.js"></script>
+  <script>
+    document.querySelectorAll('.has-submenu').forEach(function(t){t.addEventListener('click',function(e){e.preventDefault();this.parentElement.classList.toggle('submenu-open');});});
+    (function () {
+      const form = document.getElementById('modeloMarcaInventarioForm');
+      const feedback = document.getElementById('queryFeedback');
+      const resultsContainer = document.getElementById('queryResults');
+      const inventorySelect = document.getElementById('inventario');
+      const brandSelect = document.getElementById('marca');
+      const modelSelect = document.getElementById('modelo');
+      const resultFields = [
+        ['inventario', 'Inventario'],
+        ['id', 'ID'],
+        ['descripcion', 'Descripción'],
+        ['marca', 'Marca'],
+        ['modelo', 'Modelo'],
+        ['serie', 'Serie'],
+        ['status', 'Estado']
+      ];
+      let currentResults = [];
+
+      function showFeedback(message, isError) {
+        feedback.hidden = false;
+        feedback.textContent = message;
+        feedback.style.color = isError ? '#ff9aa5' : 'var(--muted)';
+      }
+
+      function getInventoryRecords() {
+        const records = window.APP_DATABASE && window.APP_DATABASE.inventarios;
+        if (!Array.isArray(records)) {
+          showFeedback('No se pudieron cargar los bienes. Verifica que la base de datos esté disponible.', true);
+          return null;
+        }
+        return records;
+      }
+
+      function populateSelect(select, values) {
+        select.replaceChildren(new Option('Selecciona una opcion', ''));
+        Array.from(new Set(values.filter((value) => value !== null && value !== undefined && String(value).trim() !== '').map(String)))
+          .sort((a, b) => a.localeCompare(b, 'es', {numeric: true, sensitivity: 'base'}))
+          .forEach((value) => select.add(new Option(value, value)));
+      }
+
+      function readCriteria() {
+        return {
+          inventario: inventorySelect.value,
+          marca: brandSelect.value,
+          modelo: modelSelect.value
+        };
+      }
+
+      function renderResults(records, message) {
+        currentResults = records;
+        resultsContainer.replaceChildren();
+        showFeedback(message, false);
+        if (!records.length) {
+          resultsContainer.classList.add('empty-state');
+          resultsContainer.textContent = message;
+          return;
+        }
+
+        resultsContainer.classList.remove('empty-state');
+        const table = document.createElement('table');
+        table.className = 'results-table';
+        const head = document.createElement('thead');
+        const headerRow = document.createElement('tr');
+        const body = document.createElement('tbody');
+        resultFields.forEach(([, label]) => {
+          const cell = document.createElement('th');
+          cell.scope = 'col';
+          cell.textContent = label;
+          headerRow.appendChild(cell);
+        });
+        head.appendChild(headerRow);
+        records.forEach((record) => {
+          const row = document.createElement('tr');
+          resultFields.forEach(([key]) => {
+            const cell = document.createElement('td');
+            cell.textContent = record[key] == null ? '' : String(record[key]);
+            row.appendChild(cell);
+          });
+          body.appendChild(row);
+        });
+        table.append(head, body);
+        resultsContainer.appendChild(table);
+      }
+
+      function runQuery() {
+        const criteria = readCriteria();
+        if (!criteria.inventario && !criteria.marca && !criteria.modelo) {
+          currentResults = [];
+          showFeedback('Selecciona al menos un filtro antes de consultar.', true);
+          resultsContainer.classList.add('empty-state');
+          resultsContainer.textContent = 'Utilice los filtros superiores para cargar la relación de bienes.';
+          return;
+        }
+        const records = getInventoryRecords();
+        if (!records) return;
+        const matches = records.filter((record) =>
+          (!criteria.inventario || String(record.inventario == null ? '' : record.inventario) === criteria.inventario) &&
+          (!criteria.marca || String(record.marca == null ? '' : record.marca) === criteria.marca) &&
+          (!criteria.modelo || String(record.modelo == null ? '' : record.modelo) === criteria.modelo)
+        );
+        renderResults(matches, matches.length
+          ? 'Se encontraron ' + matches.length + ' bien(es).'
+          : 'No se encontraron bienes con los filtros seleccionados.');
+      }
+
+      function clearQuery(message) {
+        form.reset();
+        currentResults = [];
+        resultsContainer.classList.add('empty-state');
+        resultsContainer.replaceChildren();
+        const text = document.createElement('span');
+        text.textContent = 'Utilice los filtros superiores para cargar la relación de bienes del modelo, marca e inventario correspondientes.';
+        resultsContainer.appendChild(text);
+        showFeedback(message, false);
+      }
+
+      function ensureResultsForExport() {
+        if (!currentResults.length) runQuery();
+        return currentResults.length > 0;
+      }
+
+      function csvEscape(value) {
+        return '"' + String(value == null ? '' : value).replace(/"/g, '""') + '"';
+      }
+
+      async function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          try {
+            await navigator.clipboard.writeText(text);
+            return;
+          } catch (error) {
+            if (!document.execCommand) throw error;
+          }
+        }
+        const temporaryInput = document.createElement('textarea');
+        temporaryInput.value = text;
+        temporaryInput.setAttribute('readonly', '');
+        temporaryInput.style.position = 'fixed';
+        temporaryInput.style.opacity = '0';
+        document.body.appendChild(temporaryInput);
+        temporaryInput.select();
+        const copied = document.execCommand('copy');
+        temporaryInput.remove();
+        if (!copied) throw new Error('El navegador no permitió copiar los resultados.');
+      }
+
+      const records = getInventoryRecords();
+      if (records) {
+        populateSelect(inventorySelect, records.map((record) => record.inventario));
+        populateSelect(brandSelect, records.map((record) => record.marca));
+        populateSelect(modelSelect, records.map((record) => record.modelo));
+      }
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        runQuery();
+      });
+
+      document.querySelector('[data-action="search"]').addEventListener('click', runQuery);
+      document.querySelector('[data-action="new"]').addEventListener('click', function () {
+        clearQuery('Nueva consulta lista. Selecciona uno o más filtros.');
+        inventorySelect.focus();
+      });
+      document.querySelector('[data-action="refresh"]').addEventListener('click', runQuery);
+      document.querySelector('[data-action="download"]').addEventListener('click', function () {
+        if (!ensureResultsForExport()) return;
+        const rows = [
+          resultFields.map(([, label]) => csvEscape(label)).join(','),
+          ...currentResults.map((record) => resultFields.map(([key]) => csvEscape(record[key])).join(','))
+        ];
+        const file = new Blob(['\uFEFF' + rows.join('\r\n')], {type:'text/csv;charset=utf-8'});
+        const url = URL.createObjectURL(file);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'consulta-modelo-marca-inventario.csv';
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showFeedback('Resultados descargados en CSV.', false);
+      });
+      document.querySelector('[data-action="copy"]').addEventListener('click', async function () {
+        if (!ensureResultsForExport()) return;
+        const rows = [
+          resultFields.map(([, label]) => label).join('\t'),
+          ...currentResults.map((record) => resultFields.map(([key]) => record[key] == null ? '' : String(record[key])).join('\t'))
+        ];
+        try {
+          await copyText(rows.join('\n'));
+          showFeedback('Resultados copiados al portapapeles.', false);
+        } catch (error) {
+          console.error('No se pudieron copiar los resultados de la consulta.', error);
+          showFeedback('No se pudieron copiar los resultados. Revisa los permisos del navegador.', true);
+        }
+      });
+      document.querySelector('[data-action="clear"]').addEventListener('click', function () {
+        clearQuery('Filtros y resultados limpiados.');
+        inventorySelect.focus();
+      });
+    })();
+  </script>
+  <script src="toolbar.js"></script>
+</body>
+</html>

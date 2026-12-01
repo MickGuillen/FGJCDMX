@@ -1,0 +1,676 @@
+﻿:root {
+  color-scheme: dark;
+
+  --bg: #08101e;
+  --panel: #111b29;
+  --panel-alt: #131f2f;
+  --text: #e8eef7;
+  --muted: #8fa5c1;
+  --accent: #3c97ff;
+  --accent-strong: #2b7be6;
+  --danger: #ff4d6a;
+  --success: #15c26b;
+  --border: rgba(255,255,255,0.08);
+  --shadow: 0 30px 80px rgba(0,0,0,0.35);
+  --panel-2: #0f1724;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html { font-size: 16px; } html, body { margin: 0; min-height: 100%; font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; } body { font-size: 16px; }
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(
+      circle at top left,
+      rgba(60,151,255,0.16),
+      transparent 25%
+    ),
+    linear-gradient(
+      180deg,
+      #060b13 0%,
+      var(--bg) 100%
+    );
+  color: var(--text);
+}
+
+/* =========================
+   ESTRUCTURA PRINCIPAL
+========================= */
+
+.app {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  min-height: 100vh;
+}
+
+/* =========================
+   SIDEBAR
+========================= */
+
+.sidebar {
+  padding: 2rem 1.2rem;
+  background: #09121f;
+  border-right: 1px solid rgba(255,255,255,0.05);
+
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+
+  min-height: 100vh;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+
+  width: 100%;
+  padding: 1rem 0;
+
+  color: #f4f7ff;
+  font-size: 1rem;
+  font-weight: 700;
+
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.45;
+}
+
+/* =========================
+   NAVEGACION
+========================= */
+
+.nav {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.nav-item {
+  position: relative;
+}
+
+.nav-item > a,
+.nav > a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0.95rem 1rem;
+
+  border-radius: 16px;
+  border: 1px solid transparent;
+
+  text-decoration: none;
+  color: var(--text);
+
+  background: rgba(255,255,255,0.02);
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.nav-item > a:hover,
+.nav-item > a.active,
+.nav > a:hover,
+.nav > a.active {
+  background: rgba(60,151,255,0.12);
+  border-color: rgba(60,151,255,0.25);
+}
+
+.nav-item > a.has-submenu {
+  cursor: pointer;
+}
+
+.nav-item > a.has-submenu::after {
+  content: "+";
+
+  margin-left: 0.5rem;
+
+  color: var(--muted);
+  font-size: 0.8rem;
+
+  transition: transform 0.2s ease;
+}
+
+.nav-item.submenu-open > a.has-submenu::after {
+  transform: rotate(180deg);
+}
+
+/* =========================
+   SUBMENUS
+========================= */
+
+.nav-item .submenu {
+  position: absolute;
+
+  top: calc(100% + 0.35rem);
+  left: 0;
+
+  width: max-content;
+  min-width: 260px;
+  max-width: 340px;
+
+  max-height: 360px;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  padding: 0.35rem 0;
+
+  background: rgba(9,18,31,0.98);
+
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 18px;
+
+  box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+
+  opacity: 0;
+  visibility: hidden;
+
+  transform: translateY(-8px);
+
+  transition:
+    opacity 0.18s ease,
+    transform 0.18s ease,
+    visibility 0.18s;
+
+  z-index: 100;
+}
+
+/* Hide native scrollbar visually while keeping scrolling functional */
+.nav-item .submenu { -ms-overflow-style: none; scrollbar-width: none; }
+.nav-item .submenu::-webkit-scrollbar { width: 0; height: 0; }
+
+.nav-item:hover .submenu,
+.nav-item.submenu-open > .submenu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.nav-item .submenu a {
+  display: block;
+
+  padding: 0.72rem 1rem;
+
+  color: var(--text);
+
+  text-decoration: none;
+
+  font-size: 0.95rem;
+
+  white-space: nowrap;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.nav-item .submenu a:not(:last-child) {
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.nav-item .submenu a:hover {
+  background: rgba(60,151,255,0.1);
+}
+
+.nav-item .submenu a.active {
+  background: rgba(60,151,255,0.18);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* =========================
+   CERRAR SESION
+========================= */
+
+#logoutButton {
+  color: #ffb8c4;
+}
+
+#logoutButton:hover {
+  color: var(--danger);
+  background: rgba(255,77,106,0.14);
+  border-color: rgba(255,77,106,0.25);
+}
+
+/* =========================
+   BOTON SESION ACTIVA
+========================= */
+
+.sidebar-footer {
+  margin-top: auto;
+
+  padding-top: 1rem;
+
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+
+.sidebar-footer button {
+  width: 100%;
+
+  padding: 0.95rem 1rem;
+
+  border: 1px solid rgba(92,222,146,0.5);
+  border-radius: 16px;
+
+  background: rgba(92,222,146,0.16);
+
+  color: #d9fff0;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  box-shadow: 0 10px 30px rgba(92,222,146,0.15);
+
+  transition:
+    background 0.2s ease,
+    transform 0.15s ease;
+}
+
+.sidebar-footer button:hover {
+  background: rgba(92,222,146,0.24);
+  transform: translateY(-1px);
+}
+
+/* =========================
+   CONTENIDO
+========================= */
+
+.main {
+  min-width: 0;
+
+  padding: 2rem;
+
+  display: grid;
+  gap: 1.75rem;
+
+  align-content: start;
+}
+
+/* =========================
+   TARJETAS
+========================= */
+
+.card {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255,255,255,0.03),
+      rgba(255,255,255,0.01)
+    );
+
+  border: 1px solid var(--border);
+  border-radius: 18px;
+
+  overflow: hidden;
+
+  box-shadow: var(--shadow);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 1rem;
+
+  padding: 1.4rem 1.6rem;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(60,151,255,0.08),
+      transparent
+    );
+
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+
+.header h1,
+.card > h1 {
+  margin: 0;
+
+  font-size: 1.25rem;
+  color: var(--text);
+}
+
+.card > h1 {
+  padding: 1.4rem 1.6rem 0;
+}
+
+.card > p {
+  padding: 0 1.6rem;
+}
+
+/* =========================
+   FORMULARIOS
+========================= */
+
+.form-row {
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 1rem;
+
+  margin-bottom: 1rem;
+}
+
+.card form {
+  padding: 1.5rem 1.6rem;
+}
+
+input,
+select,
+button {
+  font-family: inherit;
+}
+
+input,
+select {
+  width: 100%;
+
+  padding: 0.85rem 1rem;
+
+  background: #0d1724;
+
+  border: 1px solid rgba(255,255,255,0.08);
+
+  border-radius: 12px;
+
+  color: var(--text);
+
+  outline: none;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+input::placeholder {
+  color: #7f95b0;
+}
+
+input:focus,
+select:focus {
+  border-color: rgba(60,151,255,0.75);
+
+  box-shadow:
+    0 0 0 4px rgba(60,151,255,0.12);
+}
+
+select option {
+  background: #111b29;
+  color: var(--text);
+}
+
+/* =========================
+   BOTONES
+========================= */
+
+button {
+  cursor: pointer;
+}
+
+.btn {
+  padding: 0.75rem 1rem;
+
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+
+  background: rgba(255,255,255,0.03);
+
+  color: var(--text);
+
+  transition:
+    background 0.2s ease,
+    transform 0.15s ease;
+}
+
+.btn:hover {
+  background: rgba(60,151,255,0.12);
+  transform: translateY(-1px);
+}
+
+.btn-primary {
+  padding: 0.75rem 1rem;
+
+  border: 1px solid rgba(60,151,255,0.35);
+  border-radius: 12px;
+
+  background:
+    linear-gradient(
+      135deg,
+      var(--accent),
+      var(--accent-strong)
+    );
+
+  color: white;
+
+  font-weight: 600;
+
+  transition:
+    transform 0.15s ease,
+    filter 0.2s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+
+/* =========================
+   TOOLBARS
+========================= */
+
+.toolbar,
+.controls {
+  display: flex;
+
+  gap: 0.6rem;
+
+  align-items: center;
+}
+
+.controls {
+  padding: 1rem 1.6rem;
+
+  border-top: 1px solid rgba(255,255,255,0.03);
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+
+  background: var(--panel-2);
+}
+
+/* =========================
+   TABLAS
+========================= */
+
+.table {
+  width: calc(100% - 3.2rem);
+
+  margin: 1.5rem 1.6rem;
+
+  border-collapse: collapse;
+
+  min-width: 800px;
+}
+
+.table thead th,
+.big-table thead th {
+  padding: 0.9rem 1rem;
+
+  background: #0e294a;
+
+  color: #cfe6ff;
+
+  text-align: left;
+
+  font-size: 0.85rem;
+
+  font-weight: 700;
+
+  position: sticky;
+  top: 0;
+}
+
+.table tbody td,
+.big-table tbody td {
+  padding: 0.9rem 1rem;
+
+  color: var(--text);
+
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+
+.table tbody tr:nth-child(odd) td,
+.big-table tbody tr:nth-child(odd) td {
+  background: rgba(255,255,255,0.015);
+}
+
+.table tbody tr:hover td,
+.big-table tbody tr:hover td {
+  background: rgba(60,151,255,0.06);
+}
+
+.big-table {
+  width: calc(100% - 3.2rem);
+
+  margin: 1.5rem 1.6rem;
+
+  border-collapse: collapse;
+
+  min-width: 900px;
+}
+
+/* =========================
+   MENSAJES SIN DATOS
+========================= */
+
+.no-data {
+  padding: 2rem !important;
+
+  text-align: center;
+
+  color: var(--muted) !important;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+  margin: 0 1.6rem 1.5rem;
+
+  color: var(--muted);
+
+  font-size: 0.85rem;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 960px) {
+
+  .app {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    min-height: auto;
+
+    padding: 1rem;
+
+    flex-direction: column;
+
+    gap: 1rem;
+  }
+
+  .brand {
+    padding: 0.5rem 0;
+  }
+
+  .nav {
+    width: 100%;
+  }
+
+  .nav-item {
+    width: 100%;
+  }
+
+  .nav-item .submenu {
+    position: static;
+
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+
+    max-height: 0;
+
+    margin-top: 0.25rem;
+
+    box-shadow: none;
+
+    border-radius: 16px;
+
+    transform: none;
+
+    opacity: 0;
+    visibility: hidden;
+
+    overflow: hidden;
+
+    transition:
+      max-height 0.25s ease,
+      opacity 0.2s ease,
+      visibility 0.2s ease;
+  }
+
+  .nav-item:hover .submenu {
+    opacity: 0;
+    visibility: hidden;
+    max-height: 0;
+  }
+
+  .nav-item.submenu-open .submenu {
+    opacity: 1;
+    visibility: visible;
+
+    max-height: 450px;
+  }
+
+  .main {
+    padding: 1rem;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .toolbar,
+  .controls {
+    flex-wrap: wrap;
+  }
+
+  .table,
+  .big-table {
+    width: calc(100% - 2rem);
+
+    margin-left: 1rem;
+    margin-right: 1rem;
+  }
+}

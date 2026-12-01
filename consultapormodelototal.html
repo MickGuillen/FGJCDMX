@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Consulta por Modelo Total</title>
+  <style>
+    :root{color-scheme:dark;--bg:#08080c;--field:#181622;--text:#f5f3f8;--muted:#928d9f;--label:#a6a1b1;--border:rgba(255,255,255,.1);--accent:#3c97ff;--accent-soft:rgba(60,151,255,.14);--menu-accent:#3c97ff;--menu-accent-soft:rgba(60,151,255,.14);--green:#36d399}
+    *{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Inter,"Segoe UI",Arial,sans-serif}body{min-height:100vh;color:var(--text);background:radial-gradient(circle at 82% 4%,rgba(60,151,255,.18),transparent 18%),radial-gradient(circle at 0 42%,rgba(60,151,255,.08),transparent 20%),linear-gradient(180deg,#07070a 0%,var(--bg) 100%)}
+    .layout{display:grid;grid-template-columns:260px 1fr;min-height:100vh}.sidebar{padding:1.2rem 1.1rem 1rem;background:#0b0a10;border-right:1px solid rgba(255,255,255,.06);display:flex;flex-direction:column;gap:1rem}.brand{padding:.5rem 0;color:#f5f3f8;text-align:center;font-size:.78rem;font-weight:800;letter-spacing:.1em;line-height:1.2}.nav{display:grid;gap:.45rem}.nav-item{position:relative}.nav-item>a{display:flex;align-items:center;justify-content:space-between;min-height:52px;padding:.75rem 1rem;border:1px solid transparent;border-radius:16px;color:var(--text);background:rgba(17,25,36,.72);text-decoration:none;font-size:.95rem;font-weight:500}.nav-item>a:hover,.nav-item>a.active{border-color:rgba(60,151,255,.45);background:var(--menu-accent-soft)}.nav-item>a.has-submenu::after{content:"+";color:var(--muted);font-size:.8rem}.submenu{position:absolute;top:calc(100% + .3rem);left:0;z-index:20;width:max-content;min-width:260px;max-width:340px;max-height:360px;overflow-y:auto;padding:.35rem 0;border:1px solid var(--border);border-radius:14px;background:#121019;box-shadow:0 20px 50px rgba(0,0,0,.45);opacity:0;visibility:hidden;transform:translateY(-6px);transition:.18s ease}.nav-item:hover .submenu,.nav-item.submenu-open .submenu{opacity:1;visibility:visible;transform:translateY(0)}.submenu a{display:block;padding:.65rem .9rem;color:var(--text);text-decoration:none;font-size:.78rem;white-space:nowrap}.submenu a:hover,.submenu a.active{background:var(--menu-accent-soft);border-color:rgba(60,151,255,.35)}
+    #logoutButton{color:#ff7d8d;background:rgba(255,90,106,.06);border-color:rgba(255,90,106,.35);font-weight:700}#logoutButton:hover{color:#ff5a6a;background:rgba(255,90,106,.12);border-color:rgba(255,90,106,.55)}.sidebar-footer{margin-top:auto;padding-top:1rem;border-top:1px solid rgba(255,255,255,.08)}.sidebar-footer button{width:100%;min-height:46px;padding:.7rem;border:1px solid rgba(34,197,94,.75);border-radius:16px;color:#eafff0;background:rgba(16,185,129,.12);font-weight:700;cursor:pointer}
+    .main{min-width:0;padding:0}.page{width:100%;min-height:100vh;margin:0;padding:1.2rem;background:linear-gradient(180deg,rgba(9,9,13,.98),rgba(11,10,15,.98));border:1px solid var(--border);border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.025)}.header{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:1rem}.header h1{margin:0;font-size:clamp(1.45rem,2.2vw,2rem);letter-spacing:-.025em}.header p{margin:.3rem 0 0;color:var(--muted);font-size:.85rem}.toolbar{display:flex;gap:.5rem;flex-wrap:wrap}.icon-button{display:grid;place-items:center;width:40px;height:40px;padding:0;border:1px solid rgba(255,255,255,.1);border-radius:11px;color:#edf6ff;background:#111a27;cursor:pointer;transition:all .18s ease}.icon-button svg{display:block;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.icon-button:hover,.icon-button.primary{color:#fff;border-color:var(--menu-accent);background:linear-gradient(180deg,#4fa2ff,#2d82e8);box-shadow:0 6px 16px rgba(52,127,255,.22)}
+    .section{min-width:0;padding:1.6rem 1.7rem;border:1px solid var(--border);border-radius:15px;background:linear-gradient(180deg,rgba(15,14,20,.96),rgba(11,10,15,.96));margin-bottom:1rem}.section-heading{padding-bottom:1.2rem;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:1.5rem}.section-title{margin:0;color:var(--text);font-size:1.05rem;font-weight:800}.section-heading p{margin:.35rem 0 0;color:var(--muted);font-size:.75rem}.form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem 1.1rem}.field{min-width:0;display:flex;flex-direction:column;gap:.45rem}.field.span-3{grid-column:1/-1}label{color:var(--label);font-size:.7rem;text-transform:uppercase}input,select{width:100%;min-height:44px;padding:.65rem .8rem;border:1px solid rgba(255,255,255,.1);border-radius:10px;outline:none;color:var(--text);background:var(--field);font:inherit;font-size:.78rem}input:focus,select:focus{border-color:rgba(60,151,255,.75);box-shadow:0 0 0 2px rgba(60,151,255,.1)}select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#918c9d 50%),linear-gradient(135deg,#918c9d 50%,transparent 50%);background-position:calc(100% - 15px) 18px,calc(100% - 11px) 18px;background-size:5px 5px;background-repeat:no-repeat}.actions{display:flex;justify-content:flex-end;margin-top:1.5rem}.primary-button{min-width:220px;min-height:44px;padding:.65rem 1rem;border:1px solid var(--menu-accent);border-radius:10px;color:#fff;background:linear-gradient(180deg,rgba(60,151,255,.16),rgba(60,151,255,.05));font-size:.78rem;font-weight:700;cursor:pointer}.primary-button:hover{background:var(--menu-accent)}
+    @media(max-width:800px){.layout{grid-template-columns:1fr}.sidebar{min-height:auto}.main{padding:.75rem}.form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.header{flex-direction:column}.form-grid{grid-template-columns:1fr}.field.span-3{grid-column:auto}.section{padding:1.1rem}.actions{justify-content:stretch}.primary-button{width:100%}}
+  
+    /* Fondo azul uniforme de la interfaz */
+    body { background: radial-gradient(circle at 82% 4%, rgba(60,151,255,.18), transparent 18%), radial-gradient(circle at 0 42%, rgba(60,151,255,.08), transparent 20%), linear-gradient(180deg, #07070a 0%, #08080c 100%) !important; }
+    /* Estilo visual azul uniforme */
+    body { background: #060b13 !important; }
+    .layout, .app { background: #060b13 !important; }
+    .sidebar, .app > .sidebar { background: #09121f !important; border-right-color: rgba(60,151,255,.12) !important; }
+    main, .main, .main-wrap, .content, .content-layout { background: transparent !important; }
+    .nav-item > a:not(#logoutButton), .nav > a:not(#logoutButton) { background: rgba(17,25,36,.9) !important; border-color: transparent !important; }
+    .nav-item > a:not(#logoutButton):hover, .nav-item > a:not(#logoutButton).active, .nav > a:not(#logoutButton):hover, .nav > a:not(#logoutButton).active { background: rgba(60,151,255,.12) !important; border-color: rgba(60,151,255,.3) !important; }
+    main > .page, main > .panel, main > .content, main > .content-shell, main > .card-wrap, .page, .panel, .content-shell, .card-wrap, .main-wrap { background: linear-gradient(180deg, rgba(9,18,31,.98), rgba(8,13,22,.98)) !important; border-color: rgba(60,151,255,.25) !important; box-shadow: 0 20px 60px rgba(0,0,0,.46), inset 0 1px 0 rgba(60,151,255,.04) !important; }
+    .section, .card, .panel-card, .table-panel, .table-card, .search-card, .table-wrap, .data-table-wrap { border-color: rgba(60,151,255,.18) !important; }
+    #reportSection.report-section { margin-top:1.2rem; padding:1.3rem; border:1px solid rgba(255,255,255,.1) !important; border-radius:14px; background:linear-gradient(180deg,#0d0e13,#090a0f); box-shadow:0 18px 40px rgba(0,0,0,.28); }
+    #reportSection .report-heading { margin:0 0 1rem; padding-bottom:1rem; border-bottom:1px solid rgba(255,255,255,.1); }
+    .report-table-scroll { max-height:65vh; overflow:auto; border:1px solid rgba(255,255,255,.09) !important; border-radius:10px; background:#08090d; scrollbar-color:#34445b #0b0d12; }
+    .report-table-scroll:focus-visible { outline:2px solid rgba(60,151,255,.75); outline-offset:2px; }
+    #reportTable { width:100%; min-width:900px; border-collapse:separate; border-spacing:0; color:#f5f3f8; font-size:.78rem; }
+    #reportTable th { position:sticky; top:0; z-index:1; padding:.9rem .8rem; border-bottom:1px solid rgba(255,255,255,.13); color:#f5f3f8; background:#11131a; font-size:.72rem; font-weight:800; white-space:nowrap; }
+    #reportTable td { padding:.85rem .8rem; border-bottom:1px solid rgba(255,255,255,.07); color:#e7e7ec; line-height:1.45; text-align:center; vertical-align:middle; }
+    #reportTable tbody tr:nth-child(even) { background:rgba(255,255,255,.025); }
+    #reportTable tbody tr:hover { background:rgba(60,151,255,.08); }
+    #reportTable th:nth-child(1), #reportTable td:nth-child(1) { min-width:230px; }
+    #reportTable th:nth-child(2), #reportTable td:nth-child(2) { min-width:170px; }
+    #reportTable th:nth-child(3), #reportTable td:nth-child(3) { min-width:145px; }
+    #reportTable th:nth-child(4), #reportTable td:nth-child(4) { min-width:175px; }
+    #reportTable th:nth-child(5), #reportTable td:nth-child(5) { min-width:150px; }
+    #reportTable th:nth-child(6), #reportTable td:nth-child(6) { min-width:105px; }
+    #reportTable td:nth-child(4), #reportTable td:nth-child(5) { white-space:nowrap; font-variant-numeric:tabular-nums; }
+    .status-badge { display:inline-flex; align-items:center; gap:.4rem; padding:.32rem .62rem; border:1px solid transparent; border-radius:999px; font-size:.68rem; font-weight:800; white-space:nowrap; }
+    .status-badge::before { width:6px; height:6px; border-radius:50%; background:currentColor; content:""; }
+    .status-active { border-color:rgba(52,211,153,.22); color:#63dfaf; background:rgba(16,185,129,.1); }
+    .status-inactive { border-color:rgba(255,107,114,.25); color:#ff858b; background:rgba(239,68,68,.1); }
+    #reportTable td.report-empty { padding:2rem; color:var(--muted); text-align:center !important; }
+    @media(max-width:520px) { #reportSection.report-section { padding:1rem; } .report-table-scroll { max-height:60vh; } }
+  </style>
+  <link rel="stylesheet" href="table-centering.css">
+</head>
+<body>
+  <div class="layout"><aside class="sidebar">
+    <div class="brand">FISCALIA GENERAL DE<br>JUSTICIA CIUDAD DE<br>MEXICO</div>
+    <nav class="nav">
+         <div class="nav-item"><a href="dashboard.html">Mi Perfil</a></div>
+      <div class="nav-item"><a href="#" class="has-submenu">Catalogos</a><div class="submenu"><a href="marca.html">Marca</a><a href="marca-v2.html">Marca V2</a><a href="modelo.html">Modelo</a><a href="modelov2.html">Modelo V2</a><a href="codigoinventario.html">Inventario</a><a href="codigoinventariov2.html">Inventario V2</a><a href="inmueble.html">Inmueble</a><a href="inmueblev2.html">Inmueble V2</a><a href="enlace.html">Enlace</a><a href="enlacev2.html">Enlace V2</a><a href="ua.html">U.A.</a><a href="uav2.html">U.A. V2</a><a href="versionsisoperativos.html">Version Sist-Operativo</a><a href="versionsisoperativosv2.html">Version Sist-Operativo V2</a><a href="versionantivirus.html">Version Anti-Virus</a><a href="versionantivirusv2.html">Version Anti-Virus V2</a><a href="versionmsoffice.html">Version MS-Office</a><a href="versionmsofficev2.html">Version MS-Office V2</a><a href="cpuprocesador.html">CPU-Procesador</a><a href="cpuprocesadorv2.html">CPU-Procesador V2</a><a href="capacidadhd.html">Capacidad HD</a><a href="capacidadhdv2.html">Capacidad HD V2</a><a href="cantidadram.html">Cantidad RAM</a><a href="cantidadramv2.html">Cantidad RAM V2</a></div></div>
+      <div class="nav-item"><a href="#" class="has-submenu">Administracion</a><div class="submenu"><a href="altabajausuariocic.html">Alta-Baja Usuario-CIC</a><a href="cambiopasswordusuariocic.html">Cambio Password Usuario-CIC</a><a href="consultacambiopasswordusuariocic.html">Consulta Cambio Password Usuario-CIC</a></div></div>
+      <div class="nav-item"><a href="#" class="has-submenu">Movimientos SSIU</a><div class="submenu"><a href="entradadebienesaexistencias.html">Entrada de Bienes A Existencias</a><a href="entregaaua.html">Entrega A.U.A.</a><a href="recepcionssiu.html">Recepcion en SSIU</a><a href="bajadeinventario.html">Baja de Inventario</a><a href="cambioetiquetasporgarantia.html">Cambio Etiquetas por Garantia</a><a href="entradabienesdereuso.html">Entrada Bienes de Re-uso</a><a href="consultaenregarecepcionbaja.html">Consulta Entrega Recepcion Baja</a></div></div>
+      <div class="nav-item"><a href="#" class="has-submenu">Movimientos UA</a><div class="submenu"><a href="movimientosenua.html">Movimientos En U.A.</a><a href="datostecnicosdebien.html">Datos Tecnicos de Bien</a><a href="resguardodebien.html">Resguardo de Bien</a><a href="consultabienespornumeroempleado.html">Consulta Bienes por Num. Empleado</a></div></div>
+      <div class="nav-item"><a href="#" class="has-submenu">Consultas</a><div class="submenu"><a href="consultabien.html">Consulta Bien</a><a href="consultabienesporua.html">Consulta Bienes por U.A.</a><a href="consultadatostecnicosporua.html">Consulta Datos Tecnicos por U.A.</a><a href="consultapormodelototal.html">Consulta por Modelo Total</a><a href="consultapormodelomarcainventario.html">Consulta por Modelo, Marca, Inventario</a><a href="consultatotaldebienes.html">Consulta Total de Bienes</a><a href="consultadecierresua.html">Consulta de Cierre U.A.</a><a href="consultadebienesporuaporusuario.html">Consulta de Bienes por U.A. por Usuario</a><a href="consultadebienesporip.html">Consulta de Bienes por IP</a><a href="consultatotaldebienesver2.html">Consulta Total de Bienes Ver. 2</a><a href="extraerreportetotaldebienesversion2.html">Extraer reporte total de bienes Version 2</a></div></div>
+      <div class="nav-item"><a href="inicio-sesion.html" id="logoutButton">Cerrar Sesion</a></div>    </nav><div class="sidebar-footer"><button type="button">Sesion Activa</button></div></aside>
+
+      <main class="main"><div class="page">
+    <header class="header"><div><h1>Consulta por Modelo Total</h1><p>Busqueda masiva de bienes homologados por tipo de bien y multiples modelos.</p></div><div class="toolbar" aria-label="Herramientas">
+      <button class="icon-button primary" type="button" data-action="search" aria-label="Buscar" title="Buscar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="5.8"></circle><path d="m15.2 15.2 4.2 4.2"></path></svg></button>
+      <button class="icon-button" type="button" data-action="new" aria-label="Nuevo" title="Nuevo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
+      <button class="icon-button" type="button" data-action="refresh" aria-label="Actualizar" title="Actualizar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5"></path><path d="M19 12a7 7 0 1 1-2-4.9L20 12"></path></svg></button>
+      <button class="icon-button" type="button" data-action="download" aria-label="Descargar" title="Descargar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"></path><path d="m7 11 5 5 5-5"></path><path d="M5 20h14"></path></svg></button>
+      <button class="icon-button" type="button" data-action="copy" aria-label="Copiar" title="Copiar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="1.5"></rect><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"></path></svg></button>
+      <button class="icon-button" type="button" data-action="clear" aria-label="Limpiar" title="Limpiar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12 9 6h11a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-6-6Z"></path><path d="m11 9 6 6m0-6-6 6"></path></svg></button>
+    </div></header>
+    <form id="modeloTotalForm">
+      <section class="section"><div class="section-heading"><h2 class="section-title">Tipo de Bien Uno</h2><p>Defina el tipo principal y configure la matriz de modelos homologados</p></div><div class="form-grid"><div class="field span-3"><label for="tipoBienUno">Tipo de Bien</label><select id="tipoBienUno"><option>Selecciona una opcion</option></select></div><div class="field span-3"><label>Seleccionar Modelos</label></div><div class="field"><select><option>Selecciona una opcion</option></select></div><div class="field"><select><option>-Selecciona una opcion</option></select></div><div class="field"><select><option>Selecciona una opcion</option></select></div><div class="field"><select><option>Selecciona una opcion</option></select></div><div class="field"><select><option>Selecciona una opcion</option></select></div><div class="field"><select><option>Selecciona una opcion</option></select></div><div class="field"><select><option>Selecciona una opcion</option></select></div><div class="field"><select><option>Selecciona una opcion</option></select></div><div class="field"><select><option>Selecciona una opcion</option></select></div><div class="field"><select><option>Selecciona una opcion</option></select></div><div class="field"><select><option>Selecciona una opcion</option></select></div><div class="field"><select><option>Selecciona una opcion</option></select></div></div></section>
+      <section class="section"><div class="section-heading"><h2 class="section-title">Tipo de Bien Dos</h2><p>Defina el tipo secundario y configure su correspondiente matriz de modelos</p></div><div class="form-grid"><div class="field span-3"><label for="tipoBienDos">Tipo de Bien</label><select id="tipoBienDos"><option>Selecciona una opcion</option></select></div><div class="field span-3"><label>Seleccionar Modelos</label></div><div class="field"><select><option>Selecciona una opcion</option></select></div><div class="field"><select><option>Selecciona una opcion</option></select></div><div class="field"><select><option>Selecciona una opcion</option></select></div><div class="field"><select><option>Selecciona una opcion</option></select></div><div class="field"><select><option>Selecciona una opcion</option></select></div><div class="field"><select><option>Selecciona una opcion</option></select></div><div class="field"><select><option>Selecciona una opcion</option></select></div><div class="field"><select><option>Selecciona una opcion</option></select></div><div class="field"><select><option>Selecciona una opcion</option></select></div><div class="field"><select><option>Selecciona una opcion</option></select></div><div class="field"><select><option>Selecciona una opcion</option></select></div><div class="field"><select><option>Selecciona una opcion</option></select></div></div><div class="actions"><button class="primary-button" type="submit">Generar Reporte Tecnico</button></div></section>
+    </form>
+    <p id="actionMessage" role="status" aria-live="polite" hidden></p>
+    <section id="reportSection" class="section report-section" aria-live="polite" hidden>
+      <div class="section-heading report-heading"><h2 class="section-title">Resultados del Reporte</h2></div>
+      <div class="report-table-scroll" tabindex="0" aria-label="Resultados; desplácese horizontalmente para ver todas las columnas">
+        <table id="reportTable" class="report-table">
+          <thead><tr><th scope="col">Tipo de Bien</th><th scope="col">Modelo</th><th scope="col">Marca</th><th scope="col">Núm. Inventario</th><th scope="col">Núm. Serie</th><th scope="col">Status</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </div></main></div>
+  <script src="database.js"></script>
+  <script src="database-sources.js"></script>
+  <script src="database-demo.js"></script>
+  <script>
+    document.querySelectorAll('.has-submenu').forEach(function(toggle) {
+      toggle.addEventListener('click', function(event) {
+        event.preventDefault();
+        this.parentElement.classList.toggle('submenu-open');
+      });
+    });
+    var database = window.APP_DATABASE || {};
+    var inventories = Array.isArray(database.inventarios) ? database.inventarios : [];
+    var form = document.getElementById('modeloTotalForm');
+    var sections = Array.from(form.querySelectorAll('.section'));
+    var message = document.getElementById('actionMessage');
+    var reportSection = document.getElementById('reportSection');
+    var reportBody = document.querySelector('#reportTable tbody');
+    var lastResults = [];
+    var typeControls = sections.map(function(section) {
+      return section.querySelector('select');
+    });
+    var modelControls = sections.map(function(section) {
+      return Array.from(section.querySelectorAll('.form-grid .field:not(.span-3) select'));
+    });
+    function setMessage(text, isError) {
+      message.textContent = text;
+      message.style.color = isError ? '#ff9aaa' : 'var(--muted)';
+      message.hidden = false;
+    }
+    function uniqueSorted(values) {
+      return Array.from(new Set(values.filter(Boolean))).sort(function(a, b) {
+        return a.localeCompare(b, 'es');
+      });
+    }
+    function fillOptions(select, values, placeholder) {
+      var currentValue = select.value;
+      select.innerHTML = '';
+      var emptyOption = document.createElement('option');
+      emptyOption.value = '';
+      emptyOption.textContent = placeholder;
+      select.appendChild(emptyOption);
+      values.forEach(function(value) {
+        var option = document.createElement('option');
+        option.value = value;
+        option.textContent = value;
+        select.appendChild(option);
+      });
+      if (values.indexOf(currentValue) !== -1) select.value = currentValue;
+    }
+    var types = uniqueSorted(inventories.map(function(item) { return item.descripcion; }));
+    typeControls.forEach(function(select, index) {
+      fillOptions(select, types, 'Selecciona una opcion');
+      select.addEventListener('change', function() {
+        var models = uniqueSorted(inventories.filter(function(item) {
+          return item.descripcion === select.value;
+        }).map(function(item) { return item.modelo; }));
+        modelControls[index].forEach(function(modelSelect, modelIndex) {
+          fillOptions(modelSelect, models, modelIndex === 1 ? '-Selecciona una opcion' : 'Selecciona una opcion');
+        });
+      });
+    });
+    function getConfiguration() {
+      return sections.map(function(section, index) {
+        return {
+          type: typeControls[index].value,
+          models: modelControls[index].map(function(select) { return select.value; })
+        };
+      });
+    }
+    function renderReport() {
+      var selectedGroups = getConfiguration().filter(function(group) { return group.type; });
+      if (!selectedGroups.length) {
+        lastResults = [];
+        setMessage('Selecciona al menos un tipo de bien para generar el reporte.', true);
+        return false;
+      }
+      lastResults = inventories.filter(function(item) {
+        return selectedGroups.some(function(group) {
+          var chosenModels = group.models.filter(Boolean);
+          return item.descripcion === group.type && (!chosenModels.length || chosenModels.indexOf(item.modelo) !== -1);
+        });
+      });
+      reportBody.replaceChildren();
+      if (!lastResults.length) {
+        var emptyRow = document.createElement('tr');
+        var emptyCell = document.createElement('td');
+        emptyCell.className = 'report-empty';
+        emptyCell.colSpan = 6;
+        emptyCell.textContent = 'No se encontraron bienes con los tipos y modelos seleccionados.';
+        emptyRow.appendChild(emptyCell);
+        reportBody.appendChild(emptyRow);
+      }
+      lastResults.forEach(function(item) {
+        var row = document.createElement('tr');
+        var status = item.status ? 'ACTIVO' : 'INACTIVO';
+        [item.descripcion, item.modelo, item.marca, item.inventario, item.serie, status].forEach(function(value, index) {
+          var cell = document.createElement('td');
+          if (index === 5) {
+            var badge = document.createElement('span');
+            badge.className = 'status-badge ' + (status === 'ACTIVO' ? 'status-active' : 'status-inactive');
+            badge.textContent = status;
+            cell.appendChild(badge);
+          } else {
+            cell.textContent = value == null ? '' : String(value);
+          }
+          row.appendChild(cell);
+        });
+        reportBody.appendChild(row);
+      });
+      reportSection.hidden = false;
+      setMessage(lastResults.length
+        ? lastResults.length + ' bienes encontrados en el catálogo disponible.'
+        : 'No se encontraron bienes con los tipos y modelos seleccionados.', !lastResults.length);
+      return lastResults.length > 0;
+    }
+    function csvForResults() {
+      if (!lastResults.length) {
+        setMessage('Genera primero un reporte con resultados para descargar o copiar.', true);
+        return '';
+      }
+      var headers = ['Tipo de Bien', 'Modelo', 'Marca', 'Núm. Inventario', 'Núm. Serie', 'Status'];
+      return '\uFEFF' + [headers].concat(lastResults.map(function(item) {
+        return [item.descripcion, item.modelo, item.marca, item.inventario, item.serie, item.status ? 'ACTIVO' : 'INACTIVO'];
+      })).map(function(row) {
+        return row.map(function(value) { return '"' + String(value == null ? '' : value).replace(/"/g, '""') + '"'; }).join(',');
+      }).join('\r\n');
+    }
+    function clearReport() {
+      reportBody.replaceChildren();
+      reportSection.hidden = true;
+      lastResults = [];
+    }
+    function clearForm() {
+      typeControls.forEach(function(select, index) {
+        select.value = '';
+        select.dispatchEvent(new Event('change'));
+        modelControls[index].forEach(function(modelSelect) { modelSelect.value = ''; });
+      });
+      clearReport();
+      message.hidden = true;
+    }
+    document.querySelector('[data-action="search"]').addEventListener('click', renderReport);
+    document.querySelector('[data-action="new"]').addEventListener('click', function() {
+      clearForm();
+      setMessage('Filtros listos para una nueva consulta.', false);
+      typeControls[0].focus();
+    });
+    document.querySelector('[data-action="refresh"]').addEventListener('click', renderReport);
+    document.querySelector('[data-action="download"]').addEventListener('click', function() {
+      var csv = csvForResults();
+      if (!csv) return;
+      var url = URL.createObjectURL(new Blob([csv], {type: 'text/csv;charset=utf-8'}));
+      var link = document.createElement('a');
+      link.href = url;
+      link.download = 'consulta_por_modelo_total.csv';
+      link.click();
+      window.setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
+      setMessage('Reporte descargado en formato CSV compatible con Excel.', false);
+    });
+    document.querySelector('[data-action="copy"]').addEventListener('click', function() {
+      var csv = csvForResults();
+      if (!csv) return;
+      var text = csv.replace(/^\uFEFF/, '');
+      function fallbackCopy() {
+        var temporaryField = document.createElement('textarea');
+        temporaryField.value = text;
+        temporaryField.setAttribute('readonly', '');
+        temporaryField.style.position = 'fixed';
+        temporaryField.style.opacity = '0';
+        document.body.appendChild(temporaryField);
+        temporaryField.select();
+        var copied = false;
+        try { copied = document.execCommand('copy'); }
+        catch (error) { console.error('No se pudo copiar el reporte.', error); }
+        temporaryField.remove();
+        return copied;
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function() {
+          setMessage('Resultados copiados al portapapeles.', false);
+        }).catch(function(error) {
+          if (fallbackCopy()) setMessage('Resultados copiados al portapapeles.', false);
+          else {
+            console.error('No se pudo copiar el reporte.', error);
+            setMessage('El navegador no permitió copiar los resultados.', true);
+          }
+        });
+      } else if (fallbackCopy()) setMessage('Resultados copiados al portapapeles.', false);
+      else setMessage('El navegador no permitió copiar los resultados.', true);
+    });
+    document.querySelector('[data-action="clear"]').addEventListener('click', function() {
+      clearForm();
+      setMessage('Filtros y resultados limpiados.', false);
+    });
+    form.addEventListener('submit', function(event) {
+      event.preventDefault();
+      renderReport();
+    });
+  </script>
+  <script src="toolbar.js"></script>
+</body>
+</html>

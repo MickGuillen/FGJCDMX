@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Consulta de Bienes Total</title>
+  <style>
+    :root{color-scheme:dark;--bg:#08080c;--field:#181622;--text:#f5f3f8;--muted:#928d9f;--label:#a6a1b1;--border:rgba(60,151,255,.2);--menu-accent:#3c97ff;--menu-accent-soft:rgba(60,151,255,.14)}
+    *{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Inter,"Segoe UI",Arial,sans-serif}body{min-height:100vh;color:var(--text);background:#060b13}
+    .layout{display:grid;grid-template-columns:260px 1fr;min-height:100vh}.sidebar{padding:1.2rem 1.1rem 1rem;background:#09121f;border-right:1px solid rgba(60,151,255,.12);display:flex;flex-direction:column;gap:1rem}.brand{padding:.5rem 0;color:#f5f3f8;text-align:center;font-size:.78rem;font-weight:800;letter-spacing:.1em;line-height:1.2}.nav{display:grid;gap:.45rem}.nav-item{position:relative}.nav-item>a{display:flex;align-items:center;justify-content:space-between;min-height:52px;padding:.75rem 1rem;border:1px solid transparent;border-radius:16px;color:var(--text);background:rgba(17,25,36,.9);text-decoration:none;font-size:.95rem;font-weight:500}.nav-item>a:hover,.nav-item>a.active{border-color:rgba(60,151,255,.45);background:var(--menu-accent-soft)}.nav-item>a.has-submenu::after{content:"+";color:var(--muted);font-size:.8rem}.submenu{position:absolute;top:calc(100% + .3rem);left:0;z-index:20;width:max-content;min-width:260px;max-width:340px;max-height:360px;overflow-y:auto;padding:.35rem 0;border:1px solid rgba(60,151,255,.2);border-radius:14px;background:#09121f;box-shadow:0 20px 50px rgba(0,0,0,.45);opacity:0;visibility:hidden;transform:translateY(-6px);transition:.18s ease}.nav-item:hover .submenu,.nav-item.submenu-open .submenu{opacity:1;visibility:visible;transform:translateY(0)}.submenu a{display:block;padding:.65rem .9rem;color:var(--text);text-decoration:none;font-size:.78rem;white-space:nowrap}.submenu a:hover,.submenu a.active{background:var(--menu-accent-soft)}
+    #logoutButton{color:#ff7d8d;background:rgba(255,90,106,.06);border-color:rgba(255,90,106,.35);font-weight:700}#logoutButton:hover{color:#ff5a6a;background:rgba(255,90,106,.12);border-color:rgba(255,90,106,.55)}.sidebar-footer{margin-top:auto;padding-top:1rem;border-top:1px solid rgba(255,255,255,.08)}.sidebar-footer button{width:100%;min-height:46px;padding:.7rem;border:1px solid rgba(34,197,94,.75);border-radius:16px;color:#eafff0;background:rgba(16,185,129,.12);font-weight:700;cursor:pointer}
+    .main{min-width:0;padding:0;background:#060b13}.page{width:100%;min-height:100vh;padding:1.2rem;background:linear-gradient(180deg,rgba(9,18,31,.98),rgba(8,13,22,.98));border:1px solid rgba(60,151,255,.25);border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.46),inset 0 1px 0 rgba(60,151,255,.04)}.header{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:1rem}.header h1{margin:0;font-size:clamp(1.45rem,2.2vw,2rem);letter-spacing:-.025em}.header p{margin:.3rem 0 0;color:var(--muted);font-size:.85rem}.toolbar{display:flex;gap:.5rem;flex-wrap:wrap}.icon-button{display:grid;place-items:center;width:40px;height:40px;padding:0;border:1px solid rgba(255,255,255,.1);border-radius:11px;color:#edf6ff;background:#111a27;cursor:pointer;transition:all .18s ease}.icon-button svg{display:block;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.icon-button:hover,.icon-button.primary{color:#fff;border-color:var(--menu-accent);background:linear-gradient(180deg,#4fa2ff,#2d82e8);box-shadow:0 6px 16px rgba(52,127,255,.22)}
+    .section{padding:1.6rem 1.7rem;border:1px solid rgba(60,151,255,.18);border-radius:15px;background:linear-gradient(180deg,rgba(15,20,31,.96),rgba(11,15,24,.96))}.section-heading{padding-bottom:1.2rem;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:1.5rem}.section-title{margin:0;font-size:1.05rem;font-weight:800}.section-heading p{margin:.35rem 0 0;color:var(--muted);font-size:.75rem}.form-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:1rem}.field{display:flex;flex-direction:column;gap:.45rem;min-width:0}label{color:var(--label);font-size:.7rem;text-transform:uppercase}select{width:100%;min-height:44px;padding:.65rem .8rem;border:1px solid rgba(255,255,255,.1);border-radius:10px;outline:none;color:var(--text);background:var(--field);font:inherit;font-size:.78rem;appearance:none;background-image:linear-gradient(45deg,transparent 50%,#918c9d 50%),linear-gradient(135deg,#918c9d 50%,transparent 50%);background-position:calc(100% - 15px) 18px,calc(100% - 11px) 18px;background-size:5px 5px;background-repeat:no-repeat}select:focus{border-color:rgba(60,151,255,.75);box-shadow:0 0 0 2px rgba(60,151,255,.1)}.check-field{display:flex;align-items:center;gap:.55rem;min-height:44px;padding-top:1.15rem;color:var(--text);font-size:.78rem}.check-field input{accent-color:var(--menu-accent)}.actions{display:flex;justify-content:flex-end;margin-top:1.5rem}.primary-button{min-width:160px;min-height:44px;padding:.65rem 1rem;border:1px solid var(--menu-accent);border-radius:10px;color:#fff;background:linear-gradient(180deg,rgba(60,151,255,.18),rgba(60,151,255,.05));font-size:.78rem;font-weight:700;cursor:pointer}.primary-button:hover{background:var(--menu-accent)}.results-title{margin:1rem 0 .65rem;font-size:.95rem}.empty-state{min-height:106px;display:grid;place-items:center;padding:1rem;border:1px solid rgba(60,151,255,.18);border-radius:15px;color:var(--muted);font-size:.75rem;text-align:center}.message{margin:.75rem 0;color:var(--muted);font-size:.8rem}.report-results{overflow-x:auto;border:1px solid rgba(60,151,255,.18);border-radius:12px}.report-results table{width:100%;border-collapse:collapse}.report-results th,.report-results td{padding:.7rem;text-align:left;border-bottom:1px solid rgba(255,255,255,.06);font-size:.78rem}.report-results th{color:#bcb6c8;background:#151d2a;text-transform:uppercase;font-size:.68rem}
+    @media(max-width:700px){.layout{grid-template-columns:1fr}.sidebar{min-height:auto}.main{padding:.75rem}.form-row{grid-template-columns:1fr}.check-field{padding-top:0}.actions{justify-content:stretch}.primary-button{width:100%}}
+  </style>
+  <link rel="stylesheet" href="table-centering.css">
+  <style>
+    .model-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-width: 260px;
+      min-height: 78px;
+      padding: .9rem 1rem;
+      border: 1px solid rgba(60,151,255,.22);
+      border-radius: 14px;
+      color: var(--text);
+      background: linear-gradient(145deg,rgba(60,151,255,.11),rgba(17,25,36,.76));
+      cursor: pointer;
+      transition: border-color .18s ease,background .18s ease,box-shadow .18s ease,transform .18s ease;
+      text-transform: none;
+    }
+    .model-option:hover {
+      border-color: rgba(60,151,255,.55);
+      background: linear-gradient(145deg,rgba(60,151,255,.16),rgba(17,25,36,.9));
+      box-shadow: 0 8px 22px rgba(0,0,0,.2);
+      transform: translateY(-1px);
+    }
+    .model-option:focus-within {
+      outline: 2px solid rgba(60,151,255,.58);
+      outline-offset: 2px;
+    }
+    .model-option-copy { display: grid; gap: .3rem; }
+    .model-option-heading { display: flex; align-items: center; gap: .55rem; }
+    .model-option-icon {
+      display: grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border: 1px solid rgba(60,151,255,.28);
+      border-radius: 9px;
+      color: #8bc4ff;
+      background: rgba(60,151,255,.12);
+    }
+    .model-option-icon svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    .model-option-title { color: #f5f8ff; font-size: .77rem; font-weight: 750; }
+    .model-option-description { max-width: 220px; color: var(--muted); font-size: .66rem; font-weight: 400; line-height: 1.4; text-transform: none; }
+    .model-switch { flex: 0 0 auto; }
+    .model-switch input {
+      position: relative;
+      display: block;
+      width: 44px;
+      min-height: 26px;
+      margin: 0;
+      padding: 0;
+      appearance: none;
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 999px;
+      outline: none;
+      background: #222b39;
+      cursor: pointer;
+      transition: background .18s ease,border-color .18s ease;
+    }
+    .model-switch input::before {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #c4cfdd;
+      content: "";
+      transition: transform .18s ease,background .18s ease;
+    }
+    .model-switch input:checked { border-color: #3c97ff; background: #247bd2; }
+    .model-switch input:checked::before { transform: translateX(18px); background: #fff; }
+    .model-switch input:focus-visible { box-shadow: 0 0 0 3px rgba(60,151,255,.25); }
+    @media(max-width:700px) {
+      .model-option { width: 100%; min-width: 0; }
+      .model-option-description { max-width: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout"><aside class="sidebar">
+    <div class="brand">FISCALIA GENERAL DE<br>JUSTICIA CIUDAD DE<br>MEXICO</div>
+    <nav class="nav">
+        <div class="nav-item"><a href="dashboard.html">Mi Perfil</a></div>
+      <div class="nav-item"><a href="#" class="has-submenu">Catalogos</a><div class="submenu"><a href="marca.html">Marca</a><a href="marca-v2.html">Marca V2</a><a href="modelo.html">Modelo</a><a href="modelov2.html">Modelo V2</a><a href="codigoinventario.html">Inventario</a><a href="codigoinventariov2.html">Inventario V2</a><a href="inmueble.html">Inmueble</a><a href="inmueblev2.html">Inmueble V2</a><a href="enlace.html">Enlace</a><a href="enlacev2.html">Enlace V2</a><a href="ua.html">U.A.</a><a href="uav2.html">U.A. V2</a><a href="versionsisoperativos.html">Version Sist-Operativo</a><a href="versionsisoperativosv2.html">Version Sist-Operativo V2</a><a href="versionantivirus.html">Version Anti-Virus</a><a href="versionantivirusv2.html">Version Anti-Virus V2</a><a href="versionmsoffice.html">Version MS-Office</a><a href="versionmsofficev2.html">Version MS-Office V2</a><a href="cpuprocesador.html">CPU-Procesador</a><a href="cpuprocesadorv2.html">CPU-Procesador V2</a><a href="capacidadhd.html">Capacidad HD</a><a href="capacidadhdv2.html">Capacidad HD V2</a><a href="cantidadram.html">Cantidad RAM</a><a href="cantidadramv2.html">Cantidad RAM V2</a></div></div>
+      <div class="nav-item"><a href="#" class="has-submenu">Administracion</a><div class="submenu"><a href="altabajausuariocic.html">Alta-Baja Usuario-CIC</a><a href="cambiopasswordusuariocic.html">Cambio Password Usuario-CIC</a><a href="consultacambiopasswordusuariocic.html">Consulta Cambio Password Usuario-CIC</a></div></div>
+      <div class="nav-item"><a href="#" class="has-submenu">Movimientos SSIU</a><div class="submenu"><a href="entradadebienesaexistencias.html">Entrada de Bienes A Existencias</a><a href="entregaaua.html">Entrega A.U.A.</a><a href="recepcionssiu.html">Recepcion en SSIU</a><a href="bajadeinventario.html">Baja de Inventario</a><a href="cambioetiquetasporgarantia.html">Cambio Etiquetas por Garantia</a><a href="entradabienesdereuso.html">Entrada Bienes de Re-uso</a><a href="consultaenregarecepcionbaja.html">Consulta Entrega Recepcion Baja</a></div></div>
+      <div class="nav-item"><a href="#" class="has-submenu">Movimientos UA</a><div class="submenu"><a href="movimientosenua.html">Movimientos En U.A.</a><a href="datostecnicosdebien.html">Datos Tecnicos de Bien</a><a href="resguardodebien.html">Resguardo de Bien</a><a href="consultabienespornumeroempleado.html">Consulta Bienes por Num. Empleado</a></div></div>
+      <div class="nav-item"><a href="#" class="has-submenu">Consultas</a><div class="submenu"><a href="consultabien.html">Consulta Bien</a><a href="consultabienesporua.html">Consulta Bienes por U.A.</a><a href="consultadatostecnicosporua.html">Consulta Datos Tecnicos por U.A.</a><a href="consultapormodelototal.html">Consulta por Modelo Total</a><a href="consultapormodelomarcainventario.html">Consulta por Modelo, Marca, Inventario</a><a href="consultatotaldebienes.html">Consulta Total de Bienes</a><a href="consultadecierresua.html">Consulta de Cierre U.A.</a><a href="consultadebienesporuaporusuario.html">Consulta de Bienes por U.A. por Usuario</a><a href="consultadebienesporip.html">Consulta de Bienes por IP</a><a href="consultatotaldebienesver2.html">Consulta Total de Bienes Ver. 2</a><a href="extraerreportetotaldebienesversion2.html">Extraer reporte total de bienes Version 2</a></div></div>
+      <div class="nav-item"><a href="inicio-sesion.html" id="logoutButton">Cerrar Sesion</a></div>    </nav><div class="sidebar-footer"><button type="button">Sesion Activa</button></div></aside>
+
+      <main class="main"><div class="page">
+    <header class="header"><div><h1>Consulta de Bienes Total</h1><p>Generacion de estadisticas masivas y conteo acumulado de bienes registrados en el sistema.</p></div><div class="toolbar" aria-label="Herramientas">
+      <button class="icon-button primary" type="button" data-action="search" aria-label="Buscar" title="Buscar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="5.8"></circle><path d="m15.2 15.2 4.2 4.2"></path></svg></button>
+      <button class="icon-button" type="button" data-action="new" aria-label="Nuevo" title="Nuevo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
+      <button class="icon-button" type="button" data-action="refresh" aria-label="Actualizar" title="Actualizar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5"></path><path d="M19 12a7 7 0 1 1-2-4.9L20 12"></path></svg></button>
+      <button class="icon-button" type="button" data-action="download" aria-label="Descargar" title="Descargar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"></path><path d="m7 11 5 5 5-5"></path><path d="M5 20h14"></path></svg></button>
+      <button class="icon-button" type="button" data-action="copy" aria-label="Copiar" title="Copiar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="1.5"></rect><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"></path></svg></button>
+      <button class="icon-button" type="button" data-action="clear" aria-label="Limpiar" title="Limpiar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12 9 6h11a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-6-6Z"></path><path d="m11 9 6 6m0-6-6 6"></path></svg></button>
+    </div></header>
+    <section class="section"><div class="section-heading"><h2 class="section-title">Filtros de Totalizacion</h2><p>Configure el alcance de la estadistica para los bienes oficiales</p></div><form id="consultaTotalForm"><div class="form-row"><div class="field"><label for="tipoBien">Tipo de Bien a Totalizar</label><select id="tipoBien" name="tipoBien"><option value="">Selecciona el tipo principal</option></select></div><label class="model-option" for="modelos"><span class="model-option-copy"><span class="model-option-heading"><span class="model-option-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 8 4.5-8 4.5-8-4.5L12 3Z"></path><path d="M4 12v5l8 4 8-4v-5"></path><path d="M12 12v9"></path></svg></span><span class="model-option-title">Desglosar por modelo</span></span><span class="model-option-description" id="modelosHint"></span></span><span class="model-switch"><input type="checkbox" id="modelos" name="modelos" aria-describedby="modelosHint"></span></label></div><div class="actions"><button class="primary-button" type="submit">Generar Estadistica</button></div></form></section>
+    <h2 class="results-title">Resultados de la Consulta</h2><p id="message" class="message" role="status" aria-live="polite">Defina el tipo de bien a totalizar para proyectar la estadistica consolidada.</p>
+    <section id="emptyState" class="empty-state"><span>Defina el tipo de bien a totalizar para proyectar la estadistica consolidada.</span></section>
+    <section id="results" class="report-results" hidden><table><thead><tr><th>Tipo de Bien</th><th>Modelo</th><th>Cantidad de Bienes</th></tr></thead><tbody id="resultsBody"></tbody></table></section>
+  </div></main></div>
+  <script src="database.js"></script>
+  <script src="database-sources.js"></script>
+  <script src="database-demo.js"></script>
+  <script>
+    document.querySelectorAll('.has-submenu').forEach(function(toggle) {
+      toggle.addEventListener('click', function(event) {
+        event.preventDefault();
+        this.parentElement.classList.toggle('submenu-open');
+      });
+    });
+    var inventories = window.APP_DATABASE && Array.isArray(window.APP_DATABASE.inventarios) ? window.APP_DATABASE.inventarios : [];
+    var form = document.getElementById('consultaTotalForm');
+    var typeSelect = document.getElementById('tipoBien');
+    var includeModels = document.getElementById('modelos');
+    var results = document.getElementById('results');
+    var resultsBody = document.getElementById('resultsBody');
+    var emptyState = document.getElementById('emptyState');
+    var message = document.getElementById('message');
+    Array.from(new Set(inventories.map(function(item) { return item.descripcion; }).filter(Boolean)))
+      .sort(function(a,b) { return a.localeCompare(b, 'es'); })
+      .forEach(function(type) {
+        var option = document.createElement('option');
+        option.value = type;
+        option.textContent = type;
+        typeSelect.appendChild(option);
+      });
+    var currentRows = [];
+    function showMessage(text, isError) {
+      message.textContent = text;
+      message.style.color = isError ? '#ff9aaa' : '';
+    }
+    function runQuery() {
+      if (!typeSelect.value) {
+        currentRows = [];
+        resultsBody.replaceChildren();
+        results.hidden = true;
+        emptyState.hidden = false;
+        showMessage('Selecciona un tipo de bien para generar la estadística.', true);
+        return false;
+      }
+      var matching = inventories.filter(function(item) { return item.descripcion === typeSelect.value; });
+      var groups = new Map();
+      matching.forEach(function(item) {
+        var key = includeModels.checked ? (item.modelo || 'Sin modelo') : typeSelect.value;
+        var entry = groups.get(key) || {model: includeModels.checked ? key : 'Todos los modelos', count: 0};
+        entry.count += 1;
+        groups.set(key, entry);
+      });
+      currentRows = Array.from(groups.values()).sort(function(a,b) { return a.model.localeCompare(b.model, 'es'); });
+      resultsBody.replaceChildren();
+      currentRows.forEach(function(row) {
+        var tr = document.createElement('tr');
+        [typeSelect.value, row.model, row.count].forEach(function(value) {
+          var td = document.createElement('td');
+          td.textContent = String(value);
+          tr.appendChild(td);
+        });
+        resultsBody.appendChild(tr);
+      });
+      results.hidden = false;
+      emptyState.hidden = true;
+      showMessage(matching.length + ' bienes totalizados para el tipo seleccionado.', false);
+      return matching.length > 0;
+    }
+    document.querySelector('[data-action="search"]').addEventListener('click', runQuery);
+    document.querySelector('[data-action="new"]').addEventListener('click', function() {
+      form.reset();
+      currentRows = [];
+      resultsBody.replaceChildren();
+      results.hidden = true;
+      emptyState.hidden = false;
+      showMessage('Filtros listos para una nueva consulta.', false);
+      typeSelect.focus();
+    });
+    document.querySelector('[data-action="refresh"]').addEventListener('click', runQuery);
+    function buildCsv() {
+      if (!currentRows.length) {
+        showMessage('Genera primero una estadística para descargar o copiar los resultados.', true);
+        return '';
+      }
+      var headers = ['Tipo de Bien', 'Modelo', 'Cantidad de Bienes'];
+      return '\uFEFF' + [headers].concat(currentRows.map(function(row) {
+        return [typeSelect.value, row.model, row.count];
+      })).map(function(row) {
+        return row.map(function(value) { return '"' + String(value).replace(/"/g, '""') + '"'; }).join(',');
+      }).join('\r\n');
+    }
+    document.querySelector('[data-action="download"]').addEventListener('click', function() {
+      var csv = buildCsv();
+      if (!csv) return;
+      var url = URL.createObjectURL(new Blob([csv], {type: 'text/csv;charset=utf-8'}));
+      var link = document.createElement('a');
+      link.href = url;
+      link.download = 'consulta_total_de_bienes.csv';
+      link.click();
+      window.setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
+      showMessage('Estadística descargada en formato CSV compatible con Excel.', false);
+    });
+    document.querySelector('[data-action="copy"]').addEventListener('click', function() {
+      var csv = buildCsv();
+      if (!csv) return;
+      var text = csv.replace(/^\uFEFF/, '');
+      var temporaryField = document.createElement('textarea');
+      temporaryField.value = text;
+      temporaryField.setAttribute('readonly', '');
+      temporaryField.style.position = 'fixed';
+      temporaryField.style.opacity = '0';
+      document.body.appendChild(temporaryField);
+      temporaryField.select();
+      function fallbackCopy() {
+        var copied = false;
+        try { copied = document.execCommand('copy'); }
+        catch (error) { console.error('No se pudo copiar la estadística.', error); }
+        temporaryField.remove();
+        return copied;
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function() {
+          temporaryField.remove();
+          showMessage('Estadística copiada al portapapeles.', false);
+        }).catch(function(error) {
+          if (fallbackCopy()) showMessage('Estadística copiada al portapapeles.', false);
+          else {
+            console.error('No se pudo copiar la estadística.', error);
+            showMessage('El navegador no permitió copiar los resultados.', true);
+          }
+        });
+      } else if (fallbackCopy()) showMessage('Estadística copiada al portapapeles.', false);
+      else showMessage('El navegador no permitió copiar los resultados.', true);
+    });
+    document.querySelector('[data-action="clear"]').addEventListener('click', function() {
+      form.reset();
+      currentRows = [];
+      resultsBody.replaceChildren();
+      results.hidden = true;
+      emptyState.hidden = false;
+      showMessage('Filtros y resultados limpiados.', false);
+    });
+    form.addEventListener('submit', function(event) {
+      event.preventDefault();
+      runQuery();
+    });
+    window.addEventListener('beforeprint', function() {
+      if (!currentRows.length) runQuery();
+    });
+  </script>
+  <script src="toolbar.js"></script>
+</body>
+</html>

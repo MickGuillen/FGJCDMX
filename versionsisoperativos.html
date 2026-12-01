@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catálogo de Versiones Sist-Operativo</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #08101e;
+      --bg-deep: #050b13;
+      --panel: rgba(10, 16, 27, 0.96);
+      --panel-2: rgba(14, 20, 30, 0.98);
+      --surface: rgba(12, 19, 28, 0.94);
+      --text: #edf5ff;
+      --muted: #9aaec7;
+      --accent: #3c97ff;
+      --accent-strong: #2b7be6;
+      --border: rgba(255,255,255,0.08);
+      --border-blue: rgba(60,151,255,0.42);
+      --danger: #3c97ff;
+      --danger-soft: rgba(60,151,255,0.14);
+      --green: #36d399;
+      --green-soft: rgba(54,211,153,0.12);
+      --shadow: 0 30px 80px rgba(0,0,0,0.35);
+    }
+
+    * { box-sizing: border-box; } html { font-size: 16px; } body { font-size: 16px; }
+    html, body { margin: 0; min-height: 100%; font-family: Inter, "Segoe UI", Arial, sans-serif; }
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top left, rgba(60,151,255,0.18), transparent 22%), linear-gradient(180deg, #050b13 0%, var(--bg) 100%);
+      color: var(--text);
+    }
+
+    .app { display: grid; grid-template-columns: 260px 1fr; min-height: 100vh; }
+    .sidebar { padding: 1.2rem 1.1rem 1rem; background: #09121f; border-right: 1px solid rgba(255,255,255,0.05); display: flex; flex-direction: column; gap: 1rem; min-height: 100vh; }
+    .brand { display: flex; align-items: center; justify-content: center; text-align: center; padding: .45rem 0; color: #f4f7ff; font-size: .82rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; line-height: 1.08rem; }
+    .nav { display: grid; gap: 0.45rem; }
+    .nav-item { position: relative; }
+    .nav-item > a, .nav > a {
+      display: flex; align-items: center; justify-content: space-between; padding: 0.9rem 1rem; min-height: 52px; border-radius: 14px; border: 1px solid transparent; text-decoration: none; color: var(--text); background: rgba(17, 25, 36, 0.9); transition: background 0.2s ease, border-color 0.2s ease; font-size: 0.95rem; font-weight: 600;
+    }
+        .nav-item > a:hover,
+    .nav-item > a.active,
+    .nav > a:hover,
+    .nav > a.active {
+      background: rgba(60,151,255,0.10);
+      border-color: rgba(60,151,255,0.30);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.03);
+      transform: translateX(1px);
+    }
+    .nav-item > a.has-submenu::after { content: "+"; margin-left: 0.5rem; color: var(--muted); font-size: .8rem; transform: translateY(-1px); }
+    .nav-item .submenu { position: absolute; top: calc(100% + .35rem); left: 0; width: max-content; min-width: 260px; max-width: 340px; max-height: 360px; overflow-y: auto; overflow-x: hidden; padding: .35rem 0; background: rgba(9,18,31,.98); border: 1px solid rgba(255,255,255,0.08); border-radius: 18px; box-shadow: 0 20px 60px rgba(0,0,0,.25); opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity .18s ease, transform .18s ease, visibility .18s; z-index: 20; }
+    .nav-item .submenu { -ms-overflow-style: none; scrollbar-width: none; }
+    .nav-item .submenu::-webkit-scrollbar { width: 0; height: 0; }
+    .nav-item:hover .submenu, .nav-item.submenu-open > .submenu { opacity: 1; visibility: visible; transform: translateY(0); }
+    .nav-item .submenu a { display: block; padding: .72rem 1rem; color: var(--text); text-decoration: none; font-size: .95rem; white-space: nowrap; transition: background .2s ease; }
+    .nav-item .submenu a:hover, .nav-item .submenu a.active { background: rgba(60,151,255,0.1); }
+    /* logout link matches dashboard styles */
+            #logoutButton {
+      color: #ff7d8d;
+      background: rgba(255,90,106,0.06);
+      border-color: rgba(255,90,106,0.20);
+      font-weight: 700;
+    }
+    #logoutButton:hover {
+      color: #ff5a6a;
+      background: rgba(255,90,106,0.12);
+      border-color: rgba(255,90,106,0.25);
+    }
+    .sidebar-footer { margin-top: auto; }
+    .sidebar-footer button { width: 100%; padding: .8rem 1rem; border-radius: 12px; border: 1px solid rgba(34,197,94,0.6); background: linear-gradient(180deg, rgba(34,197,94,.18), rgba(16,185,129,.08)); color: #eafff0; font-weight: 700; box-shadow: 0 8px 20px rgba(16,185,129,.12); cursor: pointer; }
+
+    .main { padding: 1.25rem 1.5rem 1.4rem; }
+    .panel { background: linear-gradient(180deg, rgba(9,13,22,0.96), rgba(11,18,30,0.98)); border: 1px solid var(--border-blue); border-radius: 18px; box-shadow: 0 20px 60px rgba(0,0,0,0.46); min-height: 760px; overflow: hidden; position: relative; }
+    .panel::after { content: ""; position: absolute; top: 0; right: 0; width: 320px; height: 100%; background: linear-gradient(90deg, rgba(255,255,255,0), rgba(132, 28, 49, 0.12), rgba(94, 17, 32, 0.18)); pointer-events: none; }
+    .panel-header { position: relative; z-index: 1; padding: 1.15rem 1.15rem 0.4rem; }
+    .eyebrow { margin: 0 0 .25rem; color: rgba(225,235,252,0.72); font-size: .7rem; letter-spacing: .14em; text-transform: lowercase; font-weight: 700; }
+    .title h1 { margin: 0; font-size: 2.05rem; line-height: 1.08; letter-spacing: -0.03em; font-weight: 800; color: #f4f7ff; }
+    .title p { margin: .35rem 0 0; color: var(--muted); font-size: .92rem; max-width: 700px; line-height: 1.5; }
+
+    .toolbar { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .75rem 1.15rem .9rem; flex-wrap: wrap; }
+    .toolbar-actions { display: flex; align-items: center; gap: .6rem; }
+    .icon-btn { width: 35px; height: 35px; border-radius: 9px; border: 1px solid rgba(255,255,255,0.08); background: rgba(255,255,255,0.02); color: var(--text); display: inline-grid; place-items: center; font-size: 1rem; cursor: pointer; transition: transform .15s ease, border-color .2s ease, background .2s ease; }
+    .icon-btn:hover { transform: translateY(-1px); border-color: rgba(60,151,255,0.25); background: rgba(60,151,255,0.1); }
+    .icon-btn.primary { border-color: rgba(60,151,255,0.32); background: linear-gradient(180deg, rgba(60,151,255,0.18), rgba(60,151,255,0.06)); }
+
+    .filter-grid { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(4, minmax(160px, 1fr)); gap: .8rem 1rem; padding: 0 1.15rem .8rem; }
+    .field { display: grid; gap: .4rem; }
+    .field label { color: var(--muted); font-size: .68rem; letter-spacing: .08em; font-weight: 700; text-transform: uppercase; }
+    .field input, .field select, .field textarea { width: 100%; border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; background: rgba(255,255,255,0.02); color: var(--text); padding: .68rem .8rem; font-size: .8rem; outline: none; }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: rgba(60,151,255,0.6); box-shadow: 0 0 0 2px rgba(60,151,255,0.12); }
+    .field select#statusSistema { border-color: rgba(60,151,255,0.72); background-color: #0b1422; }
+    .field select#statusSistema:focus { box-shadow: 0 0 0 2px rgba(60,151,255,0.16); }
+    input[type="checkbox"], .check-box, .check, .selection-box, .row-selector { display: none !important; }
+    .search-button { align-self: end; border: 1px solid rgba(60,151,255,0.35); background: linear-gradient(180deg, rgba(60,151,255,0.18), rgba(60,151,255,0.08)); color: #edf6ff; border-radius: 10px; padding: .7rem 1rem; font-weight: 800; letter-spacing: .06em; cursor: pointer; text-transform: uppercase; font-size: .72rem; min-height: 42px; }
+
+    .table-panel { background: rgba(10, 16, 26, 0.72); border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; overflow: hidden; margin: 0 1.15rem 1.15rem; min-height: 500px; position: relative; }
+    table { width: 100%; border-collapse: collapse; min-width: 900px; }
+    thead th { background: linear-gradient(180deg, rgba(10,32,54,0.9), rgba(11,26,39,0.9)); color: #dbe9ff; padding: .7rem .7rem; text-align: center; font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; white-space: normal; line-height: 1.35; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    tbody td { padding: .7rem .7rem; border-bottom: 1px solid rgba(255,255,255,0.04); font-size: .76rem; color: #e5eefb; white-space: normal; overflow-wrap: anywhere; word-break: break-word; vertical-align: middle; text-align: center; }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: rgba(60,151,255,0.04); }
+    .status-badge { display: inline-flex; align-items: center; justify-content: center; padding: .22rem .5rem; border-radius: 999px; border: 1px solid rgba(54,211,153,0.25); background: rgba(54,211,153,0.12); color: #7cf0bf; font-size: .66rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+    .status-badge.inactivo { border-color: rgba(248,113,113,0.4); background: rgba(248,113,113,0.12); color: #ff9a9a; }
+
+    @media (max-width: 1100px) { .app { grid-template-columns: 1fr; } .sidebar { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.06); } .filter-grid { grid-template-columns: repeat(2, minmax(180px, 1fr)); } .table-panel { overflow-x: auto; } }
+    @media (max-width: 640px) { .filter-grid { grid-template-columns: 1fr; } .main { padding: 1rem; } }
+  
+    /* Fondo azul uniforme de la interfaz */
+    body { background: radial-gradient(circle at 82% 4%, rgba(60,151,255,.18), transparent 18%), radial-gradient(circle at 0 42%, rgba(60,151,255,.08), transparent 20%), linear-gradient(180deg, #07070a 0%, #08080c 100%) !important; }
+    /* Estilo visual azul uniforme */
+    body { background: #060b13 !important; }
+    .layout, .app { background: #060b13 !important; }
+    .sidebar, .app > .sidebar { background: #09121f !important; border-right-color: rgba(60,151,255,.12) !important; }
+    main, .main, .main-wrap, .content, .content-layout { background: transparent !important; }
+    .nav-item > a:not(#logoutButton), .nav > a:not(#logoutButton) { background: rgba(17,25,36,.9) !important; border-color: transparent !important; }
+    .nav-item > a:not(#logoutButton):hover, .nav-item > a:not(#logoutButton).active, .nav > a:not(#logoutButton):hover, .nav > a:not(#logoutButton).active { background: rgba(60,151,255,.12) !important; border-color: rgba(60,151,255,.3) !important; }
+    main > .page, main > .panel, main > .content, main > .content-shell, main > .card-wrap, .page, .panel, .content-shell, .card-wrap, .main-wrap { background: linear-gradient(180deg, rgba(9,18,31,.98), rgba(8,13,22,.98)) !important; border-color: rgba(60,151,255,.25) !important; box-shadow: 0 20px 60px rgba(0,0,0,.46), inset 0 1px 0 rgba(60,151,255,.04) !important; }
+    .section, .card, .panel-card, .table-panel, .table-card, .search-card, .table-wrap, .data-table-wrap { border-color: rgba(60,151,255,.18) !important; }</style>
+  <link rel="stylesheet" href="typography.css">
+  <link rel="stylesheet" href="table-centering.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div>FISCALÍA GENERAL DE<br>JUSTICIA CIUDAD DE<br>MEXICO</div>
+      </div>
+
+      <nav class="nav">
+       <div class="nav-item"><a href="dashboard.html">Mi Perfil</a></div>
+      <div class="nav-item"><a href="#" class="has-submenu">Catalogos</a><div class="submenu"><a href="marca.html">Marca</a><a href="marca-v2.html">Marca V2</a><a href="modelo.html">Modelo</a><a href="modelov2.html">Modelo V2</a><a href="codigoinventario.html">Inventario</a><a href="codigoinventariov2.html">Inventario V2</a><a href="inmueble.html">Inmueble</a><a href="inmueblev2.html">Inmueble V2</a><a href="enlace.html">Enlace</a><a href="enlacev2.html">Enlace V2</a><a href="ua.html">U.A.</a><a href="uav2.html">U.A. V2</a><a href="versionsisoperativos.html">Version Sist-Operativo</a><a href="versionsisoperativosv2.html">Version Sist-Operativo V2</a><a href="versionantivirus.html">Version Anti-Virus</a><a href="versionantivirusv2.html">Version Anti-Virus V2</a><a href="versionmsoffice.html">Version MS-Office</a><a href="versionmsofficev2.html">Version MS-Office V2</a><a href="cpuprocesador.html">CPU-Procesador</a><a href="cpuprocesadorv2.html">CPU-Procesador V2</a><a href="capacidadhd.html">Capacidad HD</a><a href="capacidadhdv2.html">Capacidad HD V2</a><a href="cantidadram.html">Cantidad RAM</a><a href="cantidadramv2.html">Cantidad RAM V2</a></div></div>
+      <div class="nav-item"><a href="#" class="has-submenu">Administracion</a><div class="submenu"><a href="altabajausuariocic.html">Alta-Baja Usuario-CIC</a><a href="cambiopasswordusuariocic.html">Cambio Password Usuario-CIC</a><a href="consultacambiopasswordusuariocic.html">Consulta Cambio Password Usuario-CIC</a></div></div>
+      <div class="nav-item"><a href="#" class="has-submenu">Movimientos SSIU</a><div class="submenu"><a href="entradadebienesaexistencias.html">Entrada de Bienes A Existencias</a><a href="entregaaua.html">Entrega A.U.A.</a><a href="recepcionssiu.html">Recepcion en SSIU</a><a href="bajadeinventario.html">Baja de Inventario</a><a href="cambioetiquetasporgarantia.html">Cambio Etiquetas por Garantia</a><a href="entradabienesdereuso.html">Entrada Bienes de Re-uso</a><a href="consultaenregarecepcionbaja.html">Consulta Entrega Recepcion Baja</a></div></div>
+      <div class="nav-item"><a href="#" class="has-submenu">Movimientos UA</a><div class="submenu"><a href="movimientosenua.html">Movimientos En U.A.</a><a href="datostecnicosdebien.html">Datos Tecnicos de Bien</a><a href="resguardodebien.html">Resguardo de Bien</a><a href="consultabienespornumeroempleado.html">Consulta Bienes por Num. Empleado</a></div></div>
+      <div class="nav-item"><a href="#" class="has-submenu">Consultas</a><div class="submenu"><a href="consultabien.html">Consulta Bien</a><a href="consultabienesporua.html">Consulta Bienes por U.A.</a><a href="consultadatostecnicosporua.html">Consulta Datos Tecnicos por U.A.</a><a href="consultapormodelototal.html">Consulta por Modelo Total</a><a href="consultapormodelomarcainventario.html">Consulta por Modelo, Marca, Inventario</a><a href="consultatotaldebienes.html">Consulta Total de Bienes</a><a href="consultadecierresua.html">Consulta de Cierre U.A.</a><a href="consultadebienesporuaporusuario.html">Consulta de Bienes por U.A. por Usuario</a><a href="consultadebienesporip.html">Consulta de Bienes por IP</a><a href="consultatotaldebienesver2.html">Consulta Total de Bienes Ver. 2</a><a href="extraerreportetotaldebienesversion2.html">Extraer reporte total de bienes Version 2</a></div></div>
+      <div class="nav-item"><a href="inicio-sesion.html" id="logoutButton">Cerrar Sesion</a></div>    </nav><div class="sidebar-footer"><button type="button">Sesion Activa</button></div></aside>
+
+    <main class="main">
+      <div class="panel">
+        <div class="panel-header">
+          <div class="title">
+            <h1>Catálogo de Versiones Sist-Operativo</h1>
+            <p>Homologacián y registro de versiones del sistema operativo instaladas en la infraestructura tecnolágica institucional.</p>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="toolbar-actions">
+            <button class="icon-btn primary" type="button" aria-label="Nuevo registro">+</button>
+            <button class="icon-btn" type="button" aria-label="Buscar">+</button>
+            <button class="icon-btn" type="button" aria-label="Guardar">+</button>
+            <button class="icon-btn" type="button" aria-label="Editar">+</button>
+            <button class="icon-btn" type="button" aria-label="Eliminar">+</button>
+          </div>
+        </div>
+
+        <div class="filter-grid">
+          <div class="field">
+            <label for="cveSistema">CveSistemaOperativo</label>
+            <input id="cveSistema" type="text" placeholder="" />
+          </div>
+          <div class="field">
+            <label for="nombreSistema">Nombre Sist-Operativo</label>
+            <input id="nombreSistema" type="text" placeholder="" />
+          </div>
+          <div class="field">
+            <label for="descSistema">DescrSistOperativo</label>
+            <input id="descSistema" type="text" placeholder="" />
+          </div>
+          <div class="field">
+            <label for="statusSistema">STATUS REGISTRO</label>
+            <select id="statusSistema" aria-label="Filtrar por status de registro">
+              <option value="" selected>Seleccionar status</option>
+              <option value="ACTIVO">Activo</option>
+              <option value="INACTIVO">Inactivo</option>
+            </select>
+          </div>
+          <button class="search-button" type="button" id="registrarSistemaButton">Registrar</button>
+        </div>
+        <p id="registerMessage" role="status" aria-live="polite" hidden></p>
+
+        <div class="table-panel">
+          <table aria-label="Catálogo de versiones del sistema operativo">
+            <thead>
+              <tr>
+                <th>CveSistOperativo</th>
+                <th>Nombre SistOperativo</th>
+                <th>DescrSistOperativo</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody">
+              <tr>
+                <td colspan="4" style="padding: 2.5rem 1rem; text-align: center; color: var(--muted); background: rgba(255,255,255,0.01);">-</td>
+              </tr>
+            </tbody>
+          </table>
+
+        </div>
+      </div>
+    </main>
+  </div>
+<script src="database.js"></script>
+  <script src="database-sources.js"></script>
+  <script src="database-demo.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const submenuTriggers = document.querySelectorAll('.nav-item > a.has-submenu');submenuTriggers.forEach((trigger) => {
+      trigger.addEventListener('click', function (event) {
+        event.preventDefault();
+        const item = this.parentElement;
+        const shouldOpen = !item.classList.contains('submenu-open');
+        document.querySelectorAll('.nav-item.submenu-open').forEach((openItem) => openItem.classList.remove('submenu-open'));
+        if (shouldOpen) item.classList.add('submenu-open');
+      });
+    });
+
+    document.addEventListener('click', function (event) {
+      if (!event.target.closest('.nav-item')) {
+        document.querySelectorAll('.nav-item.submenu-open').forEach((item) => item.classList.remove('submenu-open'));
+      }
+    });
+
+    const tableBody = document.getElementById('tableBody');
+    const rows = (window.APP_DATABASE && Array.isArray(window.APP_DATABASE.sistemas)) ? window.APP_DATABASE.sistemas : [];
+    const claveInput = document.getElementById('cveSistema');
+    const nombreInput = document.getElementById('nombreSistema');
+    const descripcionInput = document.getElementById('descSistema');
+    const statusInput = document.getElementById('statusSistema');
+    const registrarButton = document.getElementById('registrarSistemaButton');
+    const registerMessage = document.getElementById('registerMessage');
+    const registeredRows = [];
+    const storageKey = 'fgj_sistemas_operativos';
+
+    function showRegisterMessage(message, isError) {
+      registerMessage.textContent = message;
+      registerMessage.hidden = false;
+      registerMessage.style.color = isError ? '#ff9aa5' : '#7cf0bf';
+    }
+
+    try {
+      const savedRows = localStorage.getItem(storageKey);
+      if (savedRows) {
+        const parsedRows = JSON.parse(savedRows);
+        if (!Array.isArray(parsedRows)) throw new Error('El formato de registros guardados no es válido.');
+        parsedRows.forEach((item) => {
+          if (item && typeof item === 'object') {
+            registeredRows.push(item);
+            rows.push(item);
+          }
+        });
+      }
+    } catch (error) {
+      console.error('No se pudieron cargar los sistemas operativos registrados.', error);
+      showRegisterMessage('No se pudieron cargar los registros guardados. Verifica el almacenamiento del navegador.', true);
+    }
+
+    function firstValue(item, keys, fallback) {
+      for (const key of keys) {
+        const value = item[key];
+        if (value !== undefined && value !== null && value !== '') return value;
+      }
+      return fallback;
+    }
+
+    function normalizeText(value) {
+      return String(value === undefined || value === null ? '' : value).trim();
+    }
+
+    function normalizeStatus(value) {
+      const status = normalizeText(value).toUpperCase();
+      if (status === '1' || status === 'TRUE' || status === 'ACTIVO') return 'ACTIVO';
+      if (status === '0' || status === 'FALSE' || status === 'INACTIVO') return 'INACTIVO';
+      return status || 'ACTIVO';
+    }
+
+    function getFilteredRows() {
+      const claveQuery = claveInput.value.trim().toLowerCase();
+      const nombreQuery = nombreInput.value.trim().toLowerCase();
+      const descripcionQuery = descripcionInput.value.trim().toLowerCase();
+      const statusQuery = statusInput.value.trim().toUpperCase();
+
+      return rows.filter((item) => {
+        const clave = normalizeText(firstValue(item, ['clave', 'CveSistOperativo', 'cveSistemaOperativo', 'id'], 'A')).toLowerCase();
+        const nombre = normalizeText(firstValue(item, ['name', 'nombre', 'NombreSistOperativo', 'nombreSistemaOperativo'], 'A')).toLowerCase();
+        const descripcion = normalizeText(firstValue(item, ['descripcion', 'Descripcion', 'descSistOperativo', 'DescrSistOperativo', 'description'], firstValue(item, ['name', 'nombre'], 'A'))).toLowerCase();
+        const status = normalizeStatus(firstValue(item, ['status', 'Status', 'statusSistema', 'StatusRegistro', 'estado', 'activo', 'isActive'], 1));
+
+        return (!claveQuery || clave.includes(claveQuery))
+          && (!nombreQuery || nombre.includes(nombreQuery))
+          && (!descripcionQuery || descripcion.includes(descripcionQuery))
+          && (!statusQuery || status === statusQuery);
+      });
+    }
+
+    function renderRows() {
+      const filteredRows = getFilteredRows();
+      if (!filteredRows.length) {
+        tableBody.innerHTML = '<tr><td colspan="4" style="padding: 2.5rem 1rem; text-align: center; color: var(--muted); background: rgba(255,255,255,0.01);">-</td></tr>';
+        return;
+      }
+
+      tableBody.replaceChildren();
+      filteredRows.forEach((item) => {
+        const clave = firstValue(item, ['clave', 'CveSistOperativo', 'cveSistemaOperativo', 'id'], 'A');
+        const nombre = firstValue(item, ['name', 'nombre', 'NombreSistOperativo', 'nombreSistemaOperativo'], 'A');
+        const descripcion = firstValue(item, ['descripcion', 'Descripcion', 'descSistOperativo', 'DescrSistOperativo', 'description'], nombre);
+        const status = normalizeStatus(firstValue(item, ['status', 'Status', 'statusSistema', 'StatusRegistro', 'estado', 'activo', 'isActive'], 1));
+        const row = document.createElement('tr');
+        [clave, nombre, descripcion].forEach((value) => {
+          const cell = document.createElement('td');
+          cell.textContent = normalizeText(value);
+          row.appendChild(cell);
+        });
+        const statusCell = document.createElement('td');
+        const statusBadge = document.createElement('span');
+        statusBadge.className = `status-badge ${status === 'INACTIVO' ? 'inactivo' : ''}`;
+        statusBadge.textContent = status;
+        statusCell.appendChild(statusBadge);
+        row.appendChild(statusCell);
+        tableBody.appendChild(row);
+      });
+
+    }
+
+    [claveInput, nombreInput, descripcionInput].forEach((input) => input.addEventListener('input', renderRows));
+    statusInput.addEventListener('change', renderRows);
+    registrarButton.addEventListener('click', function () {
+      const clave = claveInput.value.trim();
+      const nombre = nombreInput.value.trim();
+      const descripcion = descripcionInput.value.trim();
+      const status = statusInput.value.trim().toUpperCase();
+
+      if (!clave || !nombre || !descripcion || !status) {
+        showRegisterMessage('Completa la clave, el nombre, la descripción y el status antes de registrar.', true);
+        return;
+      }
+      if (rows.some((item) => normalizeText(firstValue(item, ['clave', 'CveSistOperativo', 'cveSistemaOperativo', 'id'], '')).toLowerCase() === clave.toLowerCase())) {
+        showRegisterMessage('Ya existe un sistema operativo registrado con esa clave.', true);
+        return;
+      }
+
+      const nextId = rows.reduce((maxId, item) => {
+        const id = Number(item.id);
+        return Number.isFinite(id) ? Math.max(maxId, id) : maxId;
+      }, 0) + 1;
+      const newRow = { id: nextId, clave: clave, name: nombre, descripcion: descripcion, status: status };
+
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(registeredRows.concat(newRow)));
+      } catch (error) {
+        console.error('No se pudo guardar el sistema operativo registrado.', error);
+        showRegisterMessage('No se pudo guardar el registro. Revisa el espacio disponible del navegador e inténtalo de nuevo.', true);
+        return;
+      }
+
+      registeredRows.push(newRow);
+      rows.push(newRow);
+      claveInput.value = '';
+      nombreInput.value = '';
+      descripcionInput.value = '';
+      statusInput.value = '';
+      renderRows();
+      showRegisterMessage('Sistema operativo registrado correctamente.', false);
+    });
+    renderRows();
+  });
+</script>  <script src="toolbar.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
